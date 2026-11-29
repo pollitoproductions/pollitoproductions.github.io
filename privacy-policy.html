@@ -140,7 +140,7 @@ html.pp-dark footer p{color:#d4d4d4!important}
 </head>
 <body>
     <h1>Privacy Policy</h1>
-    <p><strong>Last Updated:</strong> November 27, 2026</p>
+    <p><strong>Last Updated:</strong> November 29, 2026</p>
     <p>This policy covers the Pollito Productions website at <strong>pollitoproductions.github.io</strong>, including its free Spanish learning games, practice tools, and the Pollito chatbot. It also covers our mobile apps, described briefly in section 6.</p>
 
     <h2>1. What this website collects</h2>
@@ -150,6 +150,7 @@ html.pp-dark footer p{color:#d4d4d4!important}
         <li><strong>Chatbot messages:</strong> If you use the Pollito chatbot, the message you type is sent to Groq so the chatbot can reply. Your message is used only to generate that reply. Groq does not use your messages to train its models. Your messages are not stored — the chatbot does not keep a log of your conversations. The only exception is if a message is flagged for safety: that message is saved, and the developer will read it. The chatbot never asks for your name, address, phone number, school, or any other personal information. If you choose to share personal information in a message, do not include anything sensitive.</li>
         <li><strong>Advertising:</strong> This website does not show ads — not on the public version and not on the classroom version. Advertising may appear in our Android app; see section 6.</li>
         <li><strong>Hosting:</strong> This site is hosted by GitHub Pages. Like most web hosts, GitHub may log technical information such as IP addresses in its server logs.</li>
+        <li><strong>Analytics:</strong> We use Cloudflare Web Analytics, which is privacy-first: no cookies, no fingerprinting, no tracking across sites. It counts page visits so we can see which pages are used.</li>
     </ul>
 
     <h2>2. What we do not collect</h2>
@@ -159,6 +160,7 @@ html.pp-dark footer p{color:#d4d4d4!important}
     <ul>
         <li><strong>Groq (chatbot):</strong> Processes chatbot messages to generate replies. Groq does not use your messages to train its models. See Groq's privacy policy for how it handles that data.</li>
         <li><strong>GitHub Pages (hosting):</strong> Hosts this website. See GitHub's privacy statement for how it handles server logs.</li>
+        <li><strong>Cloudflare Web Analytics:</strong> Counts page visits so we can see which pages are used. It uses no cookies, no fingerprinting, and no tracking across sites. See Cloudflare's privacy policy for how it handles that data.</li>
     </ul>
 
     <h2>4. Children's privacy</h2>
@@ -181,5 +183,6 @@ html.pp-dark footer p{color:#d4d4d4!important}
 <button class="pp-theme-toggle inline" type="button" aria-label="Switch between dark and light theme">🌙 Dark mode</button>
 <!-- Pollito dark-theme toggle wiring -->
 <script>(function(){var bs=document.querySelectorAll('.pp-theme-toggle');if(!bs.length){return;}function lbl(){var d=document.documentElement.classList.contains('pp-dark');for(var i=0;i<bs.length;i++){bs[i].textContent=d?'☀️ Light mode':'🌙 Dark mode';}}lbl();for(var j=0;j<bs.length;j++){bs[j].addEventListener('click',function(){var d=document.documentElement.classList.toggle('pp-dark');try{localStorage.setItem('pp-theme',d?'dark':'light');}catch(e){}lbl();});}})();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0426ac3e9ee74f9f8fdc3998faa0bd2e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
