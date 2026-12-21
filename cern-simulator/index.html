@@ -189,6 +189,27 @@
   .lbl::after { content:""; display:block; width:1px; height:10px; margin:2px auto 0; background:linear-gradient(rgba(140,220,255,.8),transparent); }
   .lbl.hero { color:#fff; font-size:12px; font-weight:600; }
 
+  /* ---------- LiDAR survey legend (outside view only) ---------- */
+  #lidarLegend {
+    position:fixed; z-index:12; left:10px; bottom:12px; width:196px;
+    padding:9px 12px 8px; pointer-events:none;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  #lidarLegend .scanTitle { font-size:10.5px; letter-spacing:.14em; color:#eaf6ff; white-space:nowrap; }
+  #lidarLegend .scanTitle b { color:#7df0ff; font-weight:600; }
+  #lidarLegend .ramp {
+    height:7px; margin:7px 0 4px;
+    background:linear-gradient(90deg,#3b1d8f 0%,#1857e0 16%,#00a6c8 32%,#00c97a 47%,#7ed321 60%,#f2d20f 72%,#f28c13 84%,#e83a1e 100%);
+  }
+  #lidarLegend .rampLabels { display:flex; justify-content:space-between; font-size:9px; letter-spacing:.14em; color:#8fb8d8; }
+  #lidarCount { margin-top:5px; font-size:9.5px; letter-spacing:.08em; color:#6f93b3; }
+  body.frozen #lidarLegend { display:none !important; }
+  @media (max-width:760px){
+    #lidarLegend { left:8px; width:152px; padding:7px 9px 6px;
+      bottom:calc(82px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #lidarCount { display:none; }
+  }
+
   #hitFlash {
     position:fixed; inset:0; z-index:40; pointer-events:none; opacity:0; display:none;
     background:radial-gradient(circle at 50% 50%, #ffffff 0%, #c9f2ff 34%, rgba(70,190,255,.55) 68%, rgba(10,40,90,0) 100%);
@@ -427,6 +448,13 @@
   <p id="infoBody"></p>
 </section>
 
+
+<div id="lidarLegend" class="plate" aria-hidden="true">
+  <div class="scanTitle"><b>LiDAR</b> · ELEVATION</div>
+  <div class="ramp"></div>
+  <div class="rampLabels"><span>LOW</span><span>HIGH</span></div>
+  <div id="lidarCount"></div>
+</div>
 
 <div id="freezeUI">
   <header id="freezeBar" class="plate">
@@ -6469,6 +6497,330 @@ setInterval(function(){
   }
 }, 1400);
 
+/* ================= the outside, as a LiDAR survey =================
+   The exterior isn't shaded geometry any more: it's a point cloud.
+   Every magnet, detector layer, building and injector above was
+   sampled on its real surfaces, then hidden (the meshes stay in the
+   scene, invisible, so tapping a detector still hits it). Around
+   them sits surveyed terrain in flight strips, with the Jura ridge,
+   tree canopy, service roads, and a lake that mostly swallows the
+   laser pulses the way water really does. Color is elevation and
+   nothing else — purple-blue low, green-yellow in the middle, red
+   on the high ground — and a scan front keeps sweeping the tile,
+   brightening each return as it passes. The beams stay live inside
+   the scan, because that's the story: a survey of a machine that's
+   still running. The frozen explosion is untouched; this is only
+   the outside. */
+var lidarUniforms = {
+  uSweepX: { value: 9999 },
+  uPixelRatio: { value: renderer.getPixelRatio() }
+};
+(function buildLidar(){
+  // one seeded stream, so the survey is the same scan on every visit
+  var seed = 20261221;
+  function rng(){
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function smooth(a, b, v){ var f = clamp01((v - a) / (b - a)); return f * f * (3 - 2 * f); }
+
+  /* Elevation ramp, stepped into bands the way survey software
+     classes returns. The legend in the corner uses the same stops. */
+  var RAMP = [[0,0x3b1d8f],[0.16,0x1857e0],[0.32,0x00a6c8],[0.47,0x00c97a],
+              [0.60,0x7ed321],[0.72,0xf2d20f],[0.84,0xf28c13],[1,0xe83a1e]]
+    .map(function(s){ return [s[0], new THREE.Color(s[1])]; });
+  var tmpC = new THREE.Color();
+  function elevationColor(y, out){
+    var t = clamp01((y + 4.6) / 15.5);
+    t = Math.round(t * 30) / 30;                       // classed bands, not a wash
+    for (var i = 1; i < RAMP.length; i++){
+      if (t <= RAMP[i][0]){
+        var f = (t - RAMP[i-1][0]) / (RAMP[i][0] - RAMP[i-1][0]);
+        out.copy(RAMP[i-1][1]).lerp(RAMP[i][1], f);
+        return out;
+      }
+    }
+    return out.copy(RAMP[RAMP.length-1][1]);
+  }
+
+  var clouds = { main:{ pos:[], col:[], data:[] }, hilumi:{ pos:[], col:[], data:[] } };
+  function push(cloud, x, y, z, color, intensity, size){
+    cloud.pos.push(x, y, z);
+    cloud.col.push(color.r, color.g, color.b);
+    cloud.data.push(intensity, rng(), size);
+  }
+
+  /* ---------- terrain: flight strips over the survey tile ---------- */
+  function hillNoise(x, z){
+    return Math.sin(x*0.021 + z*0.013) * 1.6
+         + Math.sin(x*0.052 - z*0.037 + 1.7) * 0.9
+         + Math.sin((x+z)*0.11 + 0.6) * 0.35
+         + Math.sin(x*0.23) * Math.sin(z*0.19) * 0.16;
+  }
+  function inLake(x, z){
+    var dx = (x - 172) / 90, dz = (z - 82) / 52;
+    return dx*dx + dz*dz < 1;
+  }
+  function terrainY(x, z){
+    var r = Math.hypot(x, z), a = Math.atan2(z, x);
+    if (inLake(x, z)) return -4.75;
+    var y = -4.2 + hillNoise(x, z) * 0.05;             // the graded site itself
+    // rolling farmland once you're clear of the ring and its sites
+    y += smooth(92, 155, r) * (hillNoise(x, z) * 1.15 + 1.2);
+    // the Jura: a real ridge, highest off to the northwest, lower where it wraps around
+    var ridgeR = 208 + 20*Math.sin(a*3 + 1.2) + 9*Math.sin(a*7);
+    var nw = 0.5 + 0.5*Math.cos(a - Math.PI*1.25);     // 1 toward -x,-z
+    var ridgeH = (5.5 + 9.5*nw) * (0.82 + 0.18*Math.sin(a*9 + 2));
+    var d = (r - ridgeR) / 30;
+    y += Math.exp(-d*d) * ridgeH * (1 + hillNoise(x*1.7, z*1.7)*0.07);
+    y += smooth(185, 250, r) * 3.2 * nw;
+    // shore: the land settles down to the lake instead of cliffing into it
+    var dx = (x - 172) / 90, dz = (z - 82) / 52, lakeD = Math.sqrt(dx*dx + dz*dz);
+    if (lakeD < 1.45) y = y * smooth(1.0, 1.45, lakeD) + (-4.55) * (1 - smooth(1.0, 1.45, lakeD));
+    return y;
+  }
+
+  (function terrain(){
+    var c = new THREE.Color();
+    for (var z = -235; z <= 235; z += 1.55){
+      var stripPos = (z + 235) % 63;
+      if (stripPos < 1.1) continue;                    // the gap between flight strips
+      var strip = Math.floor((z + 235) / 63);
+      var stripGain = 0.88 + ((strip * 37) % 5) * 0.06; // each pass exposed a little differently
+      var overlap = (stripPos < 7 || stripPos > 56) ? 1.18 : 1;  // strips overlap at the edges
+      for (var x = -235 + (strip % 2) * 0.8; x <= 235; x += 1.55){
+        var px = x + (rng() - 0.5) * 0.7;
+        var pz = z + (rng() - 0.5) * 0.36;             // rows stay rows, just not ruler-straight
+        if (inLake(px, pz)){
+          // water absorbs the pulse: a near-void with the odd stray return
+          if (rng() > 0.055) continue;
+          c.setHex(0x14406e);
+          push(clouds.main, px, -4.75, pz, c, 0.5 + rng()*0.4, 0.8);
+          continue;
+        }
+        if (rng() < 0.045) continue;                   // dropped returns, brush, shadow
+        var y = terrainY(px, pz) + (rng() - 0.5) * 0.07;
+        elevationColor(y, c);
+        push(clouds.main, px, y, pz, c,
+             (0.62 + rng()*0.5) * stripGain * overlap, 0.88);
+      }
+    }
+  })();
+
+  /* ---------- canopy and service roads ---------- */
+  (function vegetation(){
+    var c = new THREE.Color(), placed = 0, tries = 0;
+    while (placed < 620 && tries < 6000){
+      tries++;
+      var x = (rng()*2 - 1) * 228, z = (rng()*2 - 1) * 228;
+      var r = Math.hypot(x, z);
+      if (inLake(x, z)) continue;
+      if (r > 52 && r < 88) continue;                              // the ring and its sites stay clear
+      if (Math.hypot(x + 34, z + 30) < 27) continue;               // injector complex
+      if (r < 52 && rng() < 0.55) continue;                        // sparser inside the ring
+      // woods clump; open fields stay open
+      if (hillNoise(x*0.6 + 40, z*0.6 - 25) < -0.15 && rng() < 0.82) continue;
+      placed++;
+      var base = terrainY(x, z), h = 2.4 + rng()*2.0, w = 0.9 + rng()*0.9;
+      var n = 14 + Math.floor(rng()*12);
+      for (var i = 0; i < n; i++){
+        var f = rng();                                             // canopy: wide low, closing at the top
+        var ang = rng()*Math.PI*2, rad = Math.sqrt(rng()) * w * (1 - f*0.55);
+        var y = base + h*0.35 + f*h*0.65;
+        elevationColor(y, c);
+        push(clouds.main, x + Math.cos(ang)*rad, y + (rng()-0.5)*0.3, z + Math.sin(ang)*rad,
+             c, 0.75 + rng()*0.55, 0.95);
+      }
+      for (var j = 0; j < 3; j++){                                 // a hint of trunk under the canopy
+        elevationColor(base + j*h*0.14, c);
+        push(clouds.main, x + (rng()-0.5)*0.15, base + j*h*0.14, z + (rng()-0.5)*0.15, c, 0.6, 0.8);
+      }
+    }
+  })();
+
+  (function roads(){
+    var c = new THREE.Color(0x5f7d99);               // asphalt comes back flat and grey-blue
+    function roadPoint(x, z){
+      if (rng() < 0.12) return;
+      push(clouds.main, x, terrainY(x, z) + 0.09, z, c, 0.55 + rng()*0.3, 0.85);
+    }
+    for (var a = 0; a < Math.PI*2; a += 0.007){       // ring service road
+      for (var w = -1.1; w <= 1.1; w += 0.55)
+        roadPoint(Math.cos(a)*(73 + w), Math.sin(a)*(73 + w));
+    }
+    [0, Math.PI/2, Math.PI, Math.PI*1.5].forEach(function(a){   // site access roads
+      for (var r = 73; r < 118; r += 0.55){
+        for (var w = -1.1; w <= 1.1; w += 0.55){
+          var x = Math.cos(a)*r - Math.sin(a)*w, z = Math.sin(a)*r + Math.cos(a)*w;
+          if (!inLake(x, z)) roadPoint(x, z);
+        }
+      }
+    });
+  })();
+
+  /* ---------- the machine itself, sampled off its real surfaces ---------- */
+  scene.updateMatrixWorld(true);
+  var meshes = [];
+  scene.traverse(function(o){ if (o.isMesh) meshes.push(o); });
+
+  function under(obj, parent){
+    while (obj){ if (obj === parent) return true; obj = obj.parent; }
+    return false;
+  }
+  function hideMaterial(m){
+    if (Array.isArray(m)) m.forEach(function(x){ x.visible = false; });
+    else if (m) m.visible = false;
+  }
+
+  var vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+  var e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), nrm = new THREE.Vector3(), pt = new THREE.Vector3();
+
+  function sampleMesh(mesh, cloud, gold){
+    var geo = mesh.geometry, posAttr = geo.attributes.position;
+    if (!posAttr) return;
+    var index = geo.index;
+    var triCount = index ? index.count/3 : posAttr.count/3;
+    var areas = new Float64Array(triCount), total = 0;
+    function vert(t, k, out){
+      var i = index ? index.getX(t*3 + k) : t*3 + k;
+      out.fromBufferAttribute(posAttr, i);
+      return out;
+    }
+    for (var t = 0; t < triCount; t++){
+      vert(t,0,vA); vert(t,1,vB); vert(t,2,vC);
+      e1.subVectors(vB, vA); e2.subVectors(vC, vA);
+      total += e1.cross(e2).length() * 0.5;
+      areas[t] = total;
+    }
+    if (!total) return;
+
+    var p = geo.parameters || {};
+    var density = 5.8;
+    if (geo.type === 'TorusGeometry' && p.radius > 50) density = p.tube > 1 ? 1.7 : 7;  // tunnel skin / cryo line
+    else if (geo.type === 'CylinderGeometry' && p.openEnded) density = 4.4;              // detector layers
+    else if (geo.type === 'TorusGeometry') density = 11;                                  // structural rings read as edges
+
+    var matrices = [];
+    if (mesh.isInstancedMesh){
+      var im = new THREE.Matrix4();
+      for (var i = 0; i < mesh.count; i++){
+        mesh.getMatrixAt(i, im);
+        matrices.push(new THREE.Matrix4().multiplyMatrices(mesh.matrixWorld, im));
+      }
+    } else matrices.push(mesh.matrixWorld);
+
+    var c = new THREE.Color();
+    matrices.forEach(function(m4){
+      var scale = Math.cbrt(Math.abs(m4.determinant())) || 1;
+      var want = Math.max(6, Math.round(total * scale * scale * density));
+      var normalM = new THREE.Matrix3().getNormalMatrix(m4);
+      var got = 0, attempts = 0;
+      while (got < want && attempts < want*4 + 40){
+        attempts++;
+        var pick = rng() * total, lo = 0, hi = triCount - 1;
+        while (lo < hi){ var mid = (lo + hi) >> 1; if (areas[mid] < pick) lo = mid + 1; else hi = mid; }
+        vert(lo,0,vA); vert(lo,1,vB); vert(lo,2,vC);
+        e1.subVectors(vB, vA); e2.subVectors(vC, vA); nrm.crossVectors(e1, e2);
+        if (nrm.lengthSq() < 1e-12) continue;
+        nrm.normalize().applyMatrix3(normalM).normalize();
+        // a survey from above and around never sees undersides, and
+        // grazing walls come back thinner than roofs do
+        if (nrm.y < -0.32) continue;
+        if (Math.abs(nrm.y) < 0.22 && rng() < 0.3) continue;
+        var u = rng(), v = rng();
+        if (u + v > 1){ u = 1 - u; v = 1 - v; }
+        pt.copy(vA).addScaledVector(e1, u).addScaledVector(e2, v).applyMatrix4(m4);
+        // terrestrial scan lines: returns gather into thin horizontal bands
+        var band = Math.abs((((pt.y / 0.62) % 1) + 1) % 1 - 0.5) * 2;
+        if (rng() < band * 0.42) continue;
+        // range noise: no return sits exactly on the surface
+        pt.addScaledVector(nrm, (rng() - 0.5) * 0.09);
+        if (gold) c.setHex(rng() < 0.22 ? 0xffe08a : 0xffb340);
+        else elevationColor(pt.y, c);
+        var facing = 0.72 + Math.max(nrm.y, 0) * 0.45;
+        push(cloud, pt.x, pt.y, pt.z, c, (0.7 + rng()*0.55) * facing * (gold ? 1.15 : 1), 1.05);
+        got++;
+      }
+    });
+  }
+
+  meshes.forEach(function(mesh){
+    var geo = mesh.geometry, p = geo.parameters || {};
+    var isBackdrop = geo.type === 'SphereGeometry' && p.radius > 100;
+    var isGround = geo.type === 'CircleGeometry' || geo.type === 'ConeGeometry';
+    var isBeam = !Array.isArray(mesh.material) && mesh.material && mesh.material.isMeshBasicMaterial;
+    if (isBeam) return;                    // beam pipes and their halos stay live lines
+    if (!isBackdrop && !isGround){
+      if (under(mesh, hilumiGroup)) sampleMesh(mesh, clouds.hilumi, true);
+      else sampleMesh(mesh, clouds.main, false);
+    }
+    hideMaterial(mesh.material);           // invisible, but still there to be tapped
+  });
+
+  // the old sky furniture doesn't belong in a survey tile
+  scene.traverse(function(o){
+    if (o.isLineSegments) hideMaterial(o.material);                       // polar grid
+    if (o.isPoints && o !== bunchA.pts && o !== bunchB.pts) o.visible = false;  // stars
+  });
+  beacons.forEach(function(b){ b.visible = false; });
+  renderer.setClearColor(0x020305, 1);
+
+  /* ---------- points, drawn as points ---------- */
+  function makeCloud(cloud){
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(cloud.pos, 3));
+    geo.setAttribute('aColor', new THREE.Float32BufferAttribute(cloud.col, 3));
+    geo.setAttribute('aData', new THREE.Float32BufferAttribute(cloud.data, 3));
+    var mat = new THREE.ShaderMaterial({
+      uniforms: lidarUniforms,
+      vertexShader: [
+        'attribute vec3 aColor; attribute vec3 aData;',
+        'uniform float uSweepX; uniform float uPixelRatio;',
+        'varying vec3 vColor; varying float vAlpha;',
+        'void main(){',
+        '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+        '  float dist = -mv.z;',
+        '  float d = position.x - uSweepX;',
+        '  float front = exp(-d*d/22.0);',
+        '  float trail = d < 0.0 ? exp(d/34.0) * 0.30 : 0.0;',
+        '  vColor = aColor * aData.x * (1.0 + trail);',
+        '  vColor = mix(vColor, vec3(1.0), front * 0.62);',
+        '  vColor *= 1.0 + front * 0.9;',
+        '  vAlpha = exp(-max(dist - 240.0, 0.0) / 330.0);',
+        '  gl_PointSize = clamp(aData.z * 430.0 / max(dist, 1.0), 1.1, 3.6) * uPixelRatio;',
+        '  gl_Position = projectionMatrix * mv;',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'varying vec3 vColor; varying float vAlpha;',
+        'void main(){',
+        '  float d = length(gl_PointCoord - 0.5);',
+        '  if (d > 0.5) discard;',
+        '  float a = vAlpha * (0.78 + 0.22 * smoothstep(0.5, 0.3, d));',
+        '  gl_FragColor = vec4(vColor, a);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n'),
+      transparent: true, depthWrite: true
+    });
+    var pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false;
+    return pts;
+  }
+  scene.add(makeCloud(clouds.main));
+  // HiLumi hardware joins the scan in survey gold when the upgrade flips on,
+  // because it hasn't been built yet — it's the planned returns, classed apart
+  hilumiGroup.add(makeCloud(clouds.hilumi));
+
+  var countEl = document.getElementById('lidarCount');
+  if (countEl) countEl.textContent =
+    (clouds.main.pos.length/3).toLocaleString('en-US') + ' RETURNS';
+})();
+
 /* ================= bloom (with fallback) ================= */
 var composer = null;
 try {
@@ -7502,6 +7854,9 @@ function animate(){
     var speed = (0.25 + (state.energy/6.8)*1.5) * (state.slow ? 0.12 : 1);
     beamPhase += dt * speed;
     updateBunches();
+
+    // the LiDAR scan front keeps acquiring the tile, west to east
+    lidarUniforms.uSweepX.value = reducedMotion ? 9999 : (((t * 19 + 215) % 590) - 285);
 
     // beacons blink
     beacons.forEach(function(b){
