@@ -12,19 +12,19 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>CERN Simulator</title>
-<meta name="description" content="Fly the 27 km Large Hadron Collider ring, collide particles, then explore the frozen explosion — tap any particle to learn what it is and why it matters." />
+<meta name="description" content="Fly the 27 km Large Hadron Collider ring, collide particles, then explore the frozen collision event — tap any particle to learn what it is and why it matters." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="CERN Simulator" />
-<meta property="og:description" content="Fly the 27 km Large Hadron Collider ring, collide particles, then explore the frozen explosion — tap any particle to learn what it is and why it matters." />
+<meta property="og:description" content="Fly the 27 km Large Hadron Collider ring, collide particles, then explore the frozen collision event — tap any particle to learn what it is and why it matters." />
 <meta property="og:url" content="https://pollitoproductions.github.io/cern-simulator/" />
 <meta property="og:image" content="https://images.weserv.nl/?url=pollitoproductions.github.io%2Fcern-simulator%2Fog.svg&amp;w=1200&amp;h=630&amp;fit=cover&amp;output=jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="A frozen particle-collision explosion: hundreds of glowing tracks bursting from the collision point inside the detector" />
+<meta property="og:image:alt" content="A frozen collision event: hundreds of glowing tracks bursting from the collision point inside the detector" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="CERN Simulator" />
-<meta name="twitter:description" content="Fly the 27 km Large Hadron Collider ring, collide particles, then explore the frozen explosion — tap any particle to learn what it is and why it matters." />
+<meta name="twitter:description" content="Fly the 27 km Large Hadron Collider ring, collide particles, then explore the frozen collision event — tap any particle to learn what it is and why it matters." />
 <meta name="twitter:image" content="https://images.weserv.nl/?url=pollitoproductions.github.io%2Fcern-simulator%2Fog.svg&amp;w=1200&amp;h=630&amp;fit=cover&amp;output=jpg" />
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -245,7 +245,7 @@
     font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:12.5px; line-height:1.5;
   }
 
-  /* ---------- frozen explosion (freeze-frame map) ---------- */
+  /* ---------- frozen collision event (freeze-frame map) ---------- */
   #freezeBtn {
     color:#231600; border-color:#ffc440; font-weight:700;
     background:linear-gradient(92deg,#ffc440,#ffe08a 60%,#7df0ff);
@@ -403,7 +403,7 @@
 </header>
 
 <nav id="views" aria-label="Camera views">
-  <button id="freezeBtn">✦ Frozen explosion</button>
+  <button id="freezeBtn">✦ Frozen collision event</button>
   <button data-view="ring" aria-pressed="true">◉ Whole ring</button>
   <button data-view="atlas" aria-pressed="false">ATLAS</button>
   <button data-view="collision" aria-pressed="false">Collision point</button>
@@ -438,7 +438,7 @@
     <button id="soundBtn" aria-pressed="false">Sound</button>
   </div>
 
-  <p class="hint">Drag to orbit 360° · pinch or scroll to zoom from the whole 27&nbsp;km ring down to single particle tracks. Tap a detector or magnet to inspect it. Then press <b>COLLIDE</b>: you'll dive from the whole ring into ATLAS and land inside the explosion as it freezes, particle by particle.</p>
+  <p class="hint">Drag to orbit 360° · pinch or scroll to zoom from the whole 27&nbsp;km ring down to single particle tracks. Tap a detector or magnet to inspect it. Then press <b>COLLIDE</b>: you'll dive from the whole ring into ATLAS and land inside the collision as it freezes, particle by particle.</p>
 
   <div class="desktopOnly">
     <h2>TRACK LEGEND</h2>
@@ -464,7 +464,7 @@
   <div class="sub" id="eventSub"></div>
   <div id="eventList"></div>
   <p id="eventNote"></p>
-  <button id="eventFreezeBtn" style="width:100%;margin-top:10px;min-height:44px;font-weight:700;color:#231600;border-color:#ffc440;background:linear-gradient(92deg,#ffc440,#ffe08a 60%,#7df0ff)">✦ Freeze an explosion and explore it</button>
+  <button id="eventFreezeBtn" style="width:100%;margin-top:10px;min-height:44px;font-weight:700;color:#231600;border-color:#ffc440;background:linear-gradient(92deg,#ffc440,#ffe08a 60%,#7df0ff)">✦ Freeze a collision event and explore it</button>
 </section>
 
 <section id="infoCard" class="plate">
@@ -485,7 +485,7 @@
 <div id="freezeUI">
   <header id="freezeBar" class="plate">
     <button id="fzBack">◉ CERN ring</button>
-    <div class="fzTitle">FROZEN <span>EXPLOSION</span></div>
+    <div class="fzTitle">FROZEN <span>COLLISION EVENT</span></div>
     <nav id="freezeTabs" aria-label="Which collision to freeze">
       <button data-fz="higgs" aria-pressed="true">Higgs boson</button>
       <button data-fz="top" aria-pressed="false">Top quarks</button>
@@ -500,7 +500,7 @@
   <section id="fzIndex" class="plate" aria-label="Every particle in this collision">
     <button id="fzIndexClose" aria-label="Close particle list">✕</button>
     <h3 id="fzIndexTitle">Every particle</h3>
-    <div class="sub">Tap one to find it in the explosion. “Gone already” means it decayed — its ghost marks where.</div>
+    <div class="sub">Tap one to find it in the collision event. “Gone already” means it decayed — its ghost marks where.</div>
     <div id="fzIndexList"></div>
   </section>
 
@@ -6886,7 +6886,7 @@ function updateLabels(){
 }
 
 
-/* ================= frozen explosion: a 3D map of one collision =================
+/* ================= frozen collision event: a 3D map of one collision =================
    A separate map, not the CERN scene: time runs from the beams arriving,
    through the hit and the decays, and then freezes with everything spread
    out. Every particle is an orb you can tap (or pick from the list), and
@@ -7602,7 +7602,7 @@ function fzStatus(p){
 }
 function fzPlainText(p){
   var ev = FZ_EVENTS[fzEventName];
-  return p.T.name + ' (' + p.d.label + ') — from "' + ev.title + '," a frozen CERN collision\n\n' +
+  return p.T.name + ' (' + p.d.label + ') — from "' + ev.title + '," a frozen CERN collision event\n\n' +
     'WHAT\u2019S HAPPENING HERE\n' + p.d.note + '\n\n' +
     'WHAT IS IT?\n' + p.T.what + '\n\n' +
     'WHY IT MATTERS\n' + p.T.why + '\n\n' +
@@ -7679,7 +7679,7 @@ function fzOverview(){
   $('particleCard').scrollTop = 0;
   $('pcList').addEventListener('click', function(){ fzToggleIndex(true); });
   $('pcCopyEv').addEventListener('click', function(){
-    fzCopy(ev.title + ' — a frozen CERN collision\n\n' + ev.sub + '\n\nParticles in this event: ' +
+    fzCopy(ev.title + ' — a frozen CERN collision event\n\n' + ev.sub + '\n\nParticles in this event: ' +
       fzParts.map(function(p){ return p.d.label + ' (' + p.T.name + ')'; }).join(', ') + '.', this);
   });
 }

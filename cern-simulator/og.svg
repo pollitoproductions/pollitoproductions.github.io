@@ -12657,6 +12657,6 @@
 <circle cx="604.7" cy="267.3" r="2.0" fill="#ffe600" opacity="1.00"/>
 <rect x="0" y="452" width="1200" height="178" fill="#02040a" opacity="0.74"/>
 <text x="60" y="532" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" letter-spacing="4" fill="#ffffff">CERN <tspan fill="#35e0ff">SIMULATOR</tspan></text>
-<text x="64" y="580" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#dceeff">Collide particles · Freeze the explosion · Tap every particle</text>
+<text x="64" y="580" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#dceeff">Collide particles · Freeze the collision event · Tap every particle</text>
 <text x="64" y="612" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#8fd8ff">© 2026 Brant Fuller</text>
 </svg>
