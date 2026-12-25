@@ -615,28 +615,30 @@ let armL,armR,legL,legR,playerBody;
   const heartTip=new THREE.Mesh(new THREE.ConeGeometry(0.16,0.24,4),mat(0xffffff));
   heartTip.position.set(0,1.42,0.45);heartTip.rotation.x=Math.PI;heartTip.rotation.y=Math.PI/4;
   heartTip.scale.z=0.45;playerBody.add(heartTip);
-  // head + sleek long BLACK hair, low volume, lying close to her head and back
+  // head + sleek long BLACK hair: ONE continuous mass (cap flowing into the
+  // back sheet, generous overlaps everywhere) so no skin strips show through,
+  // but kept close to her head and back — no extra volume.
   ball(0.58,0xffdfc4,0,2.28,0,1,0.96,0.96,playerBody);
-  ball(0.46,0x111114,0,1.92,-0.34,0.78,1.75,0.34,playerBody); // thin flat sheet of long hair down her back
-  ball(0.58,0x111114,0,2.46,-0.08,0.96,0.82,0.96,playerBody); // top of hair, hugging her head
+  ball(0.5,0x111114,0,1.82,-0.36,1.0,1.64,0.42,playerBody); // flat sheet of long hair down her back, tucked under the cap
+  ball(0.6,0x111114,0,2.36,-0.06,1.03,1.02,1.0,playerBody); // hair cap covering top, back and sides of her head
   [-1,1].forEach(s=>{
-    ball(0.18,0x111114,0.46*s,1.86,0.14,0.45,2.4,0.45,playerBody); // narrow side strands
-    ball(0.13,0x17171b,0.44*s,1.24,0.16,0.5,1.5,0.5,playerBody); // strand tips
+    ball(0.16,0x111114,0.5*s,1.95,0.18,0.55,2.6,0.7,playerBody); // side strands flowing out of the cap
+    ball(0.12,0x111114,0.48*s,1.42,0.2,0.55,1.6,0.65,playerBody); // strand tips, overlapping the strands above
   });
-  ball(0.56,0xffdfc4,0,2.24,0.13,0.94,0.9,0.9,playerBody); // face front
-  ball(0.44,0x111114,0,2.68,0.24,0.92,0.42,0.6,playerBody); // flat fringe
+  ball(0.56,0xffdfc4,0,2.24,0.16,0.92,0.92,0.92,playerBody); // face front, emerging from the hair
+  ball(0.44,0x111114,0,2.66,0.3,1.05,0.5,0.62,playerBody); // flat fringe, merged into the cap
   // small bow tucked in her hair
-  ball(0.12,0xff6b9d,0.3,2.84,0.2,1.25,0.7,0.6,playerBody);
-  ball(0.12,0xff6b9d,0.54,2.84,0.2,1.25,0.7,0.6,playerBody);
-  ball(0.08,0xffd66e,0.42,2.84,0.26,1,1,1,playerBody);
+  ball(0.12,0xff6b9d,0.3,2.78,0.22,1.25,0.7,0.6,playerBody);
+  ball(0.12,0xff6b9d,0.54,2.78,0.22,1.25,0.7,0.6,playerBody);
+  ball(0.08,0xffd66e,0.42,2.78,0.28,1,1,1,playerBody);
   // big eyes + blush + smile
   [-0.2,0.2].forEach(x=>{
-    ball(0.085,0x3a2a3f,x,2.34,0.6,1,1.35,0.5,playerBody).castShadow=false;
-    ball(0.032,0xffffff,x+0.03,2.42,0.65,1,1,0.5,playerBody).castShadow=false;
-    const bl=ball(0.11,0xffa8c8,x*1.75,2.16,0.52,1,0.65,0.4,playerBody);bl.castShadow=false;
+    ball(0.085,0x3a2a3f,x,2.34,0.65,1,1.35,0.5,playerBody).castShadow=false;
+    ball(0.032,0xffffff,x+0.03,2.42,0.7,1,1,0.5,playerBody).castShadow=false;
+    const bl=ball(0.11,0xffa8c8,x*1.75,2.16,0.56,1,0.65,0.4,playerBody);bl.castShadow=false;
   });
   const smile=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.028,6,14,Math.PI),mat(0xc95d7e));
-  smile.position.set(0,2.16,0.62);smile.rotation.z=Math.PI;playerBody.add(smile);
+  smile.position.set(0,2.16,0.68);smile.rotation.z=Math.PI;playerBody.add(smile);
   // arms (pivot at shoulder)
   function arm(side){
     const g=new THREE.Group();g.position.set(0.48*side,1.68,0);playerBody.add(g);
