@@ -89,15 +89,42 @@
   .albumCell.locked{opacity:.75;background:#f4eef8}
   .albumCell.locked .face{filter:grayscale(1);opacity:.45}
   #album{display:none}
+  /* ---------- travel map ---------- */
+  #mapOverlay{display:none;z-index:55}
+  #mapOverlay .panel{max-width:640px}
+  #mapScene{position:relative;height:min(430px,58dvh);min-height:330px;border-radius:28px;overflow:hidden;border:4px solid #fff;box-shadow:inset 0 0 0 3px rgba(140,110,180,.18),0 12px 28px rgba(120,80,140,.25);
+    background:
+      radial-gradient(circle at 18% 24%,rgba(255,255,255,.75) 0 7%,transparent 8%),
+      radial-gradient(circle at 82% 16%,rgba(255,255,255,.8) 0 6%,transparent 7%),
+      linear-gradient(180deg,#dff3ff 0%,#bfe9f7 34%,#a8ddc8 62%,#7ec8a8 100%)}
+  .mapBlob{position:absolute;border-radius:50%;pointer-events:none}
+  .mapPath{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .locBtn{position:absolute;transform:translate(-50%,-50%);width:158px;padding:10px 8px 9px;border-radius:24px;background:rgba(255,255,255,.94);border:3.5px solid #fff;box-shadow:0 10px 24px rgba(90,70,130,.32);color:#6b4a75;transition:transform .15s;z-index:2}
+  .locBtn:active{transform:translate(-50%,-50%) scale(.94)}
+  .locBtn .locEmoji{font-size:34px;line-height:1.1}
+  .locBtn .locName{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-size:17px;font-weight:800;line-height:1.12}
+  .locBtn .locWho{font-size:11.5px;font-weight:900;color:#a07aa8;line-height:1.3;margin-top:2px}
+  .locBtn .here{display:none;margin-top:5px;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff8fb8,#f75d97);border-radius:999px;padding:3px 10px}
+  .locBtn.isHere{border-color:#ffb7d5;outline:3px solid rgba(255,143,184,.55)}
+  .locBtn.isHere .here{display:inline-block}
+  #locForest{left:24%;top:66%} #locJungle{left:76%;top:68%}
+  #locArctic{left:25%;top:24%} #locBeach{left:75%;top:25%}
+  @media (max-width:640px){
+    .locBtn{width:128px;padding:8px 5px 7px;border-radius:20px}
+    .locBtn .locEmoji{font-size:27px}
+    .locBtn .locName{font-size:14.5px}
+    .locBtn .locWho{font-size:10.5px}
+    #mapScene{min-height:360px}
+  }
   .closeBtn{margin-top:18px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(160deg,#ff8fb8,#f75d97);padding:13px 40px;border-radius:999px;box-shadow:0 5px 0 #c93d72;min-height:54px}
   @media (max-width:640px){
-    #heartsBox{min-width:0;width:calc(100vw - 196px);padding:7px 12px 8px}
+    #heartsBox{min-width:0;width:calc(100vw - 222px);padding:7px 10px 8px}
     #heartsBox .next{font-size:11px;line-height:1.25}
-    #heartsBox .big{font-size:16.5px;white-space:nowrap}
+    #heartsBox .big{font-size:14px;white-space:nowrap}
     #weatherBar{top:calc(96px + env(safe-area-inset-top,0px))}
     #weatherBar button{padding:8px 9px;font-size:13.5px;white-space:nowrap}
-    #hint{top:calc(162px + env(safe-area-inset-top,0px));font-size:13.5px}
-    .roundBtn{width:48px;height:48px;font-size:22px}
+    #hint{top:calc(162px + env(safe-area-inset-top,0px));font-size:13px;white-space:normal;text-align:center;line-height:1.3}
+    .roundBtn{width:45px;height:45px;font-size:21px}
     #animalCard{width:calc(100vw - 24px);min-width:0;bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #toast{bottom:calc(320px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:15.5px}
     #lookHint{display:none}
@@ -123,6 +150,7 @@
     <div id="saveNote"></div>
   </div>
   <div id="topBtns">
+    <button class="roundBtn" id="btnMap" title="Travel map" aria-label="Travel map">🗺️</button>
     <button class="roundBtn" id="btnAlbum" title="My animal friends" aria-label="My animal friends">📖</button>
     <button class="roundBtn" id="btnDayNight" title="Day or night" aria-label="Day or night">🌙</button>
     <button class="roundBtn" id="btnMusic" title="Music on or off" aria-label="Music on or off">🎵</button>
@@ -159,11 +187,13 @@
     <div class="introFaces" style="font-size:52px;line-height:1.15">🐰🐹🐮🦉</div>
     <h1>Animal Care<br><span class="g">Meadow</span> <span class="b">🌈</span></h1>
     <p>Walk the quiet forest clearing — tall dark trees all around, wisteria hanging overhead, and tulips by the pond, the trees, and the cozy house. Pet and feed your friends, tuck them in for a nap, and splash with the baby koi and sea turtles.</p>
+    <p>Tap the <b>🗺️ map</b> to travel! Visit the <b>🌴 Jungle</b> with tigers and crocodiles, the <b>❄️ Arctic</b> with snow foxes and polar bears, and the <b>🏖️ Beach</b> — where you can swim in the ocean with dolphins and sharks! 🐬🦈</p>
     <p>Every bit of care earns <b style="color:#e7548c">Care Hearts 💗</b> — collect them to unlock new friends… maybe even <b>Clover, the legendary pink cow</b>, and a <b>legendary blue cow</b>! ✨</p>
     <div class="chips">
-      <span class="chip">🕹️ Joystick / WASD — walk</span>
+      <span class="chip">🕹️ Joystick / WASD — walk &amp; swim</span>
       <span class="chip">👀 Drag — look around</span>
       <span class="chip">👆 Tap an animal — say hi</span>
+      <span class="chip">🗺️ Map — travel the world</span>
       <span class="chip">🏠 Walk into the house</span>
     </div>
     <button id="playBtn">▶️ &nbsp;Play!</button>
@@ -176,8 +206,41 @@
     <h1 style="font-size:34px">📖 My Friends</h1>
     <p id="albumSub">Care for animals to unlock everyone!</p>
     <div id="albumGrid"></div>
-    <button class="closeBtn" id="albumClose">Back to the forest 🌿</button>
+    <button class="closeBtn" id="albumClose">Back to exploring 🌿</button>
     <div><button class="ghostBtn" id="albumNewGame">🌱 Start a new game</button></div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="mapOverlay">
+  <div class="panel">
+    <h1 style="font-size:34px">🗺️ Travel Map</h1>
+    <p>Where shall we go? Tap a place to travel there! ✈️</p>
+    <div id="mapScene">
+      <div class="mapBlob" style="left:-6%;top:52%;width:52%;height:52%;background:radial-gradient(circle,#2e6b4f 0%,#35785a 62%,transparent 72%);opacity:.85"></div>
+      <div class="mapBlob" style="right:-6%;top:50%;width:54%;height:54%;background:radial-gradient(circle,#1e7a4a 0%,#2f9e5f 60%,transparent 72%);opacity:.9"></div>
+      <div class="mapBlob" style="left:-4%;top:-8%;width:54%;height:46%;background:radial-gradient(circle,#ffffff 0%,#dff1fa 62%,transparent 74%)"></div>
+      <div class="mapBlob" style="right:-6%;top:-8%;width:56%;height:48%;background:radial-gradient(circle,#ffe9b8 0%,#8fd8f2 58%,transparent 74%)"></div>
+      <svg class="mapPath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M24,66 C38,50 62,82 76,68 M25,24 C40,38 60,10 75,25 M24,66 C14,50 36,38 25,24 M76,68 C88,52 64,38 75,25" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="3 2.4" stroke-linecap="round" opacity="0.95"/>
+      </svg>
+      <button class="locBtn isHere" id="locForest" data-loc="forest">
+        <div class="locEmoji">🌲🏠</div><div class="locName">Mystical Forest</div>
+        <div class="locWho">Clover, bunnies &amp; the cozy house</div><span class="here">📍 You are here</span>
+      </button>
+      <button class="locBtn" id="locJungle" data-loc="jungle">
+        <div class="locEmoji">🌴🐯</div><div class="locName">The Jungle</div>
+        <div class="locWho">Tigers, crocodiles &amp; monkeys</div><span class="here">📍 You are here</span>
+      </button>
+      <button class="locBtn" id="locArctic" data-loc="arctic">
+        <div class="locEmoji">❄️🐻‍❄️</div><div class="locName">The Arctic</div>
+        <div class="locWho">Snow foxes, polar bears &amp; penguins</div><span class="here">📍 You are here</span>
+      </button>
+      <button class="locBtn" id="locBeach" data-loc="beach">
+        <div class="locEmoji">🏖️🐬</div><div class="locName">The Beach</div>
+        <div class="locWho">Dolphins &amp; sharks — swim in the ocean!</div><span class="here">📍 You are here</span>
+      </button>
+    </div>
+    <button class="closeBtn" id="mapClose">Stay here 🌿</button>
   </div>
 </div>
 
@@ -223,7 +286,7 @@ sun.position.set(45,60,25); sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
 sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=75;sun.shadow.camera.bottom=-75;
 sun.shadow.camera.far=180; sun.shadow.bias=-0.0006;
-scene.add(sun);
+scene.add(sun);scene.add(sun.target);
 const houseLight=new THREE.PointLight(0xffc98a,0,26); scene.add(houseLight);
 
 function mat(color,opts){return new THREE.MeshStandardMaterial(Object.assign({color:color,roughness:0.9,metalness:0},opts||{}));}
@@ -251,6 +314,39 @@ function cyl(rt,rb,h,color,x,y,z,parent,seg){
 const WORLD_R=64;
 const POND={x:27,z:17,rx:13,rz:9.5};
 const HOUSE_POS=V3(-25,0,-21);
+/* ---- travel locations: each place lives far apart in one big world ---- */
+const LOCATIONS={
+  forest:{id:"forest",name:"Mystical Forest",emoji:"🌲",origin:[0,0],spawn:[0,16],camYaw:0.5,
+    arrive:"🌲 Welcome home to the Mystical Forest!",
+    skyDay:0x9fc9d8,skyRain:0x5f7a90,skyWind:0x7599ad,skySnow:0xb9cdd6,skyNight:0x232348,fogNear:52,fogFar:138},
+  jungle:{id:"jungle",name:"The Jungle",emoji:"🌴",origin:[420,0],spawn:[420,26],camYaw:0.35,
+    arrive:"🌴 Welcome to the Jungle! Tigers and crocodiles live here!",
+    skyDay:0x9fd8c0,skyRain:0x4f7a6a,skyWind:0x7ab8a0,skySnow:0xb9d8cc,skyNight:0x14281f,fogNear:40,fogFar:115},
+  arctic:{id:"arctic",name:"The Arctic",emoji:"❄️",origin:[-420,0],spawn:[-420,24],camYaw:0.35,
+    arrive:"❄️ Welcome to the Arctic! Brrr — snow foxes and polar bears!",
+    skyDay:0xcfe6f2,skyRain:0x8aa8bc,skyWind:0xaac8dc,skySnow:0xdcecf4,skyNight:0x1c2a4a,fogNear:48,fogFar:132},
+  beach:{id:"beach",name:"The Beach",emoji:"🏖️",origin:[0,420],spawn:[0,439],camYaw:0,
+    arrive:"🏖️ Welcome to the Beach! Walk into the ocean to swim with dolphins and sharks! 🐬🦈",
+    skyDay:0x8fd8f2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x1e2c52,fogNear:58,fogFar:165}
+};
+let currentLoc="forest";
+let pendingLoc=null;
+function locOf(id){return LOCATIONS[id]||LOCATIONS.forest;}
+/* water in each place, in local coordinates (forest pond handled by POND) */
+const LOC_WATER={
+  forest:[{x:POND.x,z:POND.z,rx:POND.rx,rz:POND.rz}],
+  jungle:[{x:24,z:12,rx:15,rz:10}],
+  arctic:[{x:-22,z:14,rx:16,rz:10.5}],
+  beach:[{x:0,z:-30,rx:60,rz:35}]
+};
+function inLocWater(locId,wx,wz,pad){
+  const o=locOf(locId).origin,lx=wx-o[0],lz=wz-o[1];
+  return (LOC_WATER[locId]||[]).some(w=>{
+    const dx=(lx-w.x)/(w.rx+(pad||0)),dz=(lz-w.z)/(w.rz+(pad||0));
+    return dx*dx+dz*dz<1;
+  });
+}
+function isSwimmerDef(def){return !!(def.pond||def.swim);}
 const colliders=[]; // {x,z,r}
 const swayThings=[]; // {obj,phase,amt,base}
 const treePositions=[];
@@ -705,26 +801,425 @@ function pushOutOfSegment(pos,seg,r){
   if(d<r&&d>0.0001){pos.x=cx+ox/d*r;pos.z=cz+oz/d*r;}
   else if(d<=0.0001){pos.x=cx+r;}
 }
-function collideWorld(pos,r,isPlayer){
-  const dCenter=Math.hypot(pos.x,pos.z);
-  if(dCenter>WORLD_R){pos.x*=WORLD_R/dCenter;pos.z*=WORLD_R/dCenter;}
-  if(inPond(pos.x,pos.z,-0.4)){
-    // push to pond edge
-    const dx=(pos.x-POND.x)/POND.rx,dz=(pos.z-POND.z)/POND.rz;
-    const d=Math.hypot(dx,dz)||0.001,s=1.02/d;
-    pos.x=POND.x+dx*s*POND.rx;pos.z=POND.z+dz*s*POND.rz;
+function collideWorld(pos,r,isPlayer,locId){
+  const loc=locId||currentLoc,o=locOf(loc).origin;
+  const lx=pos.x-o[0],lz=pos.z-o[1];
+  const dCenter=Math.hypot(lx,lz);
+  if(dCenter>WORLD_R){pos.x=o[0]+lx*WORLD_R/dCenter;pos.z=o[1]+lz*WORLD_R/dCenter;}
+  // forest pond & jungle crocodile pool: keep feet on the bank
+  // (the beach ocean is for swimming, the arctic pond is frozen solid!)
+  if(loc==="forest"||loc==="jungle"){
+    const w=LOC_WATER[loc][0];
+    const cx=o[0]+w.x,cz=o[1]+w.z;
+    const dx=(pos.x-cx)/w.rx,dz=(pos.z-cz)/w.rz;
+    if(dx*dx+dz*dz<0.92){
+      const d=Math.hypot(dx,dz)||0.001,s=1.0/d;
+      pos.x=cx+dx*s*w.rx;pos.z=cz+dz*s*w.rz;
+    }
   }
   for(const c of colliders){
     const dx=pos.x-c.x,dz=pos.z-c.z,d=Math.hypot(dx,dz),min=c.r+r;
     if(d<min&&d>0.001){pos.x=c.x+dx/d*min;pos.z=c.z+dz/d*min;}
   }
-  if(Math.hypot(pos.x-HOUSE_POS.x,pos.z-HOUSE_POS.z)<13)
+  if(loc==="forest"&&Math.hypot(pos.x-HOUSE_POS.x,pos.z-HOUSE_POS.z)<13)
     for(const s of wallSegs)pushOutOfSegment(pos,s,r+0.22);
+}
+function playerSwimming(){
+  return currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,-1.5);
 }
 function isInsideHouse(pos){
   const l=worldToHouseLocal(pos);
   return Math.abs(l.x)<5.7&&l.z>-4.7&&l.z<4.7;
 }
+
+/* ================= travel locations: jungle, arctic, beach ================= */
+const auroraMats=[],beachFoam=[];
+function locGroup(id){
+  const g=new THREE.Group();
+  g.position.set(locOf(id).origin[0],0,locOf(id).origin[1]);
+  scene.add(g);return g;
+}
+function locCollider(id,x,z,r){
+  const o=locOf(id).origin;colliders.push({x:o[0]+x,z:o[1]+z,r:r});
+}
+function groundDisc(g,r,color,y){
+  const m=new THREE.Mesh(new THREE.CircleGeometry(r,48),mat(color));
+  m.rotation.x=-Math.PI/2;m.position.y=y||0;m.receiveShadow=true;g.add(m);return m;
+}
+function ellipseDisc(g,cx,cz,rx,rz,color,y,opts){
+  const m=new THREE.Mesh(new THREE.CircleGeometry(1,40),mat(color,opts||{}));
+  m.rotation.x=-Math.PI/2;m.scale.set(rx,rz,1);m.position.set(cx,y,cz);
+  m.receiveShadow=true;g.add(m);return m;
+}
+function instancedIn(g,geo,material,list,place,colors){
+  const inst=new THREE.InstancedMesh(geo,material,list.length);
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
+  list.forEach((it,i)=>{
+    place(it,m4,q,e);inst.setMatrixAt(i,m4);
+    if(colors)inst.setColorAt(i,colors[i%colors.length]);
+  });
+  g.add(inst);return inst;
+}
+function grassTufts(g,n,cols,avoid){
+  const list=[];
+  for(let i=0;i<n;i++){
+    const a=srand()*Math.PI*2,r=4+srand()*58;
+    const x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(avoid&&avoid(x,z))continue;
+    list.push({x:x,z:z,s:rand(0.7,1.5),rot:rand(0,3),tilt:rand(-0.2,0.2)});
+  }
+  const geo=new THREE.ConeGeometry(0.17,1.15,5);geo.translate(0,0.57,0);
+  instancedIn(g,geo,addWindSway(mat(0xffffff),0.34),list,(t,m,q,e)=>{
+    e.set(t.tilt,t.rot,t.tilt);q.setFromEuler(e);
+    m.compose(V3(t.x,0,t.z),q,V3(t.s,t.s,t.s));
+  },cols.map(c=>new THREE.Color(c)));
+}
+function makePalm(g,x,z,s,lean,frondCol){
+  const tree=new THREE.Group();tree.position.set(x,0,z);tree.scale.setScalar(s);g.add(tree);
+  let px=0,py=0;
+  for(let i=0;i<4;i++){ // gently curving trunk
+    const seg=cyl(0.3-i*0.035,0.36-i*0.035,1.7,0xa9744f,px,py+0.85,0,tree,9);
+    seg.rotation.z=lean*(0.35+i*0.3);px+=lean*(0.55+i*0.42);py+=1.55;
+  }
+  const top=new THREE.Group();top.position.set(px,py+0.25,0);tree.add(top);
+  for(let i=0;i<7;i++){
+    const a=i/7*Math.PI*2;
+    const frond=ball(1.55,frondCol||0x2f9e5f,Math.cos(a)*1.45,0.28,Math.sin(a)*1.45,1.45,0.16,0.5,top);
+    frond.rotation.y=-a;frond.rotation.z=Math.cos(a)*-0.42;frond.rotation.x=Math.sin(a)*0.42;
+  }
+  ball(0.34,0x8a5a3b,-0.3,-0.28,0.2,1,1,1,top);
+  ball(0.3,0x8a5a3b,0.32,-0.3,-0.15,1,1,1,top);
+  ball(0.26,0xffd66e,0.05,-0.42,0.38,0.8,1.25,0.8,top); // bananas!
+  tree.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+  swayThings.push({obj:top,phase:rand(0,6.28),amt:0.045,base:0});
+  return tree;
+}
+
+/* ---------- 🌴 THE JUNGLE ---------- */
+(function buildJungle(){
+  const g=locGroup("jungle");
+  groundDisc(g,150,0x17512f,0);
+  groundDisc(g,76,0x27804c,0.02);
+  for(let i=0;i<18;i++){
+    const a=srand()*Math.PI*2,r=10+srand()*52;
+    const p=groundDisc(g,rand(3.5,8),i%2?0x35965c:0x277a48,0.035);
+    p.position.x=Math.cos(a)*r;p.position.z=Math.sin(a)*r;
+  }
+  // crocodile pool with a little waterfall
+  ellipseDisc(g,24,12,16.8,11.8,0xcbbfa3,0.045);
+  ellipseDisc(g,24,12,15,10,0x2ec4b6,0.13,{transparent:true,opacity:0.85,roughness:0.25,emissive:0x117a72,emissiveIntensity:0.22});
+  [[18,8],[29,16],[23,6]].forEach((p,i)=>{
+    const pad=cyl(1.15,1.15,0.09,0x2f9e5f,p[0],0.19,p[1],g,16);pad.scale.z=0.88;
+    if(i===0)ball(0.3,0xff9ec6,p[0]+0.3,0.4,p[1],1,0.75,1,g);
+  });
+  for(let i=0;i<22;i++){ // reeds
+    const a=i/22*Math.PI*2+rand(-0.08,0.08);
+    const x=24+Math.cos(a)*rand(15.4,16.6),z=12+Math.sin(a)*rand(10.4,11.6);
+    const blade=cyl(0.035,0.07,rand(1.6,2.6),0x1e7a4a,x,1,z,g,5);
+    blade.rotation.z=rand(-0.16,0.16);
+  }
+  // cliff + waterfall tumbling into the pool
+  const cliff=new THREE.Group();cliff.position.set(43,0,12);g.add(cliff);
+  [[0,2.2,0,4.6],[1.5,4.6,-2.4,3.6],[-0.6,5.2,2.6,3.2],[0.8,7.4,0,2.8]].forEach(r=>{
+    const rock=ball(r[3],0x7a8a7d,r[0],r[1],r[2],1,0.82,1,cliff);rock.castShadow=true;
+    ball(r[3]*0.62,0x2f9e5f,r[0]-0.5,r[1]+r[3]*0.62,r[2],1,0.45,1,cliff); // mossy top
+  });
+  for(let i=0;i<4;i++){
+    const fall=box(0.72,8.6,0.22,0xbfefff,-3.1,4.4,-1.5+i*1.0,cliff);
+    fall.material=mat(0x9fe3ff,{transparent:true,opacity:0.72,emissive:0x4aa8d8,emissiveIntensity:0.35});
+    fall.rotation.z=0.1;
+  }
+  for(let i=0;i<7;i++)ball(rand(0.4,0.8),0xffffff,39.4+rand(-0.8,0.8),0.3,12+rand(-2.2,2.2),1,0.55,1,g); // foam
+  locCollider("jungle",43,12,4.6);
+  // broad jungle trees with hanging vines
+  function jungleTree(x,z,s){
+    const t=new THREE.Group();t.position.set(x,0,z);t.scale.setScalar(s);g.add(t);
+    cyl(0.42,0.66,4.4,0x6b4a35,0,2.2,0,t,10);
+    const top=new THREE.Group();top.position.y=4.1;t.add(top);
+    const greens=[0x1e7a4a,0x2f9e5f,0x35b06a,0x277a48];
+    ball(2.6,greens[0],0,1.5,0,1,0.85,1,top);
+    ball(1.9,greens[1],1.8,0.8,0.4,1,0.85,1,top);
+    ball(1.8,greens[2],-1.7,0.95,-0.3,1,0.85,1,top);
+    ball(1.5,greens[3],0.2,2.7,-0.3,1,0.85,1,top);
+    for(let i=0;i<5;i++){ // vines with leaves
+      const a=rand(0,Math.PI*2),vx=Math.cos(a)*rand(1.4,2.3),vz=Math.sin(a)*rand(1.4,2.3);
+      const len=rand(1.6,3);
+      cyl(0.045,0.045,len,0x2e7a52,vx,0.9-len/2,vz,top,5);
+      ball(0.3,0x35b06a,vx,0.9-len,vz,1,1.35,1,top);
+      ball(0.22,0xff9ec6,vx,0.72-len,vz,1,1,1,top); // orchid on the vine
+    }
+    t.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+    swayThings.push({obj:top,phase:rand(0,6.28),amt:0.032,base:0});
+    locCollider("jungle",x,z,0.95*s);
+  }
+  [[-20,-18,1.25],[-38,4,1.4],[-12,34,1.2],[14,-34,1.35],[38,-22,1.25],[-30,-34,1.15],
+   [2,44,1.3],[46,34,1.2],[-46,-20,1.35],[30,44,1.15],[-44,28,1.2],[52,-4,1.3]].forEach(t=>jungleTree(t[0],t[1],t[2]));
+  [[-16,16,1.05,0.16],[8,20,0.95,-0.2],[-28,-2,1.1,0.22],[16,-14,1,-0.14],[-6,-30,1.08,0.18],
+   [40,26,0.95,-0.24],[-40,40,1,0.14],[52,18,1.05,-0.18]].forEach(p=>{
+    makePalm(g,p[0],p[1],p[2],p[3]);locCollider("jungle",p[0],p[1],0.8);
+  });
+  // giant leaves, orchids, rocks
+  for(let i=0;i<26;i++){
+    const a=srand()*Math.PI*2,r=9+srand()*50,x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(inLocWater("jungle",420+x,z,2))continue;
+    const leaf=ball(rand(0.8,1.25),i%2?0x2f9e5f:0x35b06a,x,0.5,z,1.5,0.16,0.75,g);
+    leaf.rotation.set(rand(-0.5,-0.15),rand(0,3),rand(-0.3,0.3));
+  }
+  for(let i=0;i<42;i++){
+    const a=srand()*Math.PI*2,r=6+srand()*54,x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(inLocWater("jungle",420+x,z,1.5))continue;
+    cyl(0.035,0.05,0.7,0x1e7a4a,x,0.35,z,g,5);
+    ball(0.2,[0xff6b9d,0xffab4a,0xc9aef2,0xff8fa8][i%4],x,0.82,z,1,0.85,1,g);
+    ball(0.09,0xffe27a,x,0.94,z,1,0.8,1,g);
+  }
+  for(let i=0;i<14;i++){
+    const a=srand()*Math.PI*2,r=12+srand()*48;
+    ball(rand(0.5,1.1),0x8a9a8d,Math.cos(a)*r,0.3,Math.sin(a)*r,1,0.62,0.85,g);
+  }
+  grassTufts(g,520,[0x2f9e5f,0x35b06a,0x277a48,0x4cc476],(x,z)=>inLocWater("jungle",420+x,z,1));
+  // dense jungle ring all around
+  const trunks=[],canopies=[];
+  for(let i=0;i<120;i++){
+    const ring=i<66?rand(68,74):rand(80,90);
+    const a=i/120*Math.PI*4+rand(-0.04,0.04),h=rand(13,22);
+    const x=Math.cos(a)*ring,z=Math.sin(a)*ring;
+    trunks.push({x:x,z:z,h:h*0.6,r:0.5+h*0.03});
+    canopies.push({x:x,y:h*0.82,z:z,r:h*0.3});
+    canopies.push({x:x+rand(-2,2),y:h*0.66,z:z+rand(-2,2),r:h*0.22});
+  }
+  instancedIn(g,new THREE.CylinderGeometry(0.7,1,1,7),mat(0x54382a),trunks,(t,m,q)=>{
+    m.compose(V3(t.x,t.h/2,t.z),q,V3(t.r,t.h,t.r));});
+  instancedIn(g,new THREE.SphereGeometry(1,11,8),mat(0xffffff),canopies,(c,m,q)=>{
+    m.compose(V3(c.x,c.y,c.z),q,V3(c.r,c.r*0.78,c.r));
+  },[0x17512f,0x1e6b42,0x277a48,0x14503a].map(c=>new THREE.Color(c)));
+})();
+
+/* ---------- ❄️ THE ARCTIC ---------- */
+(function buildArctic(){
+  const g=locGroup("arctic");
+  groundDisc(g,150,0xdcecf4,0);
+  groundDisc(g,76,0xf2f9fc,0.02);
+  for(let i=0;i<16;i++){
+    const a=srand()*Math.PI*2,r=10+srand()*52;
+    const p=groundDisc(g,rand(3.5,8),i%2?0xe2f0f8:0xffffff,0.035);
+    p.position.x=Math.cos(a)*r;p.position.z=Math.sin(a)*r;
+  }
+  // frozen ice pond you can walk (and slide!) on
+  ellipseDisc(g,-22,14,17.6,12.1,0xffffff,0.04);
+  ellipseDisc(g,-22,14,16,10.5,0xa8ddf7,0.1,{transparent:true,opacity:0.92,roughness:0.18,emissive:0x5aa7e8,emissiveIntensity:0.16});
+  for(let i=0;i<9;i++){ // sparkly cracks in the ice
+    const crack=box(rand(2.5,5.5),0.03,0.14,0xffffff,-22+rand(-11,11),0.13,14+rand(-6.5,6.5),g);
+    crack.rotation.y=rand(0,3.14);crack.material=mat(0xffffff,{transparent:true,opacity:0.75});
+  }
+  // cozy igloo
+  const igloo=new THREE.Group();igloo.position.set(27,0,-19);igloo.rotation.y=-0.7;g.add(igloo);
+  const dome=ball(4.6,0xf7fcff,0,0.4,0,1,0.78,1,igloo);dome.castShadow=true;
+  [1.5,2.7,3.75].forEach((y,i)=>{
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(4.55-i*0.95,0.09,6,36),mat(0xcfe6f2));
+    ring.position.y=y;ring.rotation.x=Math.PI/2;igloo.add(ring);
+  });
+  const tunnel=cyl(1.25,1.25,3.4,0xeaf4fa,0,1.05,4.6,igloo,14);
+  tunnel.rotation.x=Math.PI/2;tunnel.castShadow=true;
+  const doorHole=new THREE.Mesh(new THREE.CircleGeometry(1.02,20),mat(0x3a4a6b));
+  doorHole.position.set(0,1.05,6.32);igloo.add(doorHole);
+  ball(0.3,0xffd66e,0,4.15,0,1,1,1,igloo); // warm light on top
+  locCollider("arctic",27,-19,5);
+  // snowman friend near spawn
+  const snowman=new THREE.Group();snowman.position.set(7,0,20);snowman.rotation.y=0.5;g.add(snowman);
+  ball(1.05,0xffffff,0,0.85,0,1,0.92,1,snowman);
+  ball(0.72,0xffffff,0,2.15,0,1,1,1,snowman);
+  const carrot=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.62,8),mat(0xff8a3c));
+  carrot.position.set(0,2.12,0.82);carrot.rotation.x=Math.PI/2;snowman.add(carrot);
+  [-0.24,0.24].forEach(x=>ball(0.08,0x3a2a3f,x,2.38,0.64,1,1,0.6,snowman));
+  const scarf=new THREE.Mesh(new THREE.TorusGeometry(0.56,0.17,8,20),mat(0xff6b9d));
+  scarf.position.y=1.68;scarf.rotation.x=Math.PI/2;snowman.add(scarf);
+  box(0.34,0.85,0.1,0xff6b9d,0.42,1.15,0.55,snowman);
+  [-1,1].forEach(s=>{
+    const arm=cyl(0.05,0.07,1.5,0x6b4a35,1.05*s,2.0,0,snowman,6);
+    arm.rotation.z=s*1.05;
+  });
+  snowman.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+  locCollider("arctic",7,20,1.2);
+  // snowy pine trees
+  function snowPine(x,z,s){
+    const t=new THREE.Group();t.position.set(x,0,z);t.scale.setScalar(s);g.add(t);
+    cyl(0.3,0.46,2,0x6b4a35,0,1,0,t,9);
+    [[2.15,3.1,2.6],[1.65,2.6,4.3],[1.12,2.1,5.9]].forEach(c=>{
+      const cone=new THREE.Mesh(new THREE.ConeGeometry(c[0],c[1],10),mat(0x2c5a5e));
+      cone.position.y=c[2];cone.castShadow=true;t.add(cone);
+      const cap=new THREE.Mesh(new THREE.ConeGeometry(c[0]*0.62,c[1]*0.5,10),mat(0xffffff));
+      cap.position.y=c[2]+c[1]*0.3;t.add(cap);
+    });
+    swayThings.push({obj:t,phase:rand(0,6.28),amt:0.01,base:0});
+    locCollider("arctic",x,z,0.85*s);
+  }
+  [[-14,-24,1.2],[16,30,1.1],[-40,-8,1.35],[38,14,1.25],[-6,-40,1.3],[46,-28,1.15],
+   [-46,32,1.2],[8,-18,0.95],[-34,40,1.1],[52,36,1.3],[30,44,1.05],[-52,-30,1.25]].forEach(t=>snowPine(t[0],t[1],t[2]));
+  // icebergs, snow mounds, ice crystals
+  [[-48,-44,5],[44,48,4.4],[-56,8,3.8],[56,-8,4.8],[0,-56,5.4]].forEach(b=>{
+    const berg=new THREE.Mesh(new THREE.ConeGeometry(b[2],b[2]*1.5,6),mat(0xcfeaf7,{roughness:0.35}));
+    berg.position.set(b[0],b[2]*0.55,b[1]);berg.rotation.y=rand(0,3);berg.castShadow=true;g.add(berg);
+    const tip=new THREE.Mesh(new THREE.ConeGeometry(b[2]*0.55,b[2]*0.9,6),mat(0xffffff));
+    tip.position.set(b[0],b[2]*1.15,b[1]);g.add(tip);
+    locCollider("arctic",b[0],b[1],b[2]*0.85);
+  });
+  for(let i=0;i<30;i++){
+    const a=srand()*Math.PI*2,r=9+srand()*52,x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(inLocWater("arctic",-420+x,z,1))continue;
+    ball(rand(0.8,2),0xffffff,x,0.12,z,1,0.38,1,g);
+  }
+  for(let i=0;i<12;i++){
+    const a=srand()*Math.PI*2,r=14+srand()*44,x=Math.cos(a)*r,z=Math.sin(a)*r;
+    for(let k=0;k<3;k++){
+      const cry=new THREE.Mesh(new THREE.ConeGeometry(0.32,rand(1.2,2.2),6),
+        mat(0x9fe3ff,{transparent:true,opacity:0.88,emissive:0x4aa8d8,emissiveIntensity:0.4,roughness:0.2}));
+      cry.position.set(x+rand(-0.6,0.6),0.7,z+rand(-0.6,0.6));
+      cry.rotation.z=rand(-0.3,0.3);g.add(cry);
+    }
+  }
+  grassTufts(g,180,[0xffffff,0xe2f0f8,0xcfe6f2],(x,z)=>inLocWater("arctic",-420+x,z,0.5));
+  // ring of snowy mountains
+  const peaks=[];
+  for(let i=0;i<96;i++){
+    const ring=i<52?rand(70,78):rand(86,98);
+    const a=i/96*Math.PI*4+rand(-0.04,0.04);
+    peaks.push({x:Math.cos(a)*ring,z:Math.sin(a)*ring,r:rand(7,12),h:rand(13,24),rot:rand(0,3)});
+  }
+  instancedIn(g,new THREE.ConeGeometry(1,1,7),mat(0xffffff),peaks,(p,m,q,e)=>{
+    e.set(0,p.rot,0);q.setFromEuler(e);
+    m.compose(V3(p.x,p.h/2-1,p.z),q,V3(p.r,p.h,p.r));
+  },[0xeaf4fa,0xd4e8f4,0xffffff,0xc4dcee].map(c=>new THREE.Color(c)));
+  // aurora ribbons for arctic nights
+  [[0x63ffb0,52,-72,0.16],[0xb79ced,60,-84,0.13],[0x6fd3f2,45,-62,0.12]].forEach(aur=>{
+    const m=mat(aur[0],{transparent:true,opacity:0,emissive:aur[0],emissiveIntensity:1.2,side:THREE.DoubleSide,depthWrite:false});
+    const ribbon=new THREE.Mesh(new THREE.TorusGeometry(72,1.5,6,42,1.9),m);
+    ribbon.position.set(0,aur[1],aur[2]);ribbon.rotation.set(0.35,0,2.25);ribbon.scale.y=0.32;
+    g.add(ribbon);auroraMats.push({mat:m,max:aur[3]+0.35});
+  });
+})();
+
+/* ---------- 🏖️ THE BEACH ---------- */
+(function buildBeach(){
+  const g=locGroup("beach");
+  groundDisc(g,160,0xf2dcab,0);
+  groundDisc(g,80,0xf5dfa8,0.02);
+  for(let i=0;i<14;i++){
+    const a=srand()*Math.PI*2,r=12+srand()*50;
+    const x=Math.cos(a)*r,z=Math.abs(Math.sin(a)*r)*0.9+8; // sandy side only
+    const p=groundDisc(g,rand(3,7),i%2?0xf7e3b0:0xfff0c8,0.035);
+    p.position.x=x;p.position.z=z;
+  }
+  // the ocean — walk right in and swim!
+  ellipseDisc(g,0,-30,62,37,0xe8d9a8,0.04); // wet sand rim
+  const ocean=ellipseDisc(g,0,-30,60,35,0x2ec4d8,0.11,
+    {transparent:true,opacity:0.8,roughness:0.22,emissive:0x1a7fae,emissiveIntensity:0.22});
+  ocean.receiveShadow=false;
+  ellipseDisc(g,0,-38,44,25,0x1a9ec4,0.09,{transparent:true,opacity:0.55,roughness:0.25});
+  [1.0,0.9,0.78].forEach((s,i)=>{ // foamy wave rings that breathe
+    const foam=new THREE.Mesh(new THREE.TorusGeometry(1,0.011,6,64),
+      mat(0xffffff,{transparent:true,opacity:0.85-i*0.18}));
+    foam.rotation.x=Math.PI/2;foam.scale.set(60*s,35*s,1);
+    foam.position.set(0,0.17+i*0.012,-30);g.add(foam);
+    beachFoam.push({mesh:foam,base:s,phase:i*1.4});
+  });
+  // coral, seaweed and rocks in the shallows
+  for(let i=0;i<16;i++){
+    const x=rand(-46,46),z=rand(-52,-8);
+    if(!inLocWater("beach",x,420+z,-4))continue;
+    const col=[0xff8fa8,0xffab7a,0xc9aef2,0xff6b9d][i%4];
+    for(let k=0;k<4;k++){
+      const c=new THREE.Mesh(new THREE.ConeGeometry(0.3,rand(0.8,1.6),7),mat(col));
+      c.position.set(x+rand(-0.8,0.8),0.32,z+rand(-0.8,0.8));
+      c.rotation.z=rand(-0.35,0.35);g.add(c);
+    }
+    ball(0.42,col,x,0.22,z,1,0.7,1,g);
+  }
+  for(let i=0;i<20;i++){
+    const x=rand(-50,50),z=rand(-54,-6);
+    if(!inLocWater("beach",x,420+z,-3))continue;
+    const weed=new THREE.Mesh(new THREE.ConeGeometry(0.24,rand(1.4,2.4),6),mat(0x2e9e6a));
+    weed.position.set(x,0.55,z);weed.rotation.z=rand(-0.3,0.3);g.add(weed);
+    swayThings.push({obj:weed,phase:rand(0,6.28),amt:0.09,base:0});
+  }
+  [[-52,-16,2.6],[54,-22,3.1],[-44,2,1.8],[48,4,2.1]].forEach(r=>{
+    ball(r[2],0xb9c4cc,r[0],0.4,r[1],1,0.62,0.9,g).castShadow=true;
+    ball(r[2]*0.55,0xd4dde4,r[0]+r[2]*0.5,r[2]*0.55,r[1],1,0.7,1,g);
+    locCollider("beach",r[0],r[1],r[2]*0.9);
+  });
+  // palms leaning over the sand
+  [[-20,16,1.05,0.24],[22,18,1,-0.26],[-38,30,1.12,0.16],[40,34,1.08,-0.18],
+   [-8,44,1,0.2],[14,48,1.1,-0.14],[-52,44,1.05,0.22],[54,48,1,-0.2]].forEach(p=>{
+    makePalm(g,p[0],p[1],p[2],p[3],0x35b06a);locCollider("beach",p[0],p[1],0.8);
+  });
+  // beach umbrella, towel and ball
+  const umb=new THREE.Group();umb.position.set(-16,0,26);umb.rotation.z=0.16;g.add(umb);
+  cyl(0.07,0.07,3.6,0xffffff,0,1.8,0,umb,8);
+  const canopy=new THREE.Mesh(new THREE.ConeGeometry(3,1.15,12),mat(0xff8fb8));
+  canopy.position.y=3.75;canopy.castShadow=true;umb.add(canopy);
+  const canopy2=new THREE.Mesh(new THREE.ConeGeometry(3.02,1.16,12,1,true,0,Math.PI),mat(0xffffff,{side:THREE.DoubleSide}));
+  canopy2.position.y=3.76;umb.add(canopy2);
+  ball(0.22,0xffd66e,0,4.45,0,1,1,1,umb);
+  locCollider("beach",-16,26,0.5);
+  box(3.4,0.09,5.4,0x7ec8f7,-13.4,0.07,27.5,g,0.3);
+  box(3.4,0.1,1.1,0xffffff,-13.4,0.08,26.2,g,0.3);
+  box(3.4,0.1,1.1,0xffb7d5,-13.4,0.08,28.8,g,0.3);
+  const beachBall=ball(0.85,0xffffff,-10.5,0.85,24,1,1,1,g);
+  ball(0.86,0xff6b9d,-10.5,0.85,24,0.45,1,1,g);
+  ball(0.86,0x5aa7e8,-10.5,0.85,24,1,0.45,1,g);
+  beachBall.castShadow=true;
+  // sandcastle with flags
+  const castle=new THREE.Group();castle.position.set(17,0,28);g.add(castle);
+  box(4.6,1.5,3.6,0xf0d49a,0,0.75,0,castle);
+  [[-1.9,-1.3],[1.9,-1.3],[-1.9,1.3],[1.9,1.3]].forEach(p=>{
+    cyl(0.72,0.85,2.6,0xf7e0ac,p[0],1.3,p[1],castle,12);
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(0.85,0.9,12),mat(0xe8c98a));
+    cone.position.set(p[0],3.05,p[1]);castle.add(cone);
+  });
+  cyl(1.05,1.25,3.6,0xf7e0ac,0,1.8,0,castle,14);
+  const flagPole=cyl(0.045,0.045,1.6,0xffffff,0,4.3,0,castle,6);
+  const flag=box(1.15,0.62,0.06,0xff6b9d,0.6,4.75,0,castle);
+  swayThings.push({obj:flag,phase:1,amt:0.14,base:0});
+  box(1.1,1.5,0.24,0xc9a86c,0,0.75,1.85,castle); // castle door
+  castle.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+  locCollider("beach",17,28,3.1);
+  // wooden pier out over the water
+  const pier=new THREE.Group();pier.position.set(-27,0,2);g.add(pier);
+  for(let i=0;i<12;i++)box(3.2,0.18,1.55,0xc99a68,0,0.85,4-i*1.72,pier);
+  for(let i=0;i<6;i++)[-1.35,1.35].forEach(x=>
+    cyl(0.14,0.14,1.7,0xa9744f,x,0.1,3.4-i*3.4,pier,8));
+  box(3.4,0.16,0.3,0xa9744f,0,1.55,-14.6,pier);
+  [-1.5,1.5].forEach(x=>cyl(0.09,0.09,1.5,0xa9744f,x,0.9,-14.6,pier,8));
+  pier.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+  // little lighthouse on the rocks
+  const light=new THREE.Group();light.position.set(46,0,20);g.add(light);
+  ball(3.4,0xb9c4cc,0,0.3,0,1,0.5,1,light);
+  cyl(1.7,2.15,3.2,0xffffff,0,2.4,0,light,16);
+  cyl(1.48,1.72,2.6,0xff6b7a,0,5.3,0,light,16);
+  cyl(1.28,1.48,2.4,0xffffff,0,7.8,0,light,16);
+  cyl(1.05,1.05,1.3,0xffe9a8,0,9.6,0,light,12).material=
+    mat(0xffe9a8,{emissive:0xffc93c,emissiveIntensity:0.85});
+  const lroof=new THREE.Mesh(new THREE.ConeGeometry(1.65,1.5,14),mat(0xe7548c));
+  lroof.position.y=11;light.add(lroof);
+  ball(0.3,0xffd66e,0,11.95,0,1,1,1,light);
+  box(0.95,1.7,0.2,0x7ec8f7,0,1.55,2.02,light);
+  light.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+  locCollider("beach",46,20,3.2);
+  // shells and starfish on the sand
+  for(let i=0;i<30;i++){
+    const x=rand(-52,52),z=rand(8,54);
+    if(i%3===0){ // starfish
+      const star=new THREE.Group();star.position.set(x,0.1,z);star.rotation.y=rand(0,3);g.add(star);
+      ball(0.3,0xffab7a,0,0,0,1,0.42,1,star);
+      for(let k=0;k<5;k++){
+        const a=k/5*Math.PI*2;
+        ball(0.24,0xff9a6a,Math.cos(a)*0.42,0,Math.sin(a)*0.42,1.35,0.38,0.8,star).rotation.y=-a;
+      }
+    }else{
+      ball(rand(0.18,0.34),[0xffc7dd,0xffffff,0xffe3c2,0xc9b8f7][i%4],x,0.09,z,1,0.5,0.85,g);
+    }
+  }
+  grassTufts(g,130,[0x8fd49a,0x6fc47e,0xa8dd9a],(x,z)=>z<8||inLocWater("beach",x,420+z,1));
+})();
 
 /* ================= player character ================= */
 const player={pos:V3(0,0,16),yaw:Math.PI,speed:7.2,walkPhase:0,moving:false};
@@ -1159,7 +1654,397 @@ function buildAlpaca(cfg){
   ball(0.14,0xffd66e,0,1.66,1.0,1,1,0.8,body);
   return {group:g,body:body,eyes:eyes,ears:ears,nameY:3.55};
 }
-const BUILDERS={bunny:buildBunny,puppy:buildPuppy,kitty:buildKitty,capybara:buildCapybara,cow:buildCow,koi:buildKoi,turtle:buildTurtle,hamster:buildHamster,hedgehog:buildHedgehog,frog:buildFrog,duck:buildDuck,fawn:buildFawn,owl:buildOwl,panda:buildPanda,alpaca:buildAlpaca};
+/* ---- jungle friends ---- */
+function buildTiger(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.78,cfg.body,0,0.72,-0.08,1,0.92,1.22,body);
+  ball(0.52,0xfff7ec,0,0.6,0.34,0.85,0.82,0.72,body);
+  for(let i=0;i<5;i++)[-1,1].forEach(s=>{ // stripes down the sides
+    const st=box(0.08,0.52,0.14,0x3a2a3f,0.74*s,0.86,-0.62+i*0.34,body);
+    st.rotation.x=0.25;
+  });
+  ball(0.6,cfg.body,0,1.32,0.52,1,0.94,0.95,body); // head
+  ball(0.36,0xfff7ec,0,1.14,0.98,1.05,0.75,0.8,body); // muzzle
+  ball(0.1,0xff8fb8,0,1.26,1.3,1.2,0.8,0.6,body);
+  for(let i=-1;i<=1;i++)box(0.09,0.24,0.06,0x3a2a3f,i*0.2,1.8,0.86,body); // forehead stripes
+  const ears=[];
+  [-1,1].forEach(s=>{
+    const ear=ball(0.22,cfg.body,0.44*s,1.82,0.42,1,1,0.62,body);ears.push(ear);
+    ball(0.12,0xfff7ec,0.44*s,1.82,0.56,1,1,0.45,body);
+    ball(0.21,cfg.body,0.4*s,0.17,0.52,0.95,0.6,1.4,body);
+    ball(0.21,cfg.body,0.44*s,0.17,-0.62,0.95,0.6,1.3,body);
+    box(0.07,0.3,0.12,0x3a2a3f,0.56*s,1.32,0.86,body).rotation.z=0.4*s; // cheek stripes
+  });
+  const eyes=addFace(body,1.44,1.02,0.25,0.1,0.5);
+  const tail=new THREE.Group();tail.position.set(0,0.95,-0.95);body.add(tail);
+  const t1=cyl(0.09,0.11,0.95,cfg.body,0.14,0.4,-0.14,tail,9);t1.rotation.z=-0.32;t1.rotation.x=0.28;
+  ball(0.13,0x3a2a3f,0.3,0.84,-0.28,1,1,1,tail);
+  ball(0.12,0x3a2a3f,0.2,0.5,-0.2,1,1,1,tail);
+  return {group:g,body:body,eyes:eyes,ears:ears,tail:tail,nameY:2.6};
+}
+function buildCroc(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.72,cfg.body,0,0.34,-0.25,1.02,0.55,1.55,body); // long body, low in the water
+  ball(0.5,0xd8f2c8,0,0.22,0.35,0.85,0.42,1.1,body); // pale belly
+  const snout=ball(0.46,cfg.body,0,0.4,0.95,1.05,0.52,1.25,body); // big friendly snout
+  ball(0.34,0x8fd49a,0,0.3,1.35,1.05,0.42,0.8,body);
+  [-1,1].forEach(s=>{
+    ball(0.06,0x2e6b4f,0.16*s,0.52,1.62,1,0.7,0.6,body).castShadow=false; // nostrils
+    ball(0.2,cfg.body,0.3*s,0.72,0.62,1,1,1,body); // eye bumps
+    ball(0.15,cfg.body,0.72*s,0.16,0.45,1.3,0.4,0.85,body); // little legs
+    ball(0.15,cfg.body,0.72*s,0.16,-0.85,1.3,0.4,0.85,body);
+  });
+  const eyes=[];
+  [-1,1].forEach(s=>{
+    const e=ball(0.1,0x3a2a3f,0.3*s,0.78,0.76,1,1.2,0.6,body);e.castShadow=false;eyes.push(e);
+    ball(0.035,0xffffff,0.33*s,0.86,0.83,1,1,0.5,body).castShadow=false;
+    const b=ball(0.13,0xffa8c8,0.48*s,0.44,1.05,1,0.6,0.6,body);b.castShadow=false;
+  });
+  for(let i=0;i<6;i++){ // tiny white teeth in a grin
+    const tooth=new THREE.Mesh(new THREE.ConeGeometry(0.055,0.16,6),mat(0xffffff));
+    tooth.position.set(-0.34+i*0.14,0.2,1.52-Math.abs(i-2.5)*0.05);
+    tooth.rotation.x=Math.PI;body.add(tooth);
+  }
+  for(let i=0;i<6;i++){ // back ridges
+    const ridge=new THREE.Mesh(new THREE.ConeGeometry(0.17,0.34,6),mat(0x2e8a52));
+    ridge.position.set(0,0.68,-0.15-i*0.32);body.add(ridge);
+  }
+  const tail=new THREE.Group();tail.position.set(0,0.36,-1.25);body.add(tail);
+  const t1=ball(0.42,cfg.body,0,0,-0.55,0.8,0.45,1.5,tail);
+  ball(0.26,0x2e8a52,0,0.05,-1.35,0.65,0.4,1.3,tail);
+  return {group:g,body:body,eyes:eyes,ears:[],tail:tail,nameY:1.7};
+}
+function buildMonkey(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.58,cfg.body,0,0.62,0,1,0.95,0.98,body);
+  ball(0.42,0xffe3c2,0,0.55,0.32,0.85,0.85,0.68,body); // belly
+  ball(0.52,cfg.body,0,1.3,0.18,1,0.95,0.95,body); // head
+  ball(0.42,0xffe3c2,0,1.24,0.52,0.95,0.85,0.62,body); // face
+  ball(0.24,0xffd9b0,0,1.08,0.78,1.1,0.7,0.7,body); // muzzle
+  ball(0.06,0xc98a6a,0,1.16,0.98,1.2,0.75,0.55,body);
+  const ears=[];
+  [-1,1].forEach(s=>{
+    const ear=ball(0.24,cfg.body,0.56*s,1.38,0.14,0.55,1,0.9,body);ears.push(ear);
+    ball(0.15,0xffc7a8,0.62*s,1.38,0.2,0.4,0.85,0.75,body);
+    const arm=cyl(0.11,0.1,0.85,cfg.body,0.62*s,0.72,0.22,body,9);arm.rotation.z=0.5*s;
+    ball(0.14,0xffe3c2,0.84*s,0.36,0.3,1,1,1,body); // hands
+    ball(0.17,cfg.body,0.34*s,0.14,0.44,0.95,0.55,1.4,body);
+  });
+  const eyes=addFace(body,1.4,0.86,0.2,0.095,0.4);
+  ball(0.2,0xffd66e,0.28,1.86,0.3,0.8,1.25,0.8,body).rotation.z=-0.5; // banana on head!
+  const tail=new THREE.Group();tail.position.set(0,0.7,-0.55);body.add(tail);
+  const curl=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.085,8,20,4.2),mat(cfg.body));
+  curl.position.set(0.15,0.42,-0.3);curl.rotation.set(0.4,0.5,1.2);tail.add(curl);
+  return {group:g,body:body,eyes:eyes,ears:ears,tail:tail,nameY:2.45};
+}
+function buildParrot(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.52,cfg.body,0,0.72,0,0.95,1.12,0.95,body);
+  ball(0.38,0xffe27a,0,0.62,0.3,0.85,1,0.62,body); // sunny belly
+  ball(0.44,cfg.body,0,1.48,0.16,1,0.96,0.95,body); // head
+  ball(0.3,0xffffff,0,1.42,0.48,0.95,0.9,0.55,body); // face patch
+  const beak=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.52,10),mat(0xffab4a));
+  beak.position.set(0,1.36,0.78);beak.rotation.x=Math.PI*0.78;body.add(beak);
+  ball(0.13,0xff8a5c,0,1.16,0.62,1,0.75,0.8,body);
+  for(let i=0;i<3;i++){ // crest feathers
+    const crest=ball(0.13,[0x2ec4d8,0xffd66e,0x35b06a][i],(i-1)*0.16,1.98,0.05,0.7,1.7,0.7,body);
+    crest.rotation.z=(i-1)*-0.35;
+  }
+  const eyes=addFace(body,1.56,0.72,0.2,0.09,0.4);
+  const flippers=[];
+  [-1,1].forEach(s=>{
+    const wing=ball(0.36,cfg.wing,0.54*s,0.82,-0.05,0.42,1.3,0.95,body);
+    wing.rotation.z=0.22*s;flippers.push(wing);
+    ball(0.13,0xffab4a,0.2*s,0.09,0.3,1.15,0.4,1.3,body);
+  });
+  for(let i=0;i<3;i++){ // long tail feathers
+    const feather=box(0.17,1.25,0.07,[0x2ec4d8,0x35b06a,0xffd66e][i],(i-1)*0.18,0.18,-0.52,body);
+    feather.rotation.x=0.5;feather.rotation.z=(i-1)*0.16;
+  }
+  return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,nameY:2.55};
+}
+function buildSloth(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.66,cfg.body,0,0.68,0,1.02,0.95,0.98,body);
+  ball(0.46,0xe8dcc8,0,0.6,0.34,0.85,0.85,0.65,body);
+  ball(0.52,0xf2e6d0,0,1.4,0.2,1,0.94,0.92,body); // cream face
+  [-1,1].forEach(s=>{
+    const mask=ball(0.17,0x8a6d5a,0.22*s,1.5,0.6,0.8,1.25,0.45,body);
+    mask.rotation.z=0.4*s;
+    const arm=cyl(0.13,0.11,1.05,cfg.body,0.66*s,0.82,0.26,body,9);arm.rotation.z=0.42*s;
+    ball(0.15,0xf2e6d0,0.9*s,0.34,0.34,1,1,1,body);
+    ball(0.18,cfg.body,0.36*s,0.15,0.44,0.95,0.55,1.35,body);
+  });
+  const eyes=addFace(body,1.52,0.68,0.22,0.09,0.44);
+  ball(0.09,0x5b4360,0,1.34,0.72,1.25,0.8,0.6,body);
+  const smile=new THREE.Mesh(new THREE.TorusGeometry(0.14,0.03,6,14,Math.PI),mat(0x8a6d5a));
+  smile.position.set(0,1.26,0.7);smile.rotation.z=Math.PI;body.add(smile);
+  ball(0.16,0x35b06a,0.3,1.92,0.24,1.3,0.45,0.8,body).rotation.z=-0.5; // leaf hat
+  return {group:g,body:body,eyes:eyes,ears:[],nameY:2.5};
+}
+function buildElephant(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.92,cfg.body,0,0.98,-0.12,1.05,0.94,1.2,body);
+  ball(0.66,cfg.body,0,1.5,0.78,1,0.96,0.95,body); // head
+  const ears=[];
+  [-1,1].forEach(s=>{
+    const ear=ball(0.52,0xb9c8dc,0.68*s,1.56,0.6,0.32,1.05,0.95,body);
+    ear.rotation.z=0.28*s;ears.push(ear);
+    ball(0.36,0xffc7dd,0.78*s,1.52,0.68,0.22,0.85,0.8,body);
+    cyl(0.24,0.27,0.85,cfg.body,0.5*s,0.44,0.48,body,12);
+    cyl(0.24,0.27,0.85,cfg.body,0.52*s,0.44,-0.78,body,12);
+    ball(0.26,0xdde6f2,0.5*s,0.1,0.58,1,0.55,1.2,body);
+    const tusk=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.42,8),mat(0xfff7ec));
+    tusk.position.set(0.3*s,1.06,1.32);tusk.rotation.x=Math.PI*0.72;body.add(tusk);
+  });
+  // trunk curving down then up, ready to spray water
+  let tx=0,ty=1.42,tz=1.32;
+  [[0.2,0,0.16],[0.17,-0.3,0.12],[0.145,-0.58,0.1],[0.12,-0.82,0.16],[0.1,-0.94,0.34]].forEach(seg=>{
+    ball(seg[0],cfg.body,tx,ty+seg[1],tz+seg[2],1,1.25,1,body);
+  });
+  ball(0.11,0xffc7dd,0,0.52,1.72,1,0.85,1,body); // trunk tip
+  const eyes=addFace(body,1.68,1.34,0.3,0.1,0.58);
+  ball(0.2,0xff9ec6,0,2.22,0.82,1,0.8,1,body); // flower on top
+  ball(0.1,0xffe27a,0,2.34,0.82,1,0.75,1,body);
+  const tail=new THREE.Group();tail.position.set(0,1.3,-1.22);body.add(tail);
+  cyl(0.055,0.045,0.85,cfg.body,0,-0.4,-0.06,tail,8);
+  ball(0.14,0x8a9ab2,0,-0.88,-0.08,0.9,1.25,0.9,tail);
+  return {group:g,body:body,eyes:eyes,ears:ears,tail:tail,nameY:3.05};
+}
+/* ---- arctic friends ---- */
+function buildFox(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.62,cfg.body,0,0.62,-0.05,0.98,0.9,1.15,body);
+  ball(0.42,0xffffff,0,0.54,0.3,0.85,0.8,0.7,body);
+  ball(0.5,cfg.body,0,1.18,0.4,1,0.94,0.95,body); // head
+  ball(0.27,0xffffff,0,1.02,0.82,0.95,0.72,0.95,body); // pointy muzzle
+  ball(0.085,0x3a2a3f,0,1.1,1.12,1.15,0.85,0.65,body);
+  const ears=[];
+  [-1,1].forEach(s=>{
+    const ear=new THREE.Group();ear.position.set(0.3*s,1.58,0.3);body.add(ear);
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(0.23,0.52,4),mat(cfg.body));
+    cone.rotation.y=Math.PI/4;ear.add(cone);
+    const inner=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.32,4),mat(0xffc7dd));
+    inner.position.set(0,-0.03,0.09);inner.rotation.y=Math.PI/4;ear.add(inner);
+    ear.rotation.z=-0.14*s;ears.push(ear);
+    ball(0.17,cfg.body,0.32*s,0.15,0.46,0.92,0.58,1.4,body);
+    ball(0.17,cfg.body,0.36*s,0.15,-0.52,0.92,0.58,1.3,body);
+  });
+  const eyes=addFace(body,1.3,0.84,0.21,0.095,0.42);
+  const tail=new THREE.Group();tail.position.set(0,0.78,-0.68);body.add(tail);
+  const bush=ball(0.42,cfg.body,0.1,0.34,-0.34,0.95,1.25,1.15,tail);bush.rotation.x=0.5;
+  ball(0.3,0xffffff,0.18,0.78,-0.62,0.9,1.05,1,tail); // snowy tail tip
+  return {group:g,body:body,eyes:eyes,ears:ears,tail:tail,nameY:2.35};
+}
+function buildPolarBear(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.95,cfg.body,0,0.92,-0.1,1.05,0.94,1.22,body);
+  ball(0.6,0xffffff,0,0.8,0.4,0.88,0.85,0.7,body);
+  ball(0.64,cfg.body,0,1.66,0.72,1,0.94,0.96,body); // head
+  ball(0.38,0xfff7ec,0,1.46,1.24,1.02,0.76,0.85,body); // muzzle
+  ball(0.13,0x3a2a3f,0,1.58,1.58,1.2,0.85,0.65,body);
+  const ears=[];
+  [-1,1].forEach(s=>{
+    const ear=ball(0.24,cfg.body,0.46*s,2.2,0.56,1,1,0.62,body);ears.push(ear);
+    ball(0.13,0xffc7dd,0.46*s,2.2,0.72,1,1,0.45,body);
+    cyl(0.27,0.3,0.85,cfg.body,0.52*s,0.44,0.5,body,12);
+    cyl(0.27,0.3,0.85,cfg.body,0.54*s,0.44,-0.76,body,12);
+    ball(0.3,0xffffff,0.52*s,0.12,0.62,1,0.55,1.3,body);
+    ball(0.3,0xffffff,0.54*s,0.12,-0.66,1,0.55,1.25,body);
+  });
+  const eyes=addFace(body,1.84,1.28,0.28,0.1,0.56);
+  const scarf=new THREE.Mesh(new THREE.TorusGeometry(0.54,0.17,8,22),mat(0x7ec8f7));
+  scarf.position.set(0,1.24,0.72);scarf.rotation.x=Math.PI/2-0.3;body.add(scarf);
+  box(0.36,0.8,0.1,0x7ec8f7,0.44,0.82,1.02,body).rotation.z=0.15;
+  ball(0.2,0xffffff,0,1.16,-1.28,1,1,1,body); // tail puff
+  return {group:g,body:body,eyes:eyes,ears:ears,nameY:3.0};
+}
+function buildPenguin(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.58,cfg.body,0,0.78,0,0.95,1.22,0.92,body);
+  ball(0.44,0xffffff,0,0.7,0.3,0.85,1.18,0.62,body); // white tummy
+  ball(0.44,cfg.body,0,1.72,0.08,1,0.95,0.95,body); // head
+  ball(0.34,0xffffff,0,1.66,0.38,0.95,0.9,0.6,body); // face
+  const beak=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.36,9),mat(0xffab4a));
+  beak.position.set(0,1.6,0.72);beak.rotation.x=Math.PI/2;body.add(beak);
+  ball(0.13,0xffd66e,0.3,2.16,0.1,0.75,1.5,0.75,body).rotation.z=-0.45; // head feather
+  const eyes=addFace(body,1.82,0.68,0.19,0.09,0.38);
+  const flippers=[];
+  [-1,1].forEach(s=>{
+    const flip=ball(0.3,cfg.body,0.58*s,0.95,0.02,0.4,1.35,0.85,body);
+    flip.rotation.z=0.3*s;flippers.push(flip);
+    ball(0.17,0xffab4a,0.24*s,0.09,0.34,1.15,0.38,1.45,body); // feet
+  });
+  const scarf=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.14,8,20),mat(0xff8fb8));
+  scarf.position.set(0,1.36,0.1);scarf.rotation.x=Math.PI/2-0.18;body.add(scarf);
+  box(0.3,0.68,0.09,0xff8fb8,-0.36,1.0,0.42,body).rotation.z=-0.14;
+  return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,nameY:2.75};
+}
+function buildSeal(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.68,cfg.body,0,0.42,-0.2,1,0.72,1.5,body); // sleek body
+  ball(0.48,0xffffff,0,0.34,0.3,0.85,0.6,1.05,body);
+  ball(0.46,cfg.body,0,0.82,0.72,1,0.94,0.95,body); // round head
+  ball(0.27,0xfff7ec,0,0.68,1.08,1.05,0.72,0.8,body); // muzzle
+  ball(0.09,0x3a2a3f,0,0.8,1.32,1.2,0.8,0.6,body);
+  [-1,1].forEach(s=>{for(let i=0;i<3;i++){ // whiskers
+    const w=cyl(0.012,0.012,0.4,0xffffff,0.34*s,0.66+(i-1)*0.06,1.14,body,4);
+    w.rotation.z=Math.PI/2+(i-1)*0.2*s;w.rotation.y=-0.3*s;w.castShadow=false;
+  }});
+  const eyes=addFace(body,0.96,1.08,0.2,0.1,0.4);
+  const flippers=[];
+  [-1,1].forEach(s=>{
+    const flip=ball(0.3,cfg.body,0.68*s,0.24,0.42,1.3,0.32,0.8,body);
+    flip.rotation.y=0.55*s;flippers.push(flip);
+    const backFlip=ball(0.26,cfg.body,0.3*s,0.2,-1.28,1.05,0.3,0.95,body);
+    backFlip.rotation.y=-0.5*s;
+  });
+  ball(0.2,0xff6b9d,0,1.38,0.66,1,1,1,body); // ball balanced on her head
+  ball(0.2,0xffffff,0,1.38,0.66,0.45,1,1,body);
+  return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,nameY:2.0};
+}
+/* ---- beach friends ---- */
+function buildDolphin(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.58,cfg.body,0,0.1,-0.1,0.85,0.78,1.65,body); // sleek body
+  ball(0.42,0xeaf6ff,0,-0.08,0.22,0.78,0.62,1.35,body); // pale belly
+  ball(0.42,cfg.body,0,0.24,0.78,0.92,0.85,0.95,body); // head
+  ball(0.2,cfg.body,0,0.12,1.3,0.85,0.62,1.35,body); // beak
+  ball(0.09,0xffa8c8,0,0.2,1.58,1,0.75,0.7,body);
+  const dorsal=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.72,8),mat(cfg.body));
+  dorsal.position.set(0,0.72,-0.28);dorsal.scale.z=0.42;dorsal.rotation.x=-0.35;body.add(dorsal);
+  const eyes=addFace(body,0.38,1.1,0.26,0.09,0.44);
+  const flippers=[];
+  [-1,1].forEach(s=>{
+    const flip=ball(0.34,cfg.body,0.56*s,-0.12,0.42,1.3,0.26,0.72,body);
+    flip.rotation.z=0.45*s;flip.rotation.y=0.35*s;flippers.push(flip);
+  });
+  const tail=new THREE.Group();tail.position.set(0,0.12,-1.05);body.add(tail);
+  ball(0.3,cfg.body,0,0,-0.3,0.75,0.5,1.2,tail);
+  [-1,1].forEach(s=>{
+    const fluke=ball(0.34,cfg.body,0.36*s,0.02,-0.72,1.35,0.2,0.8,tail);
+    fluke.rotation.y=0.5*s;
+  });
+  return {group:g,body:body,eyes:eyes,ears:[],tail:tail,flippers:flippers,nameY:1.65};
+}
+function buildShark(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.66,cfg.body,0,0.08,-0.12,0.92,0.85,1.6,body);
+  ball(0.5,0xffffff,0,-0.16,0.24,0.85,0.66,1.4,body); // white belly
+  ball(0.48,cfg.body,0,0.22,0.8,0.98,0.88,0.95,body); // head
+  ball(0.34,0xffffff,0,0.02,1.12,1.02,0.66,0.85,body); // grin
+  for(let i=0;i<7;i++){ // friendly teeth
+    const tooth=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.15,6),mat(0xffffff));
+    tooth.position.set(-0.27+i*0.09,0.1,1.42-Math.abs(i-3)*0.035);
+    tooth.rotation.x=Math.PI;body.add(tooth);
+  }
+  const dorsal=new THREE.Mesh(new THREE.ConeGeometry(0.42,1.0,8),mat(cfg.body));
+  dorsal.position.set(0,0.92,-0.3);dorsal.scale.z=0.36;dorsal.rotation.x=-0.3;body.add(dorsal);
+  const eyes=addFace(body,0.42,1.16,0.3,0.095,0.5);
+  [-1,1].forEach(s=>{for(let i=0;i<3;i++) // gill lines
+    box(0.04,0.34,0.05,0x6a8aaa,0.58*s,0.14,0.52-i*0.14,body);});
+  const flippers=[];
+  [-1,1].forEach(s=>{
+    const flip=ball(0.4,cfg.body,0.64*s,-0.2,0.4,1.35,0.24,0.78,body);
+    flip.rotation.z=0.5*s;flip.rotation.y=0.35*s;flippers.push(flip);
+  });
+  const tail=new THREE.Group();tail.position.set(0,0.1,-1.12);body.add(tail);
+  ball(0.32,cfg.body,0,0,-0.32,0.7,0.55,1.2,tail);
+  const upper=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.95,8),mat(cfg.body));
+  upper.position.set(0,0.42,-0.82);upper.scale.x=0.32;upper.rotation.x=-0.5;tail.add(upper);
+  const lower=new THREE.Mesh(new THREE.ConeGeometry(0.26,0.68,8),mat(cfg.body));
+  lower.position.set(0,-0.34,-0.76);lower.scale.x=0.32;lower.rotation.x=Math.PI+0.45;tail.add(lower);
+  ball(0.16,0xffb7d5,0.34,0.78,0.92,1,0.85,1,body); // flower by his fin — a gentle shark
+  return {group:g,body:body,eyes:eyes,ears:[],tail:tail,flippers:flippers,nameY:1.95};
+}
+function buildCrab(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.62,cfg.body,0,0.44,0,1.18,0.72,0.95,body); // round shell
+  ball(0.44,0xffd9c8,0,0.34,0.3,1,0.6,0.75,body);
+  ball(0.2,0xff8fa8,0,0.86,-0.1,1,0.7,1,body); // shell flower
+  ball(0.1,0xffe27a,0,0.97,-0.1,1,0.7,1,body);
+  const eyes=[];
+  [-1,1].forEach(s=>{
+    cyl(0.045,0.055,0.42,cfg.body,0.22*s,0.92,0.34,body,7); // eye stalks
+    const e=ball(0.13,0xffffff,0.22*s,1.18,0.38,1,1,0.85,body);eyes.push(e);
+    ball(0.07,0x3a2a3f,0.22*s,1.2,0.49,1,1.2,0.55,body).castShadow=false;
+    const b=ball(0.13,0xffa8c8,0.5*s,0.5,0.48,1,0.62,0.5,body);b.castShadow=false;
+    // big claw
+    const claw=new THREE.Group();claw.position.set(0.78*s,0.52,0.42);body.add(claw);
+    ball(0.34,cfg.body,0.14*s,0.1,0.1,0.95,1.05,0.8,claw);
+    ball(0.22,cfg.body,0.3*s,0.42,0.16,0.8,1.15,0.7,claw).rotation.z=-0.4*s;
+    ball(0.2,0xffd9c8,0.34*s,0.05,0.2,0.8,0.9,0.7,claw);
+    for(let i=0;i<3;i++){ // walking legs
+      const leg=cyl(0.055,0.045,0.85,cfg.body,0.72*s,0.28,-0.15-i*0.3,body,7);
+      leg.rotation.z=s*1.05;leg.rotation.y=(i-1)*0.35;
+    }
+  });
+  ball(0.07,0xc95d4a,0,0.46,0.62,1.3,0.7,0.55,body);
+  return {group:g,body:body,eyes:eyes,ears:[],nameY:1.95};
+}
+function buildSeagull(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.52,0xffffff,0,0.62,-0.05,0.95,0.88,1.15,body);
+  ball(0.42,0xffffff,0,1.22,0.42,1,0.95,0.95,body); // head
+  const beak=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.52,9),mat(0xffab4a));
+  beak.position.set(0,1.16,0.92);beak.rotation.x=Math.PI/2;body.add(beak);
+  ball(0.07,0xff6b7a,0,1.06,1.08,1,0.8,0.8,body); // spot on beak
+  const eyes=addFace(body,1.34,0.78,0.2,0.09,0.4);
+  const flippers=[];
+  [-1,1].forEach(s=>{
+    const wing=ball(0.38,0xc9d6e4,0.52*s,0.74,-0.12,0.42,0.85,1.45,body);
+    wing.rotation.z=0.2*s;flippers.push(wing);
+    cyl(0.045,0.045,0.5,0xffab4a,0.2*s,0.25,0.22,body,7);
+    ball(0.15,0xffab4a,0.2*s,0.06,0.36,1.15,0.35,1.45,body);
+  });
+  ball(0.26,0xc9d6e4,0,0.78,-0.66,1.05,0.45,0.9,body); // tail
+  const sailor=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.38,0.2,14),mat(0x7ec8f7));
+  sailor.position.set(0,1.62,0.36);sailor.rotation.x=0.18;body.add(sailor); // sailor hat
+  return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,nameY:2.3};
+}
+function buildOctopus(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.62,cfg.body,0,0.62,0,1,1.08,0.98,body); // dome head
+  ball(0.44,0xffd9ec,0,0.44,0.3,0.88,0.85,0.68,body);
+  for(let i=0;i<8;i++){ // wiggly tentacles
+    const a=i/8*Math.PI*2;
+    const tent=ball(0.2,cfg.body,Math.cos(a)*0.52,0.08,Math.sin(a)*0.52,0.85,0.65,1.35,body);
+    tent.rotation.y=-a+Math.PI/2;
+    ball(0.09,0xffd9ec,Math.cos(a)*0.72,0.16,Math.sin(a)*0.72,1,0.7,1,body);
+  }
+  const eyes=addFace(body,0.78,0.54,0.24,0.105,0.46);
+  ball(0.08,0xff8fb8,0,0.58,0.62,1,0.85,0.6,body); // kissy mouth
+  ball(0.15,0xff6b9d,0.34,1.28,0.24,1.3,0.7,0.6,body); // bow
+  ball(0.15,0xff6b9d,0.58,1.28,0.24,1.3,0.7,0.6,body);
+  ball(0.09,0xffd66e,0.46,1.28,0.3,1,1,1,body);
+  return {group:g,body:body,eyes:eyes,ears:[],nameY:2.05};
+}
+function buildClownfish(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.46,cfg.body,0,0.08,0,0.72,0.95,1.35,body);
+  [0.32,-0.05,-0.42].forEach((z,i)=>{ // white stripes with dark edges
+    ball(0.47,0x3a2a3f,0,0.08,z,0.74,0.97,0.3,body);
+    ball(0.47,0xffffff,0,0.08,z,0.75,0.98,0.22,body);
+  });
+  const tail=new THREE.Group();tail.position.set(0,0.08,-0.58);body.add(tail);
+  ball(0.32,cfg.body,0,0,-0.3,0.28,1.1,0.95,tail);
+  ball(0.2,0xffffff,0,0,-0.52,0.24,0.95,0.5,tail);
+  const flippers=[];
+  [-1,1].forEach(s=>{
+    const fin=ball(0.22,cfg.body,0.36*s,-0.02,0.08,1.15,0.75,0.45,body);
+    fin.rotation.z=0.5*s;flippers.push(fin);
+    ball(0.085,0x3a2a3f,0.2*s,0.26,0.5,1,1.15,0.6,body).castShadow=false;
+    ball(0.032,0xffffff,0.22*s,0.32,0.56,1,1,0.5,body).castShadow=false;
+    const b=ball(0.1,0xffa8c8,0.3*s,0.08,0.4,1,0.62,0.55,body);b.castShadow=false;
+  });
+  ball(0.09,0xff8fb8,0,0.02,0.66,1,0.85,0.6,body);
+  const dorsal=ball(0.26,cfg.body,0,0.56,-0.1,0.3,0.75,1.25,body);
+  return {group:g,body:body,eyes:[],ears:[],tail:tail,flippers:flippers,nameY:1.3};
+}
+const BUILDERS={bunny:buildBunny,puppy:buildPuppy,kitty:buildKitty,capybara:buildCapybara,cow:buildCow,koi:buildKoi,turtle:buildTurtle,hamster:buildHamster,hedgehog:buildHedgehog,frog:buildFrog,duck:buildDuck,fawn:buildFawn,owl:buildOwl,panda:buildPanda,alpaca:buildAlpaca,
+ tiger:buildTiger,croc:buildCroc,monkey:buildMonkey,parrot:buildParrot,sloth:buildSloth,elephant:buildElephant,
+ fox:buildFox,polarbear:buildPolarBear,penguin:buildPenguin,seal:buildSeal,
+ dolphin:buildDolphin,shark:buildShark,crab:buildCrab,seagull:buildSeagull,octopus:buildOctopus,clownfish:buildClownfish};
 
 /* ================= animal roster ================= */
 const DEFS=[
@@ -1188,7 +2073,27 @@ const DEFS=[
  {id:"fern",name:"Fern",species:"Baby Deer",emoji:"🦌",kind:"fawn",scale:0.95,cfg:{body:0xc98a5e},pos:[-32,6],food:"🍏",foodName:"a crisp green apple",pitch:760,unlock:74,tag:"#a9e8bc"},
  {id:"hoot",name:"Hoot",species:"Baby Owl",emoji:"🦉",kind:"owl",scale:0.9,cfg:{body:0xa9744f,wing:0x8a5a3b},pos:[34,30],food:"🫐",foodName:"moonlight berries",pitch:560,unlock:98,tag:"#c9aef2"},
  {id:"bao",name:"Bao",species:"Baby Panda",emoji:"🐼",kind:"panda",scale:1.02,cfg:{},pos:[-12,36],food:"🎋",foodName:"crunchy bamboo",pitch:640,unlock:124,tag:"#b9c4b2"},
- {id:"cloud",name:"Cloud",species:"Alpaca",emoji:"🦙",kind:"alpaca",scale:1.0,cfg:{body:0xfff4e0,face:0xffe3c2},pos:[20,40],food:"🥕",foodName:"a crunchy carrot",pitch:720,unlock:152,tag:"#e6dcfb"}
+ {id:"cloud",name:"Cloud",species:"Alpaca",emoji:"🦙",kind:"alpaca",scale:1.0,cfg:{body:0xfff4e0,face:0xffe3c2},pos:[20,40],food:"🥕",foodName:"a crunchy carrot",pitch:720,unlock:152,tag:"#e6dcfb"},
+ /* 🌴 jungle */
+ {id:"raja",name:"Raja",species:"Tiger",emoji:"🐯",kind:"tiger",loc:"jungle",scale:1.08,cfg:{body:0xff9a3c},pos:[-14,8],food:"🍖",foodName:"a tasty jungle snack",pitch:480,unlock:0,tag:"#ffab4a"},
+ {id:"snap",name:"Snap",species:"Crocodile",emoji:"🐊",kind:"croc",loc:"jungle",scale:1.15,cfg:{body:0x4cb97f},swim:{x:24,z:12,rx:11,rz:7,y:0.1},food:"🍉",foodName:"a juicy watermelon",pitch:420,unlock:0,tag:"#63cf85"},
+ {id:"kiki",name:"Kiki",species:"Monkey",emoji:"🐵",kind:"monkey",loc:"jungle",cfg:{body:0xa9744f},pos:[-24,-10],food:"🍌",foodName:"a yummy banana",pitch:1080,unlock:0,tag:"#ffd66e"},
+ {id:"rio",name:"Rio",species:"Parrot",emoji:"🦜",kind:"parrot",loc:"jungle",cfg:{body:0xff6b7a,wing:0x2ec4d8},pos:[6,-20],food:"🥭",foodName:"a sweet mango",pitch:1280,unlock:34,tag:"#ff8fa8"},
+ {id:"milo",name:"Milo",species:"Sloth",emoji:"🦥",kind:"sloth",loc:"jungle",cfg:{body:0xa88a6a},pos:[-34,20],food:"🍃",foodName:"soft jungle leaves",pitch:560,unlock:64,speed:0.55,tag:"#c9b896"},
+ {id:"ellie",name:"Ellie",species:"Baby Elephant",emoji:"🐘",kind:"elephant",loc:"jungle",scale:1.05,cfg:{body:0xa8bcd4},pos:[16,-28],food:"🍍",foodName:"a sweet pineapple",pitch:400,unlock:110,speed:1.05,tag:"#a8c8e8"},
+ /* ❄️ arctic */
+ {id:"frost",name:"Frost",species:"Snow Fox",emoji:"🦊",kind:"fox",loc:"arctic",cfg:{body:0xf2f7fa},pos:[-8,4],food:"🫐",foodName:"frosty berries",pitch:960,unlock:0,tag:"#a8ddf7"},
+ {id:"snowball",name:"Snowball",species:"Polar Bear",emoji:"🐻‍❄️",kind:"polarbear",loc:"arctic",scale:1.08,cfg:{body:0xf7fafc},pos:[14,-6],food:"🐟",foodName:"a chilly fish",pitch:380,unlock:0,tag:"#cfe6f2"},
+ {id:"puff",name:"Puff",species:"Snow Hare",emoji:"🐇",kind:"bunny",loc:"arctic",scale:0.8,cfg:{body:0xffffff,inner:0xffc7dd,bow:true},pos:[4,34],food:"🥕",foodName:"a crunchy carrot",pitch:900,unlock:0,tag:"#ffffff"},
+ {id:"pip",name:"Pip",species:"Penguin",emoji:"🐧",kind:"penguin",loc:"arctic",scale:0.92,cfg:{body:0x3a4a6b},pos:[-30,-4],food:"🐟",foodName:"a tiny fish",pitch:1120,unlock:28,tag:"#7ec8f7"},
+ {id:"misty",name:"Misty",species:"Baby Seal",emoji:"🦭",kind:"seal",loc:"arctic",cfg:{body:0xb9c8dc},swim:{x:-22,z:14,rx:12,rz:7.5,y:0.12},food:"🐟",foodName:"a slippery fish",pitch:840,unlock:82,tag:"#c9d6e4"},
+ /* 🏖️ beach */
+ {id:"splash",name:"Splash",species:"Dolphin",emoji:"🐬",kind:"dolphin",loc:"beach",scale:1.1,cfg:{body:0x7ec8e8},swim:{x:0,z:-30,rx:42,rz:22,y:0.05},food:"🐟",foodName:"a splashy fish",pitch:1340,unlock:0,tag:"#7ec8f7"},
+ {id:"finley",name:"Finley",species:"Friendly Shark",emoji:"🦈",kind:"shark",loc:"beach",scale:1.12,cfg:{body:0x8aa8c4},swim:{x:0,z:-32,rx:48,rz:24,y:0.02},food:"🍤",foodName:"a yummy shrimp",pitch:460,unlock:0,tag:"#a8c8e8"},
+ {id:"coral",name:"Coral",species:"Crab",emoji:"🦀",kind:"crab",loc:"beach",scale:0.92,cfg:{body:0xff7a6a},pos:[-6,14],food:"🍓",foodName:"a sweet strawberry",pitch:1180,unlock:0,tag:"#ffab7a"},
+ {id:"gulliver",name:"Gulliver",species:"Seagull",emoji:"🕊️",kind:"seagull",loc:"beach",cfg:{},pos:[10,20],food:"🍟",foodName:"a crispy fry",pitch:1240,unlock:22,tag:"#cfe6f2"},
+ {id:"inky",name:"Inky",species:"Octopus",emoji:"🐙",kind:"octopus",loc:"beach",cfg:{body:0xff9ec6},swim:{x:-18,z:-18,rx:20,rz:11,y:0.02},food:"🍤",foodName:"a yummy shrimp",pitch:1020,unlock:58,tag:"#ffb7d5"},
+ {id:"sunny",name:"Sunny",species:"Clownfish",emoji:"🐠",kind:"clownfish",loc:"beach",scale:0.95,cfg:{body:0xff8a3c},swim:{x:18,z:-20,rx:22,rz:12,y:0.02},food:"✨",foodName:"sparkly fish flakes",pitch:1380,unlock:96,tag:"#ffab4a"}
 ];
 const animals=[];
 DEFS.forEach((def,i)=>{
@@ -1196,23 +2101,29 @@ DEFS.forEach((def,i)=>{
   const g=built.group;
   const scale=def.scale||(def.kind==="bunny"?0.68:(def.kind==="cow"?1.12:(def.kind==="capybara"?1.05:1)));
   g.scale.setScalar(scale);
+  def.loc=def.loc||"forest";
+  const origin=locOf(def.loc).origin;
+  // where this friend swims, in world coordinates (forest pond, jungle pool, ice pond, ocean)
+  const swimArea=def.pond?{cx:POND.x,cz:POND.z,rx:POND.rx,rz:POND.rz,y:0.16}
+    :(def.swim?{cx:origin[0]+def.swim.x,cz:origin[1]+def.swim.z,rx:def.swim.rx,rz:def.swim.rz,y:def.swim.y||0}:null);
   let startPos;
-  if(def.pond){
+  if(swimArea){
     const a=i*1.7;
-    startPos=V3(POND.x+Math.cos(a)*POND.rx*0.55,0.16,POND.z+Math.sin(a)*POND.rz*0.55);
-  }else startPos=V3(def.pos[0],0,def.pos[1]);
+    startPos=V3(swimArea.cx+Math.cos(a)*swimArea.rx*0.55,swimArea.y,swimArea.cz+Math.sin(a)*swimArea.rz*0.55);
+  }else startPos=V3(origin[0]+def.pos[0],0,origin[1]+def.pos[1]);
   g.position.copy(startPos);
   const label=nameSprite(def.name,def.tag);
   label.position.y=built.nameY;g.add(label);
   g.visible=def.unlock===0;
   scene.add(g);
   const a={
-    def:def,built:built,group:g,body:built.body,pos:g.position,
-    mode:def.pond?"pond":"wander",unlocked:def.unlock===0,
-    target:startPos.clone(),wait:rand(0,2),speed:def.kind==="cow"?1.1:(def.kind==="bunny"?2.1:(def.kind==="hamster"||def.kind==="hedgehog"?1.35:1.7)),
+    def:def,built:built,group:g,body:built.body,pos:g.position,swimArea:swimArea,
+    mode:swimArea?"pond":"wander",unlocked:def.unlock===0,
+    target:startPos.clone(),wait:rand(0,2),
+    speed:def.speed||(def.kind==="cow"||def.kind==="polarbear"?1.1:(def.kind==="bunny"||def.kind==="fox"?2.1:(def.kind==="hamster"||def.kind==="hedgehog"||def.kind==="crab"||def.kind==="penguin"?1.35:1.7))),
     phase:rand(0,6.28),yaw:rand(0,6.28),happy:0,blink:rand(1,4),earTwitch:rand(2,6),
     pondAngle:i*1.7,pondR:rand(0.4,0.68),pondSpeed:(i%2?1:-1)*rand(0.1,0.16),
-    bed:null,followTimer:0,cooldowns:{},sparkleTimer:rand(0.5,2),hopBoost:0,baseY:def.pond?0.16:0
+    bed:null,followTimer:0,cooldowns:{},sparkleTimer:rand(0.5,2),hopBoost:0,baseY:swimArea?swimArea.y:0
   };
   g.traverse(o=>{o.userData.animal=a;if(o.isMesh)o.castShadow=true;});
   animals.push(a);
@@ -1357,7 +2268,7 @@ function saveGame(){
     localStorage.setItem(SAVE_KEY,JSON.stringify({
       hearts:careHearts,
       unlocked:animals.filter(a=>a.unlocked).map(a=>a.def.id),
-      weather:state.weather,dayTarget:state.dayTarget
+      weather:state.weather,dayTarget:state.dayTarget,location:currentLoc
     }));
     hasSave=true;
     const note=$("saveNote");if(note)note.textContent="💾 Progress saved";
@@ -1384,6 +2295,7 @@ function loadGame(){
     state.dayTarget=data.dayTarget;state.day=data.dayTarget;
     $("btnDayNight").textContent=data.dayTarget>0.5?"🌙":"☀️";
   }
+  if(data.location&&LOCATIONS[data.location])pendingLoc=data.location;
   hasSave=careHearts>0||ids.length>animals.filter(a=>a.def.unlock===0).length;
   if(hasSave)$("saveNote").textContent="💾 Saved game loaded";
   return hasSave;
@@ -1396,15 +2308,19 @@ function resetGame(){
     a.unlocked=a.def.unlock===0;
     a.group.visible=a.unlocked;
     a.bed=null;a.cooldowns={};a.happy=0;
-    a.mode=a.def.pond?"pond":"wander";a.wait=rand(0.5,2);
-    if(a.def.pond){a.baseY=0.16;
-      a.pos.set(POND.x+Math.cos(a.pondAngle)*POND.rx*0.55,0.16,POND.z+Math.sin(a.pondAngle)*POND.rz*0.55);
-    }else{a.pos.set(a.def.pos[0],0,a.def.pos[1]);a.target.copy(a.pos);}
+    a.mode=a.swimArea?"pond":"wander";a.wait=rand(0.5,2);
+    if(a.swimArea){a.baseY=a.swimArea.y;
+      a.pos.set(a.swimArea.cx+Math.cos(a.pondAngle)*a.swimArea.rx*0.55,a.swimArea.y,
+        a.swimArea.cz+Math.sin(a.pondAngle)*a.swimArea.rz*0.55);
+    }else{
+      const o=locOf(a.def.loc).origin;
+      a.pos.set(o[0]+a.def.pos[0],0,o[1]+a.def.pos[1]);a.target.copy(a.pos);
+    }
   });
   currentAnimal=null;selectedAnimal=null;cardDismissedFor=null;
-  refreshCard(true);loadGame();
-refreshIntroButtons();
-updateHeartsHUD();buildAlbum();
+  refreshCard(true);
+  if(currentLoc!=="forest")travelTo("forest",true);
+  updateHeartsHUD();buildAlbum();
   $("saveNote").textContent="";
   saveGame();hasSave=false;$("saveNote").textContent="🌱 New game — progress will save as you play";
   refreshIntroButtons();
@@ -1458,9 +2374,12 @@ function unlockAnimal(a){
   burstSparkles(a.pos,26,1.6);burstHearts(a.pos,12);
   sfxFanfare();
   const legend=a.def.legendary;
+  const home=locOf(a.def.loc);
   showBanner((legend?"👑 ":"🌟 ")+a.def.name+" arrived!",
-    a.def.emoji+" "+a.def.species+(legend?" — a legendary friend!":" joined the forest!"));
-  toast("👋 Go say hello to "+a.def.name+"!",3600);
+    a.def.emoji+" "+a.def.species+(legend?" — a legendary friend!":" joined "+home.name+"! "+home.emoji));
+  toast(a.def.loc===currentLoc
+    ?"👋 Go say hello to "+a.def.name+"!"
+    :"🗺️ "+a.def.name+" is waiting in "+home.name+" — tap the map to visit!",4200);
   updateHeartsHUD();buildAlbum();
 }
 function addCare(n){
@@ -1482,8 +2401,8 @@ function facePlayer(a){
 function doPet(a){
   if(!a)return;
   initAudio();facePlayer(a);a.happy=2.2;a.hopBoost=Math.max(a.hopBoost,0.9);
-  burstHearts(a.pos,a.def.pond?6:9);
-  if(a.def.pond){sfxSplash();for(let i=0;i<5;i++)spawnParticle(TEX.drop,V3(a.pos.x+rand(-0.6,0.6),0.5,a.pos.z+rand(-0.6,0.6)),V3(rand(-0.6,0.6),rand(1.4,2.2),rand(-0.6,0.6)),0.7,0.45,-3.2);}
+  burstHearts(a.pos,isSwimmerDef(a.def)?6:9);
+  if(isSwimmerDef(a.def)){sfxSplash();for(let i=0;i<5;i++)spawnParticle(TEX.drop,V3(a.pos.x+rand(-0.6,0.6),0.5,a.pos.z+rand(-0.6,0.6)),V3(rand(-0.6,0.6),rand(1.4,2.2),rand(-0.6,0.6)),0.7,0.45,-3.2);}
   else sfxPop(a.def.pitch);
   if(careCooldown(a,"pet",4)){addCare(1);toast("💗 "+a.def.name+" loves pets! +1");}
   else toast("💗 "+a.def.name+" is so happy!");
@@ -1495,10 +2414,10 @@ function doFeed(a){
   if(foodSprite)scene.remove(foodSprite);
   foodSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTexture(a.def.food),transparent:true,depthWrite:false}));
   const fx=a.pos.x+Math.sin(a.yaw)*1.15,fz=a.pos.z+Math.cos(a.yaw)*1.15;
-  foodSprite.position.set(fx,(a.def.pond?0.75:0.95),fz);
+  foodSprite.position.set(fx,(isSwimmerDef(a.def)?0.85:0.95),fz);
   foodSprite.scale.set(1.05,1.05,1);foodSprite.renderOrder=8;
   scene.add(foodSprite);foodTimer=1.5;foodAnimal=a;
-  if(a.def.pond)sfxSplash();else sfxMunch();
+  if(isSwimmerDef(a.def))sfxSplash();else sfxMunch();
   setTimeout(()=>{burstSparkles(a.pos,7);sfxPop(a.def.pitch*1.2);},650);
   if(careCooldown(a,"feed",9)){addCare(2);toast(a.def.food+" "+a.def.name+" ate "+a.def.foodName+"! +2");}
   else toast(a.def.food+" Nom nom nom, "+a.def.name+"!");
@@ -1506,11 +2425,11 @@ function doFeed(a){
 function doTuck(a){
   if(!a)return;
   initAudio();
-  if(a.mode==="sleep"||a.mode==="padSleep"){
+  if(a.mode==="sleep"||a.mode==="padSleep"||a.mode==="sleepHere"){
     // wake up
     if(a.bed){a.bed.takenBy=null;a.bed=null;}
-    a.mode=a.def.pond?"pond":"follow";
-    a.followTimer=0;a.happy=2;a.hopBoost=1;
+    a.mode=a.swimArea?"pond":(a.def.loc==="forest"?"follow":"wander");
+    a.followTimer=0;a.happy=2;a.hopBoost=1;a.wait=0.5;
     burstSparkles(a.pos,10);sfxChime();
     toast("☀️ Good morning, "+a.def.name+"!");
     refreshCard(true);
@@ -1522,6 +2441,18 @@ function doTuck(a){
     lilyPads.forEach(p=>{const d=p.position.distanceTo(a.pos);if(d<bd){bd=d;best=p;}});
     a.padTarget=best.position.clone();a.mode="toPad";
     toast("🪷 "+a.def.name+" is paddling to a lily pad…");
+    return;
+  }
+  if(a.def.loc!=="forest"){
+    // cozy nap right here: under the palms, in the snow, on warm sand, floating in the sea
+    a.mode="sleepHere";a.happy=2;
+    burstHearts(a.pos,8);sfxChime();
+    const napSpot=a.swimArea?"floating on the gentle waves 🌊"
+      :(a.def.loc==="jungle"?"under the big jungle leaves 🌴"
+      :(a.def.loc==="arctic"?"curled up in the soft snow ❄️":"on the warm sand 🏖️"));
+    if(careCooldown(a,"tuck",20)){addCare(3);toast("🌙 "+a.def.name+" is tucked in "+napSpot+". Sweet dreams! +3",3800);}
+    else toast("🌙 Sweet dreams, "+a.def.name+"!");
+    refreshCard(true);
     return;
   }
   if(a.mode==="follow"){
@@ -1552,20 +2483,21 @@ function refreshCard(force){
     return;
   }
   const a=currentAnimal,d=a.def;
-  const sleeping=a.mode==="sleep"||a.mode==="padSleep";
+  const sleeping=a.mode==="sleep"||a.mode==="padSleep"||a.mode==="sleepHere";
   $("animalName").textContent=d.emoji+" "+d.name;
   let mood;
   if(sleeping)mood="sleeping peacefully 💤";
   else if(a.mode==="follow")mood="following you to the house 🏠";
   else if(a.mode==="toBed"||a.mode==="toPad")mood="getting cozy… 🛏️";
   else if(a.happy>0.4)mood="feeling loved 💗💗💗";
-  else mood=d.pond?"splashing happily 💦":"ready for cuddles 🌿";
+  else mood=isSwimmerDef(d)?"splashing happily 💦":"ready for cuddles "+locOf(d.loc).emoji;
   $("animalSub").textContent=d.species+" · "+mood;
   $("btnFeed").innerHTML=d.food+" Feed<small>"+d.foodName+"</small>";
   const tuck=$("btnTuck");
   if(sleeping)tuck.innerHTML="☀️ Wake up<small>good morning!</small>";
   else if(a.mode==="follow")tuck.innerHTML="🌿 Stay here<small>play in the forest</small>";
   else if(d.pond)tuck.innerHTML="🪷 Lily nap<small>+3 hearts</small>";
+  else if(d.loc!=="forest")tuck.innerHTML="🌙 Tuck in<small>cozy nap here · +3</small>";
   else tuck.innerHTML="🌙 Tuck in<small>take to the house · +3</small>";
   if(!cardShown){
     cardShown=true;card.style.display="block";
@@ -1586,12 +2518,15 @@ function buildAlbum(){
   const grid=$("albumGrid");grid.innerHTML="";
   const got=animals.filter(a=>a.unlocked).length;
   $("albumSub").textContent="You have "+got+" of "+animals.length+" friends · "+careHearts+" Care Hearts 💗";
-  animals.slice().sort((a,b)=>a.def.unlock-b.def.unlock).forEach(a=>{
+  const locOrder={forest:0,jungle:1,arctic:2,beach:3};
+  animals.slice().sort((a,b)=>(locOrder[a.def.loc]-locOrder[b.def.loc])||(a.def.unlock-b.def.unlock)).forEach(a=>{
     const cell=document.createElement("div");
     cell.className="albumCell"+(a.unlocked?"":" locked");
+    const home=locOf(a.def.loc);
     cell.innerHTML='<div class="face">'+(a.unlocked?a.def.emoji:"❓")+'</div>'+
       '<div class="nm">'+(a.unlocked?a.def.name:"???")+'</div>'+
-      '<div class="sp">'+(a.unlocked?a.def.species:"unlock at "+a.def.unlock+" 💗")+'</div>';
+      '<div class="sp">'+(a.unlocked?a.def.species:"unlock at "+a.def.unlock+" 💗")+'</div>'+
+      '<div class="sp">'+home.emoji+" "+home.name+"</div>";
     grid.appendChild(cell);
   });
 }
@@ -1619,6 +2554,58 @@ addEventListener("beforeunload",saveGame);
 $("btnAlbum").addEventListener("click",openAlbum);
 $("albumClose").addEventListener("click",closeAlbum);
 $("album").addEventListener("click",e=>{if(e.target===$("album"))closeAlbum();});
+
+/* ================= travel map ================= */
+function refreshMapButtons(){
+  document.querySelectorAll(".locBtn").forEach(b=>
+    b.classList.toggle("isHere",b.dataset.loc===currentLoc));
+}
+function openMap(){
+  initAudio();refreshMapButtons();
+  const ov=$("mapOverlay");ov.style.display="flex";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.remove("hidden")));
+  sfxPop(880);
+}
+function closeMap(){
+  const ov=$("mapOverlay");ov.classList.add("hidden");
+  setTimeout(()=>{ov.style.display="none";},430);
+}
+function travelTo(id,quiet){
+  const dest=locOf(id);
+  if(id===currentLoc&&!quiet){closeMap();toast(dest.emoji+" You're already in "+dest.name+"!");return;}
+  const from=locOf(currentLoc).origin,to=dest.origin;
+  const dx=to[0]-from[0],dz=to[1]-from[1];
+  currentLoc=id;
+  player.pos.set(dest.spawn[0],0,dest.spawn[1]);
+  player.yaw=Math.PI;player.walkPhase=0;
+  cam.yaw=cam.targetYaw=dest.camYaw;
+  cam.pitch=cam.targetPitch=0.42;
+  cam.dist=cam.targetDist=17;
+  // bring the sky along: clouds, sun, moon, stars and weather follow you
+  clouds.forEach(c=>{c.position.x+=dx;c.position.z+=dz;});
+  sunBall.position.x+=dx;sunBall.position.z+=dz;
+  moonBall.position.x+=dx;moonBall.position.z+=dz;
+  [stars,fireflies,rainPts,snowPts,leafPts].forEach(p=>p.position.set(to[0],0,to[1]));
+  butterflies.forEach(b=>{b.cx+=dx;b.cz+=dz;b.g.position.x+=dx;b.g.position.z+=dz;});
+  sun.position.set(to[0]+45,60,to[1]+25);
+  sun.target.position.set(to[0],0,to[1]);
+  sun.target.updateMatrixWorld();
+  animals.forEach(a=>{if(a.mode==="follow"){a.mode="wander";a.wait=1;pickWanderTarget(a);}});
+  currentAnimal=null;selectedAnimal=null;cardDismissedFor=null;
+  refreshCard(true);refreshMapButtons();closeMap();
+  hintText="";
+  if(!quiet){
+    burstSparkles(player.pos,22,1.6);
+    sfxChime();
+    toast(dest.arrive,4600);
+    saveGame();
+  }
+}
+$("btnMap").addEventListener("click",openMap);
+$("mapClose").addEventListener("click",closeMap);
+$("mapOverlay").addEventListener("click",e=>{if(e.target===$("mapOverlay"))closeMap();});
+document.querySelectorAll(".locBtn").forEach(b=>
+  b.addEventListener("click",()=>travelTo(b.dataset.loc)));
 
 /* ================= day/night & weather UI ================= */
 $("btnDayNight").addEventListener("click",()=>{
@@ -1735,7 +2722,7 @@ function tapAnimal(cx,cy){
   while(obj){if(obj.userData.animal){a=obj.userData.animal;break;}obj=obj.parent;}
   if(!a)return;
   const d=a.pos.distanceTo(player.pos);
-  const reach=a.def.pond?7.5:6;
+  const reach=isSwimmerDef(a.def)?8.5:6;
   if(d<=reach){
     selectedAnimal=a;selectedUntil=performance.now()/1000+6;cardDismissedFor=null;
     facePlayer(a);a.happy=Math.max(a.happy,1.2);
@@ -1752,13 +2739,16 @@ addEventListener("resize",()=>{
 
 /* ================= animal behaviour ================= */
 function pickWanderTarget(a){
-  for(let k=0;k<24;k++){
+  const o=locOf(a.def.loc).origin;
+  for(let k=0;k<28;k++){
     const ang=rand(0,Math.PI*2),r=rand(4,52);
-    const x=Math.cos(ang)*r,z=Math.sin(ang)*r;
-    if(inPond(x,z,2.5)||nearHouse(x,z,-1))continue;
+    const x=o[0]+Math.cos(ang)*r,z=o[1]+Math.sin(ang)*r;
+    // land friends stay out of the water (the frozen arctic pond is fine to cross!)
+    if(a.def.loc!=="arctic"&&inLocWater(a.def.loc,x,z,2.5))continue;
+    if(a.def.loc==="forest"&&nearHouse(x,z,-1))continue;
     a.target.set(x,0,z);return;
   }
-  a.target.set(0,0,0);
+  a.target.set(o[0],0,o[1]+20);
 }
 function moveAnimalToward(a,target,speed,dt,arriveDist){
   const dx=target.x-a.pos.x,dz=target.z-a.pos.z;
@@ -1781,14 +2771,14 @@ function updateAnimal(a,dt,t){
   a.movingNow=false;
   if(a.happy>0)a.happy-=dt;
   if(a.hopBoost>0)a.hopBoost=Math.max(0,a.hopBoost-dt*1.4);
-  const sleeping=a.mode==="sleep"||a.mode==="padSleep";
+  const sleeping=a.mode==="sleep"||a.mode==="padSleep"||a.mode==="sleepHere";
 
   if(a.mode==="wander"){
     if(a.wait>0){a.wait-=dt;}
     else if(moveAnimalToward(a,a.target,a.speed,dt,0.8)){
       a.wait=rand(1.2,4.5);pickWanderTarget(a);
     }
-    collideWorld(a.pos,0.55,false);
+    collideWorld(a.pos,0.55,false,a.def.loc);
     if(isInsideHouse(a.pos)){ // wandered in by accident: stroll back out
       const door=houseLocalToWorld(0,0,9);a.target.copy(door);a.wait=0;
     }
@@ -1799,7 +2789,7 @@ function updateAnimal(a,dt,t){
     const d=a.pos.distanceTo(player.pos);
     if(d>2.1)moveAnimalToward(a,back,Math.max(3.4,d*0.85),dt,0.5);
     else facePlayer(a);
-    collideWorld(a.pos,0.5,false);
+    collideWorld(a.pos,0.5,false,a.def.loc);
     const playerIn=isInsideHouse(player.pos);
     if(playerIn&&isInsideHouse(a.pos))tuckIntoBed(a);
     else if(playerIn&&a.followTimer>2.5&&d>9){
@@ -1832,11 +2822,12 @@ function updateAnimal(a,dt,t){
       refreshCard(true);
     }
   }
-  else if(a.mode==="pond"){
-    a.pondAngle+=a.pondSpeed*dt*(a.happy>0?2.1:1);
+  else if(a.mode==="pond"&&a.swimArea){
+    const big=a.swimArea.rx>20; // ocean swimmers cruise a little faster
+    a.pondAngle+=a.pondSpeed*dt*(a.happy>0?2.1:1)*(big?0.55:1);
     const wob=Math.sin(t*0.35+a.phase)*0.09;
-    const rx=POND.rx*(a.pondR+wob),rz=POND.rz*(a.pondR+wob);
-    const nx=POND.x+Math.cos(a.pondAngle)*rx,nz=POND.z+Math.sin(a.pondAngle)*rz;
+    const rx=a.swimArea.rx*(a.pondR+wob),rz=a.swimArea.rz*(a.pondR+wob);
+    const nx=a.swimArea.cx+Math.cos(a.pondAngle)*rx,nz=a.swimArea.cz+Math.sin(a.pondAngle)*rz;
     const vx=nx-a.pos.x,vz=nz-a.pos.z;
     if(Math.hypot(vx,vz)>0.001)a.yaw=Math.atan2(vx,vz);
     a.pos.x=nx;a.pos.z=nz;a.movingNow=true;
@@ -1845,7 +2836,7 @@ function updateAnimal(a,dt,t){
   if(a.mode==="follow"&&!isInsideHouse(player.pos)&&isInsideHouse(a.pos)){
     const door=houseLocalToWorld(0,0,8.5);
     moveAnimalToward(a,door,3.6,dt,0.6);
-    collideWorld(a.pos,0.5,false);
+    collideWorld(a.pos,0.5,false,a.def.loc);
     if(!isInsideHouse(a.pos)&&a.pos.distanceTo(player.pos)<4){a.mode="wander";a.wait=1;pickWanderTarget(a);refreshCard(true);}
   }
 
@@ -1864,10 +2855,21 @@ function updateAnimal(a,dt,t){
     a.body.rotation.z=0;
     if(a.movingNow){
       a.phase+=dt*hopSpeed;
-      const hopH=a.def.pond?0.07:(a.def.kind==="bunny"?0.34:0.16);
+      const hopH=a.swimArea?0.07:(a.def.kind==="bunny"?0.34:0.16);
       bobY+=Math.abs(Math.sin(a.phase))*hopH;
       squash=1+Math.sin(a.phase*2)*0.05;
-      a.body.rotation.x=a.def.pond?Math.sin(a.phase)*0.06:Math.sin(a.phase)*0.05;
+      a.body.rotation.x=a.swimArea?Math.sin(a.phase)*0.06:Math.sin(a.phase)*0.05;
+      if(a.def.kind==="dolphin"){ // joyful leaps out of the ocean!
+        const leap=Math.pow(Math.max(0,Math.sin(t*1.15+a.phase)),3);
+        bobY+=leap*1.5;
+        a.body.rotation.x=Math.cos(t*1.15+a.phase)*0.55*leap;
+        if(leap>0.92&&Math.random()<dt*6)
+          spawnParticle(TEX.drop,V3(a.pos.x+rand(-0.8,0.8),0.6,a.pos.z+rand(-0.8,0.8)),
+            V3(rand(-0.7,0.7),rand(1.2,2),rand(-0.7,0.7)),0.7,0.5,-3.2);
+      }
+      if(a.def.kind==="penguin")a.body.rotation.z=Math.sin(a.phase*1.6)*0.16; // waddle
+      if(a.def.kind==="crab")a.body.rotation.z=Math.sin(a.phase*2.2)*0.08; // scuttle
+      if(a.def.kind==="parrot")bobY+=Math.abs(Math.sin(a.phase*1.4))*0.22; // flutter-hop
     }else{
       const idle=Math.sin(t*2.1+a.phase);
       bobY+=Math.abs(idle)*0.045;
@@ -1915,26 +2917,35 @@ const SKY={
 const tmpColor=new THREE.Color(),tmpColor2=new THREE.Color();
 function fallPoints(pts,dt,speed,driftX,driftZ,top){
   const arr=pts.geometry.attributes.position.array;
+  const px=player.pos.x-pts.position.x,pz=player.pos.z-pts.position.z; // local coords
   for(let i=0;i<arr.length;i+=3){
     arr[i+1]-=speed*dt*(0.75+((i/3)%7)*0.07);
     arr[i]+=driftX*dt+Math.sin(performance.now()*0.001+i)*dt*0.7;
     arr[i+2]+=driftZ*dt;
-    if(arr[i+1]<0){arr[i+1]=top;arr[i]=player.pos.x+rand(-65,65);arr[i+2]=player.pos.z+rand(-65,65);}
-    if(arr[i]>player.pos.x+72)arr[i]-=144;if(arr[i]<player.pos.x-72)arr[i]+=144;
-    if(arr[i+2]>player.pos.z+72)arr[i+2]-=144;if(arr[i+2]<player.pos.z-72)arr[i+2]+=144;
+    if(arr[i+1]<0){arr[i+1]=top;arr[i]=px+rand(-65,65);arr[i+2]=pz+rand(-65,65);}
+    if(arr[i]>px+72)arr[i]-=144;if(arr[i]<px-72)arr[i]+=144;
+    if(arr[i+2]>pz+72)arr[i+2]-=144;if(arr[i+2]<pz-72)arr[i+2]+=144;
   }
   pts.geometry.attributes.position.needsUpdate=true;
 }
 function updateAmbience(dt,t){
   state.day+=(state.dayTarget-state.day)*Math.min(1,dt*1.4);
   const day=state.day,night=1-day,w=state.weather;
-  const dayCol=w==="rainy"?SKY.dayRainy:(w==="snowy"?SKY.daySnowy:(w==="windy"?SKY.dayWindy:SKY.daySunny));
-  const nightCol=w==="rainy"?SKY.nightRainy:(w==="windy"?SKY.nightWindy:SKY.night);
-  tmpColor.copy(nightCol).lerp(dayCol,day);
+  const loc=locOf(currentLoc);
+  const dayHex=w==="rainy"?loc.skyRain:(w==="snowy"?loc.skySnow:(w==="windy"?loc.skyWind:loc.skyDay));
+  tmpColor.setHex(loc.skyNight).lerp(tmpColor2.setHex(dayHex),day);
   scene.background.copy(tmpColor);
   scene.fog.color.copy(tmpColor);
-  scene.fog.near=lerp(38,52,day)-(w==="rainy"?12:(w==="snowy"?14:(w==="windy"?6:0)));
-  scene.fog.far=lerp(105,138,day)-(w==="rainy"?28:(w==="snowy"?32:(w==="windy"?14:0)));
+  scene.fog.near=lerp(loc.fogNear-14,loc.fogNear,day)-(w==="rainy"?12:(w==="snowy"?14:(w==="windy"?6:0)));
+  scene.fog.far=lerp(loc.fogFar-33,loc.fogFar,day)-(w==="rainy"?28:(w==="snowy"?32:(w==="windy"?14:0)));
+  // arctic aurora glows at night; beach foam rings breathe on the shore
+  auroraMats.forEach((a,i)=>{
+    a.mat.opacity=night*a.max*(0.75+Math.sin(t*0.6+i*1.7)*0.25)*(w==="rainy"||w==="snowy"?0.25:1);
+  });
+  beachFoam.forEach(f=>{
+    const s=f.base*(1+Math.sin(t*0.9+f.phase)*0.012);
+    f.mesh.scale.set(60*s,35*s,1);
+  });
   const cloudDim=w==="rainy"?0.38:(w==="windy"?0.62:(w==="snowy"?0.75:1));
   sun.intensity=(0.1+0.72*day)*cloudDim;
   sun.color.setHex(0xfff2cf).lerp(tmpColor2.setHex(0xffb37a),night*0.55);
@@ -2005,7 +3016,7 @@ function updateAmbience(dt,t){
   const cloudSpeed=w==="windy"?5.2:(w==="rainy"?2.2:1);
   clouds.forEach(c=>{
     c.position.x+=c.userData.speed*cloudSpeed*dt;
-    if(c.position.x>115)c.position.x=-115;
+    if(c.position.x>loc.origin[0]+115)c.position.x=loc.origin[0]-115;
     c.userData.mat.color.lerp(tmpColor2.setHex(w==="rainy"?0x71859c:(w==="windy"?0xa9bfcc:(night>0.5?0x8d90c4:0xffffff))),Math.min(1,dt*2));
     c.userData.mat.opacity=w==="rainy"?0.96:0.9;
   });
@@ -2051,7 +3062,7 @@ function updatePlayer(dt,t){
     const rx=Math.cos(cam.yaw),rz=-Math.sin(cam.yaw);
     const mx=rx*ix+fx*(-iy),mz=rz*ix+fz*(-iy);
     const ml=Math.hypot(mx,mz)||1;
-    const sp=player.speed*Math.min(1,mag);
+    const sp=player.speed*Math.min(1,mag)*(playerSwimming()?0.58:1);
     player.pos.x+=mx/ml*sp*dt;
     player.pos.z+=mz/ml*sp*dt;
     const wantYaw=Math.atan2(mx,mz);
@@ -2059,9 +3070,29 @@ function updatePlayer(dt,t){
     while(dy>Math.PI)dy-=Math.PI*2;
     while(dy<-Math.PI)dy+=Math.PI*2;
     player.yaw+=clamp(dy,-11*dt,11*dt);
-    player.walkPhase+=dt*10.5;
+    player.walkPhase+=dt*(playerSwimming()?7.5:10.5);
   }
   collideWorld(player.pos,0.55,true);
+  const swimming=playerSwimming();
+  if(swimming&&player.moving&&Math.random()<dt*7)
+    spawnParticle(TEX.drop,V3(player.pos.x+rand(-0.7,0.7),0.45,player.pos.z+rand(-0.7,0.7)),
+      V3(rand(-0.6,0.6),rand(1.1,1.9),rand(-0.6,0.6)),0.65,0.45,-3.2);
+  if(swimming){
+    // floating in the ocean: sunk to her shoulders, gentle bob, swimming arms
+    const bob=-1.18+Math.sin(t*2.2)*0.09+(player.moving?Math.abs(Math.sin(player.walkPhase))*0.1:0);
+    playerG.position.set(player.pos.x,bob,player.pos.z);
+    playerG.rotation.y=player.yaw;
+    const stroke=player.moving?Math.sin(player.walkPhase)*1.9:Math.sin(t*2.2)*0.35;
+    armL.rotation.x=stroke;armR.rotation.x=-stroke;
+    armL.rotation.z=0.55;armR.rotation.z=-0.55;
+    const kick=player.moving?Math.sin(player.walkPhase*1.7)*0.55:Math.sin(t*2.2)*0.12;
+    legL.rotation.x=-kick;legR.rotation.x=kick;
+    playerBody.rotation.x=player.moving?0.34:0.12;
+    playerBody.rotation.z=Math.sin(t*1.8)*0.05;
+    playerBody.scale.y=1;
+    return;
+  }
+  armL.rotation.z=0;armR.rotation.z=0;playerBody.rotation.x=0;
   const bob=player.moving?Math.abs(Math.sin(player.walkPhase))*0.14:Math.sin(t*2)*0.03;
   playerG.position.set(player.pos.x,bob,player.pos.z);
   playerG.rotation.y=player.yaw;
@@ -2077,13 +3108,14 @@ function updateCamera(dt){
   const inside=isInsideHouse(player.pos);
   const wantDist=inside?Math.min(cam.targetDist,12.5):cam.targetDist;
   cam.dist+=(wantDist-cam.dist)*Math.min(1,dt*4);
-  const target=V3(player.pos.x,2.1,player.pos.z);
+  const target=V3(player.pos.x,playerSwimming()?1.5:2.1,player.pos.z);
   const cx=target.x+Math.sin(cam.yaw)*Math.cos(cam.pitch)*cam.dist;
   const cz=target.z+Math.cos(cam.yaw)*Math.cos(cam.pitch)*cam.dist;
   const cy=target.y+Math.sin(cam.pitch)*cam.dist;
   let px=cx,pz=cz;
-  const camR=Math.hypot(px,pz);
-  if(camR>66){px*=66/camR;pz*=66/camR;}
+  const o=locOf(currentLoc).origin;
+  const camR=Math.hypot(px-o[0],pz-o[1]);
+  if(camR>72){px=o[0]+(px-o[0])*72/camR;pz=o[1]+(pz-o[1])*72/camR;}
   camera.position.set(px,Math.max(1.4,cy),pz);
   camera.lookAt(target);
 }
@@ -2096,7 +3128,7 @@ function updateNearestAndHint(){
   animals.forEach(a=>{
     if(!a.unlocked)return;
     const d=a.pos.distanceTo(player.pos);
-    const reach=a.def.pond?7.5:5.2;
+    const reach=isSwimmerDef(a.def)?8.5:5.2;
     if(d<reach&&d<bd){bd=d;best=a;}
   });
   if(cardDismissedFor&&cardDismissedFor.pos.distanceTo(player.pos)>9)cardDismissedFor=null;
@@ -2106,12 +3138,16 @@ function updateNearestAndHint(){
   else if(currentAnimal&&Math.random()<0.06)refreshCard();
   let hint;
   const follower=animals.find(a=>a.mode==="follow");
-  if(follower&&!isInsideHouse(player.pos))hint="🏠 Walk into the cozy house with "+follower.def.name+"!";
+  if(follower&&currentLoc==="forest"&&!isInsideHouse(player.pos))hint="🏠 Walk into the cozy house with "+follower.def.name+"!";
   else if(isInsideHouse(player.pos))hint="🏠 Cozy house — beds, fireplace & sleepy friends";
   else if(currentAnimal)hint=currentAnimal.def.emoji+" Say hello to "+currentAnimal.def.name+"!";
-  else if(inPond(player.pos.x,player.pos.z,4.5))hint="💦 The pond! Baby koi & sea turtles live here";
-  else if(Math.hypot(player.pos.x-HOUSE_POS.x,player.pos.z-HOUSE_POS.z)<17)hint="🏠 The cozy house — walk right in!";
-  else hint="🌿 Walk to an animal to say hello!";
+  else if(playerSwimming())hint="🏊 You're swimming! Find Splash 🐬 and Finley 🦈";
+  else if(currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,7))hint="🌊 Walk into the ocean to swim with dolphins & sharks!";
+  else if(currentLoc==="jungle"&&inLocWater("jungle",player.pos.x,player.pos.z,6))hint="🐊 Snap the crocodile's pool — splash him hello!";
+  else if(currentLoc==="arctic"&&inLocWater("arctic",player.pos.x,player.pos.z,5))hint="🧊 The frozen pond — Misty the seal slides here!";
+  else if(currentLoc==="forest"&&inPond(player.pos.x,player.pos.z,4.5))hint="💦 The pond! Baby koi & sea turtles live here";
+  else if(currentLoc==="forest"&&Math.hypot(player.pos.x-HOUSE_POS.x,player.pos.z-HOUSE_POS.z)<17)hint="🏠 The cozy house — walk right in!";
+  else hint=locOf(currentLoc).emoji+" "+locOf(currentLoc).name+" — walk to an animal to say hello!";
   if(hint!==hintText){hintText=hint;$("hint").textContent=hint;}
 }
 
@@ -2140,6 +3176,10 @@ function animate(){
   frameCount++;if(frameCount%3===0)renderer.shadowMap.needsUpdate=true;
   renderer.render(scene,camera);
 }
+/* restore saved progress (hearts, friends, weather, and where you travelled to) */
+loadGame();
+if(pendingLoc&&pendingLoc!=="forest")travelTo(pendingLoc,true);
+refreshIntroButtons();updateHeartsHUD();buildAlbum();refreshMapButtons();
 animate();
 }
 requestAnimationFrame(function(){setTimeout(startGame,30);});
