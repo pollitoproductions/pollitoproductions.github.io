@@ -144,7 +144,7 @@
     #toast{bottom:calc(320px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:15.5px}
     #lookHint{display:none}
     #wardrobe{align-items:flex-end;padding:10px}
-    #wardrobe .panel{max-width:100%;max-height:64dvh;padding:14px 16px 16px}
+    #wardrobe .panel{max-width:100%;max-height:78dvh;padding:14px 16px 16px}
     #wardrobe h1{font-size:25px}
     #outfitBtn{padding:12px 17px;font-size:16px}
     #bedBtn{padding:12px 17px;font-size:16px}
@@ -213,6 +213,13 @@
       <button class="wChoice" data-top="sweater">🧶 Sweater</button>
       <button class="wChoice" data-top="hoodie">🧥 Hoodie</button>
     </div>
+    <div class="wLabel">🎀 Bow in my hair</div>
+    <div class="wRow" id="wBow">
+      <button class="wChoice" data-bow="on">🎀 Bow on</button>
+      <button class="wChoice" data-bow="off">✨ No bow</button>
+    </div>
+    <div class="wLabel">Bow colour</div>
+    <div class="wRow" id="wBowColor"></div>
     <div class="wLabel">Top colour</div>
     <div class="wRow" id="wTopColor"></div>
     <div class="wLabel">Bottoms</div>
@@ -236,16 +243,14 @@
   <div class="panel">
     <div class="introFaces" style="font-size:52px;line-height:1.15">🐰🐹🐮🦉</div>
     <h1>Animal Care<br><span class="g">Meadow</span> <span class="b">🌈</span></h1>
-    <p>Pet and feed your friends in the quiet forest, tuck them in, and splash with the baby koi and sea turtles. The bigger house has <b>your own separate bedroom</b> 💗 — sit on your bed or lay down under the blanket, and tap <b>👕 Outfit</b> for jeans, T-shirts, sweaters and hoodies!</p>
-    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 Jungle</b> tigers, crocodiles, long grass and a swamp; <b>❄️ Arctic</b> snow foxes and polar bears; <b>🏖️ Beach</b> swimming with dolphins and sharks! 🐬🦈</p>
+    <p>Pet and feed your friends, tuck them in, and splash with the baby koi. <b>Tap yourself</b> to change clothes — sweater, hoodie, shirt, shorts, jeans, pants — and put a <b>bow in your hair</b>, on or off! 🎀</p>
+    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 tropical Jungle</b> (toucan &amp; birds!), <b>❄️ Arctic</b>, <b>🏖️ Beach</b> — every place has a <b>house to hang out in</b> (the beach one is a <b>two-floor bungalow</b>!) and its own music 🎵</p>
     <p>Care earns <b style="color:#e7548c">Care Hearts 💗</b> to unlock new friends… maybe even <b>Clover, the legendary pink cow</b>! ✨</p>
     <div class="chips">
       <span class="chip">🕹️ Joystick / WASD — walk &amp; swim</span>
-      <span class="chip">👀 Drag — look around</span>
-      <span class="chip">👆 Tap an animal — say hi</span>
+      <span class="chip">👆 Tap yourself — dress up 🎀</span>
       <span class="chip">🗺️ Map — travel the world</span>
-      <span class="chip">🏠 Walk into the house</span>
-      <span class="chip">👕 Outfit — dress up</span>
+      <span class="chip">🏠 A house in every place</span>
       <span class="chip">🛏️ Sit &amp; lay on your bed</span>
     </div>
     <button id="playBtn">▶️ &nbsp;Play!</button>
@@ -281,15 +286,15 @@
       </button>
       <button class="locBtn" id="locJungle" data-loc="jungle">
         <div class="locEmoji">🌴🐯</div><div class="locName">The Jungle</div>
-        <div class="locWho">Tigers, crocodiles &amp; monkeys</div><span class="here">📍 You are here</span>
+        <div class="locWho">Toucan, tigers &amp; a treehouse hut</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locArctic" data-loc="arctic">
         <div class="locEmoji">❄️🐻‍❄️</div><div class="locName">The Arctic</div>
-        <div class="locWho">Snow foxes, polar bears &amp; penguins</div><span class="here">📍 You are here</span>
+        <div class="locWho">Snow foxes, polar bears &amp; a cozy cabin</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locBeach" data-loc="beach">
         <div class="locEmoji">🏖️🐬</div><div class="locName">The Beach</div>
-        <div class="locWho">Dolphins &amp; sharks — swim in the ocean!</div><span class="here">📍 You are here</span>
+        <div class="locWho">Dolphins, sharks &amp; a two-floor bungalow!</div><span class="here">📍 You are here</span>
       </button>
     </div>
     <button class="closeBtn" id="mapClose">Stay here 🌿</button>
@@ -372,13 +377,13 @@ const LOCATIONS={
     arrive:"🌲 Welcome home to the Mystical Forest!",
     skyDay:0x9fc9d8,skyRain:0x5f7a90,skyWind:0x7599ad,skySnow:0xb9cdd6,skyNight:0x232348,fogNear:52,fogFar:138},
   jungle:{id:"jungle",name:"The Jungle",emoji:"🌴",origin:[420,0],spawn:[420,26],camYaw:0.35,
-    arrive:"🌴 Welcome to the Jungle! Tigers and crocodiles live here!",
-    skyDay:0x9fd8c0,skyRain:0x4f7a6a,skyWind:0x7ab8a0,skySnow:0xb9d8cc,skyNight:0x14281f,fogNear:40,fogFar:115},
+    arrive:"🌴 Welcome to the tropical Jungle! Toco the toucan lives here — and there's a treehouse hut to hang out in!",
+    skyDay:0x8fe3c8,skyRain:0x4f7a6a,skyWind:0x7ab8a0,skySnow:0xb9d8cc,skyNight:0x14281f,fogNear:40,fogFar:115},
   arctic:{id:"arctic",name:"The Arctic",emoji:"❄️",origin:[-420,0],spawn:[-420,24],camYaw:0.35,
-    arrive:"❄️ Welcome to the Arctic! Brrr — snow foxes and polar bears!",
+    arrive:"❄️ Welcome to the Arctic! Brrr — snow foxes, polar bears, and a cozy cabin to warm up in!",
     skyDay:0xcfe6f2,skyRain:0x8aa8bc,skyWind:0xaac8dc,skySnow:0xdcecf4,skyNight:0x1c2a4a,fogNear:48,fogFar:132},
   beach:{id:"beach",name:"The Beach",emoji:"🏖️",origin:[0,420],spawn:[0,439],camYaw:0,
-    arrive:"🏖️ Welcome to the Beach! Walk into the ocean to swim with dolphins and sharks! 🐬🦈",
+    arrive:"🏖️ Welcome to the Beach! Swim with dolphins and sharks — and check out your two-floor bungalow! 🐬🦈",
     skyDay:0x8fd8f2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x1e2c52,fogNear:58,fogFar:165}
 };
 let currentLoc="forest";
@@ -400,6 +405,7 @@ function inLocWater(locId,wx,wz,pad){
 }
 function isSwimmerDef(def){return !!(def.pond||def.swim);}
 const colliders=[]; // {x,z,r}
+const hangouts=[]; // enterable hang-out houses in jungle / arctic / beach
 const swayThings=[]; // {obj,phase,amt,base}
 const treePositions=[];
 const wisteriaSpots=[]; // {x,y,z,s} hanging clusters, instanced later
@@ -1005,6 +1011,11 @@ function collideWorld(pos,r,isPlayer,locId){
   }
   if(loc==="forest"&&Math.hypot(pos.x-HOUSE_POS.x,pos.z-HOUSE_POS.z)<16)
     for(const s of wallSegs)pushOutOfSegment(pos,s,r+0.22);
+  for(const h of hangouts){ // hang-out house walls (jungle hut / arctic cabin / beach bungalow)
+    if(h.loc!==loc)continue;
+    if(Math.hypot(pos.x-h.cx,pos.z-h.cz)<24)
+      for(const s of h.wallSegs)pushOutOfSegment(pos,s,r+0.22);
+  }
 }
 function playerSwimming(){
   return currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,-1.5);
@@ -1023,9 +1034,37 @@ function isInHerRoom(pos){
   const l=worldToHouseLocal(pos);
   return l.x<-3.2&&l.x>-8.7&&l.z>-6.2&&l.z<1;
 }
+/* ---- hang-out houses in the other locations ---- */
+function hangoutLocal(h,pos){return h.group.worldToLocal(pos.clone());}
+function isInsideHangout(pos){
+  for(const h of hangouts){
+    if(h.loc!==currentLoc)continue;
+    const l=hangoutLocal(h,pos);
+    if(Math.abs(l.x)<h.w/2-0.3&&Math.abs(l.z)<h.d/2-0.3)return h;
+  }
+  return null;
+}
+function insideAnyHouse(pos){return isInsideHouse(pos)||!!isInsideHangout(pos);}
+/* The beach bungalow is two floors: stairs up the east wall to a loft.
+   Floor height is a pure function of where she stands in the bungalow —
+   the partition + stair-side wall mean the loft can only be reached
+   by climbing the stairs, and the same wall segments guard both floors. */
+function floorHeightAt(pos){
+  for(const h of hangouts){
+    if(h.loc!==currentLoc||!h.twoFloor)continue;
+    const l=hangoutLocal(h,pos);
+    if(Math.abs(l.x)>h.w/2+0.2||l.z<-h.d/2-0.2||l.z>h.d/2+0.2)continue;
+    if(l.x>=h.w/2-2){ // stair strip: ramp from the front up to the loft
+      return clamp((5-l.z)/6,0,1)*h.floorH;
+    }
+    if(l.z<-1)return h.floorH; // the loft (bed up here!)
+    return 0;
+  }
+  return 0;
+}
 
 /* ================= travel locations: jungle, arctic, beach ================= */
-const auroraMats=[],beachFoam=[];
+const auroraMats=[],beachFoam=[],jungleBirds=[];
 function locGroup(id){
   const g=new THREE.Group();
   g.position.set(locOf(id).origin[0],0,locOf(id).origin[1]);
@@ -1090,8 +1129,8 @@ function makePalm(g,x,z,s,lean,frondCol){
 /* ---------- 🌴 THE JUNGLE ---------- */
 (function buildJungle(){
   const g=locGroup("jungle");
-  groundDisc(g,150,0x17512f,0);
-  groundDisc(g,76,0x27804c,0.02);
+  groundDisc(g,150,0x1a6b3f,0);
+  groundDisc(g,76,0x2f9e5f,0.02);
   for(let i=0;i<18;i++){
     const a=srand()*Math.PI*2,r=10+srand()*52;
     const p=groundDisc(g,rand(3.5,8),i%2?0x35965c:0x277a48,0.035);
@@ -1247,6 +1286,94 @@ function makePalm(g,x,z,s,lean,frondCol){
     ball(0.2,0x4a7a52,0.45,1.8,0.12,1.25,0.6,0.4,sign);  // lily pad on the sign
     ball(0.12,0xffb7d5,0.45,2.02,0.14,1,0.85,0.45,sign);
   })();
+  /* ---- 🌺 extra tropical: more palms, hibiscus, banana & pineapple plants ---- */
+  [[-10,42,1.05,0.2],[34,52,1,-0.18],[-52,2,1.1,0.16],[8,-44,1.05,-0.2],
+   [-24,48,0.95,0.24],[48,-38,1,0.14]].forEach(p=>{
+    makePalm(g,p[0],p[1],p[2],p[3],0x35b06a);locCollider("jungle",p[0],p[1],0.8);
+  });
+  function tropicalSpot(){
+    for(let k=0;k<30;k++){
+      const a=srand()*Math.PI*2,r=7+srand()*50;
+      const x=Math.cos(a)*r,z=Math.sin(a)*r;
+      if(inLocWater("jungle",420+x,z,2.5))continue;
+      if(Math.hypot(x-19,z-39)<13)continue; // keep the treehouse hut clearing open
+      if(Math.hypot(x,z-26)<6)continue;     // and the arrival clearing
+      return [x,z];
+    }
+    return [-14,-40];
+  }
+  for(let i=0;i<13;i++){ // hibiscus bushes: deep green with big bright blooms
+    const p=tropicalSpot(),b=new THREE.Group();b.position.set(p[0],0,p[1]);
+    b.scale.setScalar(rand(0.9,1.35));g.add(b);
+    ball(0.95,0x1e7a4a,0,0.62,0,1,0.78,1,b);
+    ball(0.7,0x2f9e5f,0.65,0.5,0.25,1,0.78,1,b);
+    ball(0.65,0x35b06a,-0.62,0.52,-0.15,1,0.78,1,b);
+    for(let k=0;k<6;k++){
+      const a=rand(0,Math.PI*2);
+      ball(0.21,[0xff4f8a,0xff7a3c,0xffd66e,0xff6b9d][(i+k)%4],
+        Math.cos(a)*rand(0.5,0.95),rand(0.75,1.25),Math.sin(a)*rand(0.5,0.95),1,0.72,1,b);
+      ball(0.08,0xfff3d6,Math.cos(a)*rand(0.5,0.95),rand(0.9,1.35),Math.sin(a)*rand(0.5,0.95),1,0.8,1,b);
+    }
+    swayThings.push({obj:b,phase:rand(0,6.28),amt:0.014,base:0});
+    locCollider("jungle",p[0],p[1],0.9);
+  }
+  for(let i=0;i<9;i++){ // banana plants with huge leaves and a bunch of bananas
+    const p=tropicalSpot(),b=new THREE.Group();b.position.set(p[0],0,p[1]);
+    b.scale.setScalar(rand(0.95,1.3));g.add(b);
+    cyl(0.22,0.34,2.6,0x7ab86a,0,1.3,0,b,9);
+    const top=new THREE.Group();top.position.y=2.6;b.add(top);
+    for(let k=0;k<6;k++){
+      const a=k/6*Math.PI*2;
+      const leaf=ball(1.5,k%2?0x35b06a:0x4cc476,Math.cos(a)*1.35,0.35,Math.sin(a)*1.35,1.5,0.13,0.55,top);
+      leaf.rotation.y=-a;leaf.rotation.z=Math.cos(a)*-0.5;leaf.rotation.x=Math.sin(a)*0.5;
+    }
+    for(let k=0;k<5;k++) // banana bunch
+      ball(0.13,0xffd66e,0.45+(k%3)*0.2,-0.55-Math.floor(k/3)*0.28,0.3,0.75,1.7,0.75,top).rotation.z=0.35;
+    swayThings.push({obj:top,phase:rand(0,6.28),amt:0.05,base:0});
+    locCollider("jungle",p[0],p[1],0.55);
+  }
+  for(let i=0;i<11;i++){ // pineapple plants
+    const p=tropicalSpot(),b=new THREE.Group();b.position.set(p[0],0,p[1]);g.add(b);
+    for(let k=0;k<7;k++){
+      const a=k/7*Math.PI*2;
+      const spike=new THREE.Mesh(new THREE.ConeGeometry(0.13,1.05,6),mat(0x2f9e5f));
+      spike.position.set(Math.cos(a)*0.34,0.45,Math.sin(a)*0.34);
+      spike.rotation.z=Math.cos(a)*0.55;spike.rotation.x=-Math.sin(a)*0.55;b.add(spike);
+    }
+    ball(0.34,0xffb84a,0,0.42,0,0.9,1.25,0.9,b); // the pineapple
+    ball(0.2,0x35b06a,0,0.92,0,1,0.7,1,b);
+  }
+  for(let i=0;i<46;i++){ // bright tropical flowers sprinkled through the grass
+    const p=tropicalSpot();
+    cyl(0.03,0.045,0.85,0x1e7a4a,p[0],0.42,p[1],g,5);
+    ball(0.24,[0xff4f8a,0xff8a3c,0xffd66e,0xc9aef2,0xff6b7a][i%5],p[0],0.98,p[1],1,0.72,1,g);
+    ball(0.1,0xfff7ec,p[0],1.1,p[1],1,0.8,1,g);
+  }
+  /* ---- 🦜 colourful birds drifting through the canopy ---- */
+  [[0x2e7ad8,0xffd66e,-6,20,26,9.5],[0xe83a4a,0x2e7ad8,14,-8,30,11],
+   [0x35b06a,0xff8a3c,-20,-16,24,8.5],[0xffd66e,0x2ec4d8,22,26,20,10.5],
+   [0xc94ad8,0xffb7d5,-2,-30,28,9]].forEach((cfg,i)=>{
+    const bird=new THREE.Group();g.add(bird);
+    ball(0.42,cfg[0],0,0,0,0.85,0.8,1.25,bird);
+    ball(0.3,cfg[1],0,-0.1,0.28,0.8,0.72,0.9,bird); // sunny chest
+    ball(0.3,cfg[0],0,0.3,0.52,1,0.95,0.95,bird);    // head
+    const beak=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.42,8),mat(0xffab4a));
+    beak.position.set(0,0.24,0.9);beak.rotation.x=Math.PI/2;bird.add(beak);
+    [-1,1].forEach(sd=>ball(0.055,0x3a2a3f,0.17*sd,0.4,0.72,1,1,0.6,bird).castShadow=false);
+    const wings=[];
+    [-1,1].forEach(sd=>{
+      const pivot=new THREE.Group();pivot.position.set(0.3*sd,0.18,-0.05);bird.add(pivot);
+      const wing=ball(0.55,cfg[0],0.62*sd,0,-0.08,1.35,0.14,0.72,pivot);
+      ball(0.4,cfg[1],1.05*sd,-0.02,-0.14,1.2,0.12,0.6,pivot); // bright wingtip
+      wings.push(pivot);
+    });
+    for(let k=0;k<3;k++){ // long tail feathers
+      const f=box(0.13,0.05,1.05,[cfg[0],cfg[1],cfg[0]][k],(k-1)*0.15,-0.06,-0.95,bird);
+      f.rotation.x=0.16;f.rotation.y=(k-1)*0.14;
+    }
+    jungleBirds.push({g:bird,wings:wings,cx:cfg[2],cz:cfg[3],r:cfg[4],h:cfg[5],
+      phase:i*1.37,speed:rand(0.055,0.085)*(i%2?-1:1)});
+  });
   // dense jungle ring all around
   const trunks=[],canopies=[];
   for(let i=0;i<120;i++){
@@ -1491,12 +1618,304 @@ function makePalm(g,x,z,s,lean,frondCol){
   grassTufts(g,55,[0x8fd49a,0x6fc47e,0xa8dd9a],(x,z)=>z<8||inLocWater("beach",x,420+z,1));
 })();
 
+
+/* ================= hang-out houses: a house in every location =================
+   Jungle treehouse hut, arctic cozy cabin, and the beach's two-floor
+   bungalow (stairs up to a loft bed). Walk in, hang out, sit or lay
+   on the bed — same as her forest bedroom. Roofs fade dollhouse-style. */
+function buildHangout(cfg){
+  const o=locOf(cfg.loc).origin;
+  const g=new THREE.Group();
+  g.position.set(o[0]+cfg.x,0,o[1]+cfg.z);
+  g.rotation.y=cfg.ry;
+  scene.add(g);
+  const W=cfg.w,D=cfg.d,HW=W/2,HD=D/2;
+  const wallH=cfg.twoFloor?8.8:4.4;
+  const wallMatH=mat(cfg.wall,{transparent:true});
+  const trimMatH=mat(cfg.trim,{transparent:true});
+  const roofMatH=mat(cfg.roof,{transparent:true});
+  function hb(w,h,d,m,x,y,z){
+    const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+    b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;g.add(b);return b;
+  }
+  function rug(x,z,r,col,y){
+    const m=new THREE.Mesh(new THREE.CircleGeometry(r,26),mat(col));
+    m.rotation.x=-Math.PI/2;m.position.set(x,y||0.37,z);m.receiveShadow=true;g.add(m);return m;
+  }
+  /* ---- floor / deck ---- */
+  hb(W+0.6,0.35,D+0.6,mat(cfg.floor),0,0.18,0);
+  if(cfg.style==="jungle"||cfg.style==="beach"){ // raised on stilts, porch + steps
+    [[-HW+0.4,-HD+0.4],[HW-0.4,-HD+0.4],[-HW+0.4,HD+1.6],[HW-0.4,HD+1.6],[0,HD+1.6]].forEach(p=>
+      cyl(0.22,0.26,1.5,0x8a5a3b,p[0],-0.35,p[1],g,9));
+    hb(W*0.72,0.3,2.6,mat(cfg.floor),0,0.16,HD+1.3); // porch deck
+    for(let i=0;i<3;i++)hb(3.2,0.22,0.85,mat(0xc99a68),0,0.24-i*0.16,HD+2.9+i*0.72);
+    [-HW*0.72+0.3,HW*0.72-0.3].forEach(x=>
+      cyl(0.13,0.13,cfg.twoFloor?4.6:3.4,0x8a5a3b,x,cfg.twoFloor?2.5:2.0,HD+2.3,g,8));
+    if(!cfg.twoFloor)hb(W*0.78,0.22,3.1,roofMatH,0,3.78,HD+1.25); // porch roof (balcony covers the bungalow porch)
+  }
+  if(cfg.style==="arctic"){ // snowy mound base + icicles under the eaves
+    ball(HW+1.6,0xffffff,0,-0.5,0,1,0.32,0.82,g);
+    for(let i=0;i<9;i++){
+      const ic=new THREE.Mesh(new THREE.ConeGeometry(0.13,rand(0.7,1.3),7),
+        mat(0xcfeaf7,{transparent:true,opacity:0.92,roughness:0.25}));
+      ic.position.set(-HW+0.8+i*(W-1.6)/8,wallH-0.35,HD+0.55);ic.rotation.x=Math.PI;g.add(ic);
+    }
+  }
+  /* ---- walls (front has a real door gap) ---- */
+  hb(W,wallH,0.4,wallMatH,0,wallH/2+0.3,-HD);                 // back
+  hb(0.4,wallH,D,wallMatH,-HW,wallH/2+0.3,0);                 // left
+  hb(0.4,wallH,D,wallMatH,HW,wallH/2+0.3,0);                  // right
+  hb(HW-1.35,wallH,0.4,wallMatH,-(1.35+(HW-1.35)/2),wallH/2+0.3,HD);
+  hb(HW-1.35,wallH,0.4,wallMatH,(1.35+(HW-1.35)/2),wallH/2+0.3,HD);
+  hb(2.7,wallH-3.4,0.4,wallMatH,0,3.7+(wallH-3.4)/2,HD);      // above the door
+  [[-HW,-HD],[HW,-HD],[-HW,HD],[HW,HD]].forEach(p=>hb(0.55,wallH+0.2,0.55,trimMatH,p[0],wallH/2+0.3,p[1]));
+  hb(0.34,3.6,0.55,trimMatH,-1.5,2.1,HD);hb(0.34,3.6,0.55,trimMatH,1.5,2.1,HD);
+  hb(3.4,0.4,0.55,trimMatH,0,3.85,HD);
+  if(cfg.twoFloor)hb(W+0.5,0.42,D+0.5,trimMatH,0,4.62,0);      // band between floors
+  // open door, heart sign, welcome mat
+  const door=hb(2.5,3.4,0.16,mat(cfg.accent),-2.35,2.0,HD-0.65);door.rotation.y=1.15;
+  ball(0.24,cfg.accent,0,4.25,HD+0.32,1,1,0.45,g);
+  ball(0.17,cfg.accent,-0.22,4.43,HD+0.32,1,1,0.45,g);
+  ball(0.17,cfg.accent,0.22,4.43,HD+0.32,1,1,0.45,g);
+  hb(3.2,0.1,1.7,mat(cfg.accent),0,0.4,HD+1.15);
+  /* ---- roof ---- */
+  const roofH=cfg.twoFloor?4.4:3.7;
+  const roof=new THREE.Mesh(new THREE.ConeGeometry(W*0.8,roofH,4),roofMatH);
+  roof.position.y=wallH+0.3+roofH/2;roof.rotation.y=Math.PI/4;roof.scale.set(1,1,D/W);
+  roof.castShadow=true;g.add(roof);
+  hb(W+1.1,0.42,D+1.1,trimMatH,0,wallH+0.42,0);
+  ball(0.4,cfg.accent,0,wallH+0.3+roofH+0.25,0,1,1,0.55,g);   // heart on top
+  if(cfg.style==="arctic"){ // chimney with a snowy cap
+    hb(1.05,2.8,1.05,mat(0xe8a0a0),HW-2.2,wallH+1.7,-HD+2.4);
+    hb(1.35,0.4,1.35,mat(0xffffff),HW-2.2,wallH+3.2,-HD+2.4);
+  }
+  if(cfg.style==="jungle"){ // bamboo poles + vines and orchids round the eaves
+    for(let i=0;i<7;i++){
+      cyl(0.11,0.11,wallH,0xc9b06a,-HW+0.7+i*(W-1.4)/6,wallH/2+0.3,HD+0.28,g,8);
+      const vx=-HW+1+i*(W-2)/6,len=rand(1.1,2.1);
+      cyl(0.04,0.04,len,0x2e7a52,vx,wallH+0.2-len/2,HD+0.75,g,5);
+      ball(0.2,0x35b06a,vx,wallH+0.1-len,HD+0.75,1,1.3,1,g);
+      ball(0.15,[0xff6b9d,0xffab4a,0xc9aef2][i%3],vx,wallH-len-0.05,HD+0.78,1,1,1,g);
+    }
+  }
+  /* ---- windows (glow warm at night) ---- */
+  function win(x,y,z,ry){
+    const wg=new THREE.Group();wg.position.set(x,y,z);wg.rotation.y=ry;g.add(wg);
+    const frame=new THREE.Mesh(new THREE.BoxGeometry(1.85,1.85,0.16),trimMatH);
+    frame.castShadow=true;wg.add(frame);
+    wg.add(new THREE.Mesh(new THREE.BoxGeometry(1.55,1.55,0.2),windowMat));
+    const bv=new THREE.Mesh(new THREE.BoxGeometry(0.12,1.55,0.24),trimMatH);wg.add(bv);
+    const bh=new THREE.Mesh(new THREE.BoxGeometry(1.55,0.12,0.24),trimMatH);wg.add(bh);
+    const sill=new THREE.Mesh(new THREE.BoxGeometry(2.15,0.22,0.5),trimMatH);
+    sill.position.set(0,-1.03,0.15);wg.add(sill);
+    for(let i=0;i<4;i++)ball(0.16,[0xff9ec6,0xffe27a,0xff8fa8,0xc3a6f5][i],-0.62+i*0.42,-0.8,0.32,1,0.85,1,wg);
+    if(cfg.style==="beach"){ // turquoise shutters
+      [-1,1].forEach(sd=>{
+        const sh=new THREE.Mesh(new THREE.BoxGeometry(0.55,1.8,0.1),mat(0x2ec4b6));
+        sh.position.set(1.22*sd,0,0.05);wg.add(sh);
+      });
+    }
+  }
+  win(-HW+2.6,2.9,HD+0.05,0);win(HW-2.6,2.9,HD+0.05,0);
+  win(-HW-0.05,2.9,-2.4,-Math.PI/2);win(HW+0.05,2.9,-2.4,Math.PI/2);
+  win(-2.8,2.9,-HD-0.05,Math.PI);win(2.8,2.9,-HD-0.05,Math.PI);
+  if(cfg.twoFloor){ // upstairs windows + a flower balcony over the porch
+    win(-HW+2.6,7.0,HD+0.05,0);win(HW-2.6,7.0,HD+0.05,0);win(0,7.1,HD+0.05,0);
+    win(-HW-0.05,7.0,-2.4,-Math.PI/2);win(HW+0.05,7.0,-2.4,Math.PI/2);
+    win(0,7.1,-HD-0.05,Math.PI);
+    hb(W*0.72,0.26,2.2,mat(cfg.floor),0,4.72,HD+1.1); // balcony floor
+    for(let i=0;i<9;i++)cyl(0.05,0.05,0.95,0xffffff,-W*0.34+i*W*0.085,5.3,HD+2.1,g,6);
+    hb(W*0.72,0.13,0.13,mat(0xffffff),0,5.8,HD+2.1);
+    for(let i=0;i<5;i++){ // flower boxes on the balcony rail
+      ball(0.24,[0xff6b9d,0xffab4a,0xffd66e,0xc9aef2,0xff8fa8][i],-W*0.28+i*W*0.14,5.95,HD+2.1,1,0.8,1,g);
+      ball(0.3,0x35b06a,-W*0.28+i*W*0.14,5.8,HD+2.05,1.2,0.6,0.8,g);
+    }
+  }
+  /* ---- beach bungalow: loft floor, stairs, railing ---- */
+  const floorH=4.3;
+  if(cfg.twoFloor){
+    hb(W-2,0.3,HD-1,mat(cfg.floor),-1,floorH+0.15,-(HD+1)/2); // loft slab over the back half
+    // (slab spans x -8..6, z -6..-1 — the stair strip stays open)
+    for(let i=0;i<10;i++){ // stairs up the east wall, front to back
+      const t=i/9;
+      hb(1.9,0.24,0.78,mat(i%2?0xd9a86c:0xc99a68),HW-1,0.55+t*(floorH-0.4),4.6-t*5.2);
+    }
+    cyl(0.07,0.07,6.4,0xffffff,HW-2.05,2.9,1.9,g,8).rotation.x=0.72; // stair handrail
+    for(let i=0;i<11;i++) // loft railing overlooking the living room
+      cyl(0.05,0.05,0.95,0xffffff,-HW+0.6+i*(W-3.2)/10,floorH+0.78,-1,g,6);
+    hb(W-2.2,0.13,0.13,mat(0xffffff),-1,floorH+1.28,-1);
+    rug(-2.5,-3.6,2.2,0xa8ddf7,floorH+0.32);rug(-2.5,-3.6,1.45,0xfff0f7,floorH+0.34);
+  }
+  /* ---- cozy interior: rug, couch, table, lamp, shelf, string lights ---- */
+  rug(0.4,2.2,2.9,cfg.rug);rug(0.4,2.2,1.95,0xfff7fb,0.39);
+  const couchPos=cfg.twoFloor?[-3.8,0.1]:[HW-1.75,2.4]; // bungalow couch backs onto the loft partition (stairs own the east wall)
+  const couch=new THREE.Group();couch.position.set(couchPos[0],0.35,couchPos[1]);
+  couch.rotation.y=cfg.twoFloor?0:-Math.PI/2;g.add(couch);
+  box(3.4,0.75,1.35,cfg.accent,0,0.55,0,couch);
+  box(3.4,1.15,0.42,cfg.accent,0,1.15,-0.52,couch);
+  [-1.55,1.55].forEach(x=>box(0.5,1.0,1.35,cfg.accent,x,0.85,0,couch));
+  [-0.85,0.85].forEach(x=>ball(0.42,0xffffff,x,1.0,0.12,1.25,0.85,0.6,couch));
+  ball(0.3,0xffd66e,0,1.02,0.18,1,0.85,0.55,couch);
+  const table=new THREE.Group();table.position.set(0.2,0.35,2.5);g.add(table);
+  cyl(1.05,1.05,0.14,0xffffff,0,0.95,0,table,20);
+  cyl(0.11,0.14,0.9,0xc99a68,0,0.48,0,table,9);
+  ball(0.3,0xff9ec6,-0.3,1.22,0.15,1,0.8,1,table); // teapot-ish
+  ball(0.15,0xa8ddf7,0.42,1.12,-0.2,1,0.75,1,table);
+  ball(0.15,0xffd66e,0.42,1.12,0.34,1,0.75,1,table);
+  const lamp=new THREE.Group();lamp.position.set(-HW+1.1,0.35,HD-1.1);g.add(lamp);
+  cyl(0.34,0.42,0.16,0xc99a68,0,0.1,0,lamp,12);
+  cyl(0.06,0.06,2.1,0xb98a5a,0,1.15,0,lamp,8);
+  const shade=new THREE.Mesh(new THREE.ConeGeometry(0.62,0.75,16,1,true),
+    mat(0xffd9ec,{emissive:0xffa8c8,emissiveIntensity:0.45,side:THREE.DoubleSide}));
+  shade.position.y=2.45;lamp.add(shade);
+  const shelf=new THREE.Group();shelf.position.set(-HW+0.55,0.35,1.6);shelf.rotation.y=Math.PI/2;g.add(shelf);
+  box(2.2,2.6,0.4,0xc99a68,0,1.3,-0.08,shelf);
+  const bookCols=[0xff8fa8,0x7ec8f7,0xffd66e,0x8fe3a0,0xc3a6f5,0xffb86b];
+  for(let r=0;r<3;r++)for(let i=0;i<6;i++)
+    box(0.25,0.6,0.3,bookCols[(r*6+i)%6],-0.8+i*0.33,0.58+r*0.82,0.08,shelf);
+  for(let i=0;i<=12;i++){ // string lights across the front room
+    const t=i/12;
+    ball(0.13,[0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],
+      lerp(-HW+1,HW-1,t),3.95-Math.sin(t*Math.PI)*0.5,HD-1.6,1,1,1,g)
+      .material=mat([0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],
+        {emissive:[0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],emissiveIntensity:0.55});
+  }
+  // a plant by the door + picture on the wall
+  const plantPos=cfg.twoFloor?[-HW+2.3,HD-1.0]:[HW-1.0,HD-1.0];
+  const plant=new THREE.Group();plant.position.set(plantPos[0],0.35,plantPos[1]);g.add(plant);
+  cyl(0.42,0.32,0.65,0xe88a6a,0,0.33,0,plant,12);
+  for(let k=0;k<5;k++){
+    const a=k/5*Math.PI*2;
+    const leaf=ball(0.55,0x35b06a,Math.cos(a)*0.4,1.05,Math.sin(a)*0.4,1.3,0.35,0.6,plant);
+    leaf.rotation.y=-a;leaf.rotation.z=Math.cos(a)*0.45;
+  }
+  const picY=cfg.twoFloor?2.7:2.9, picZ=cfg.twoFloor?-0.78:-HD+0.32;
+  hb(1.9,1.5,0.14,mat(0xffffff),-2.6,picY,picZ);
+  ball(0.42,cfg.accent,-2.6,picY,picZ+0.12,1,1,0.4,g);
+  ball(0.3,cfg.accent,-2.95,picY+0.32,picZ+0.12,1,1,0.4,g);
+  ball(0.3,cfg.accent,-2.25,picY+0.32,picZ+0.12,1,1,0.4,g);
+  if(cfg.style==="arctic"){ // little fireplace to warm up by
+    const fp=new THREE.Group();fp.position.set(HW-0.75,0.35,-2.6);fp.rotation.y=-Math.PI/2;g.add(fp);
+    box(2.2,2.4,0.7,0xd8c4b8,0,1.2,0,fp);
+    box(1.2,1.25,0.5,0x5b4360,0,0.85,0.18,fp);
+    box(2.5,0.24,0.95,0xffffff,0,2.52,0.05,fp);
+    for(let i=0;i<3;i++){
+      const f=new THREE.Mesh(new THREE.ConeGeometry(0.24-i*0.04,0.8-i*0.12,8),
+        mat([0xff8a3c,0xffb84a,0xffe27a][i],{emissive:[0xff6a1a,0xff9a2a,0xffc93c][i],emissiveIntensity:0.9,transparent:true,opacity:0.92}));
+      f.position.set((i-1)*0.22,0.72,0.42);fp.add(f);flames.push(f);
+    }
+    cyl(0.13,0.13,0.95,0x6b4a35,0,0.32,0.42,fp,8).rotation.z=Math.PI/2;
+  }
+  if(cfg.style==="jungle"){ // hammock strung in the corner
+    const ham=new THREE.Group();ham.position.set(-3.4,0.35,HD-1.6);ham.rotation.y=0.7;g.add(ham);
+    const cloth=ball(1.5,0xff9ec6,0,1.05,0,1.55,0.32,0.72,ham);
+    ball(1.5,0xffffff,0,1.13,0,1.2,0.26,0.55,ham);
+    [-2.15,2.15].forEach(x=>{
+      cyl(0.09,0.11,2.0,0x8a5a3b,x,1.0,0,ham,8);
+      const rope=cyl(0.03,0.03,1.15,0xfff3d6,x*0.82,1.5,0,ham,5);
+      rope.rotation.z=x>0?0.85:-0.85;
+    });
+    ball(0.34,0xffffff,-1.15,1.32,0,1.25,0.5,0.85,ham); // pillow
+  }
+  if(cfg.style==="beach"){ // kitchenette under the loft edge
+    const kit=new THREE.Group();kit.position.set(2.9,0.35,-0.35);g.add(kit);
+    box(3.4,1.35,0.95,0xffffff,0,0.68,0,kit);
+    box(3.55,0.14,1.05,0x2ec4b6,0,1.42,0,kit);
+    ball(0.34,0xff8fa8,-0.9,1.75,0,1,0.85,1,kit); // fruit bowl
+    ball(0.17,0xffab4a,-1.05,1.98,0.1,1,1,1,kit);
+    ball(0.17,0xffd66e,-0.72,1.98,-0.08,1,1,1,kit);
+    ball(0.16,0xff6b7a,-0.9,2.08,0.16,1,1,1,kit);
+    cyl(0.3,0.34,0.62,0xa8ddf7,0.85,1.8,0,kit,12); // jug of lemonade
+    ball(0.14,0xffd66e,0.85,2.16,0,1,0.7,1,kit);
+  }
+  /* ---- her bed here (upstairs in the bungalow loft) ---- */
+  const bedFloorY=cfg.twoFloor?floorH+0.3:0.35;
+  const bx=cfg.bed[0],bz=cfg.bed[1];
+  const bedG=new THREE.Group();bedG.position.set(bx,bedFloorY,bz);g.add(bedG);
+  box(2.3,0.5,3.4,0xffffff,0,0.25,0,bedG);
+  box(2.3,1.7,0.24,cfg.accent,0,1.05,-1.62,bedG);
+  ball(0.34,cfg.accent,0,1.95,-1.62,1,1,0.5,bedG);
+  ball(0.22,cfg.accent,-0.3,2.12,-1.62,1,1,0.5,bedG);
+  ball(0.22,cfg.accent,0.3,2.12,-1.62,1,1,0.5,bedG);
+  box(2.1,0.34,3.15,0xfff7fb,0,0.62,0,bedG);
+  box(2.18,0.22,2.1,cfg.blanket,0,0.74,0.5,bedG);
+  for(let i=0;i<6;i++)ball(0.13,0xffffff,-0.7+(i%3)*0.7,0.87,-0.05+Math.floor(i/3)*0.95,1,0.45,1,bedG);
+  ball(0.55,0xffffff,0,0.82,-1.18,1.45,0.45,0.9,bedG);
+  ball(0.24,cfg.accent,0,0.98,-1.18,1,0.55,1,bedG);
+  const tuckBlanket=box(2.05,0.2,2.15,0xc9aef2,0,1.02,0.42,bedG);
+  tuckBlanket.visible=false;
+  // stuffed friend waiting on the bed
+  const bun=new THREE.Group();bun.position.set(-0.62,0.86,-0.72);bun.rotation.y=0.5;bedG.add(bun);
+  ball(0.3,0xffc7dd,0,0.28,0,1,0.95,0.95,bun);
+  ball(0.26,0xffc7dd,0,0.72,0.05,1,0.95,0.95,bun);
+  [-1,1].forEach(sd=>{ball(0.09,0xffc7dd,0.13*sd,1.12,0,0.8,2.4,0.5,bun);
+    ball(0.045,0x3a2a3f,0.1*sd,0.76,0.28,1,1.25,0.5,bun).castShadow=false;});
+  ball(0.05,0xff6b9d,0,0.66,0.3,1.15,0.8,0.6,bun);
+  g.traverse(obj=>{if(obj.isMesh)obj.castShadow=true;});
+  g.updateMatrixWorld(true);
+  /* ---- collision: walls as segments, furniture as circles ---- */
+  const segs=[[-HW,-HD,HW,-HD],[-HW,-HD,-HW,HD],[HW,-HD,HW,HD],
+    [-HW,HD,-1.35,HD],[1.35,HD,HW,HD]];
+  if(cfg.twoFloor){
+    segs.push([-HW,-1,HW-2,-1]);      // loft edge / partition (guards both floors)
+    segs.push([HW-2,-1,HW-2,4.2]);   // stair side wall (enter stairs from the front)
+  }
+  const wallSegsH=segs.map(sg=>{
+    const a=g.localToWorld(V3(sg[0],0,sg[1])),b=g.localToWorld(V3(sg[2],0,sg[3]));
+    return {ax:a.x,az:a.z,bx:b.x,bz:b.z};
+  });
+  [[bx,bz,1.25],[couchPos[0],couchPos[1],1.3],[0.2,2.5,1.05],[-HW+0.55,1.6,0.85],
+   [-HW+1.1,HD-1.1,0.45],[plantPos[0],plantPos[1],0.5]].forEach(c=>{
+    const wpos=g.localToWorld(V3(c[0],0,c[1]));
+    colliders.push({x:wpos.x,z:wpos.z,r:c[2]});
+  });
+  if(cfg.style==="arctic"){
+    const wpos=g.localToWorld(V3(HW-0.75,0,-2.6));
+    colliders.push({x:wpos.x,z:wpos.z,r:1.15});
+  }
+  if(cfg.style==="beach"){
+    const wpos=g.localToWorld(V3(2.9,0,-0.35));
+    colliders.push({x:wpos.x,z:wpos.z,r:1.5});
+  }
+  const mattressTop=bedFloorY+0.79;
+  function localWorld(lx,lz){const v=g.localToWorld(V3(lx,0,lz));return {x:v.x,z:v.z};}
+  const h={
+    loc:cfg.loc,group:g,w:W,d:D,name:cfg.name,emoji:cfg.emoji,
+    cx:o[0]+cfg.x,cz:o[1]+cfg.z,ry:cfg.ry,twoFloor:!!cfg.twoFloor,floorH:floorH,
+    wallSegs:wallSegsH,fadeMats:[wallMatH,trimMatH,roofMatH],roofMesh:roof,
+    doorWorld:localWorld(0,HD+3.4),
+    bed:{
+      group:bedG,blanket:tuckBlanket,hangout:null,
+      center:localWorld(bx,bz),mattressTop:mattressTop,
+      sit:Object.assign(localWorld(bx+1.3,bz),{y:mattressTop-0.98,yaw:cfg.ry+Math.PI/2}),
+      lay:Object.assign(localWorld(bx,bz+1.5),{y:bedFloorY+1.04,yaw:cfg.ry}),
+      layCenter:localWorld(bx,bz+0.15),
+      head:Object.assign(localWorld(bx,bz-1.05),{y:mattressTop+0.85}),
+      stand:Object.assign(localWorld(bx+2.45,bz),{yaw:cfg.ry+Math.PI/2}),
+      minFloorY:cfg.twoFloor?floorH-0.6:0
+    }
+  };
+  h.bed.hangout=h;
+  hangouts.push(h);
+  return h;
+}
+buildHangout({loc:"jungle",x:19,z:39,ry:Math.atan2(-19,-39),w:13,d:10,style:"jungle",
+  name:"Treehouse Hut",emoji:"🌴",wall:0xe8c98a,trim:0xffffff,roof:0x9a7a44,floor:0xc99a68,
+  accent:0xff6b9d,blanket:0x63cf9a,rug:0xa9e8bc,bed:[-4.1,-2.9]});
+buildHangout({loc:"arctic",x:-30,z:-30,ry:Math.atan2(30,30),w:13,d:10,style:"arctic",
+  name:"Cozy Cabin",emoji:"❄️",wall:0xf2e3d0,trim:0xffffff,roof:0xb85c6e,floor:0xd9a86c,
+  accent:0x7ec8f7,blanket:0xa8ddf7,rug:0xcfe6f2,bed:[-4.1,-2.9]});
+buildHangout({loc:"beach",x:28,z:44,ry:Math.atan2(-28,-44),w:16,d:12,twoFloor:true,style:"beach",
+  name:"Beach Bungalow",emoji:"🏖️",wall:0xfff6e8,trim:0xffffff,roof:0xe88a6a,floor:0xe8c98a,
+  accent:0x2ec4b6,blanket:0xffb7d5,rug:0xa8ddf7,bed:[-5.4,-3.9]});
+
+
 /* ================= player character + outfit =================
    Default look: blue T-shirt, grey sweatpants, long black hair.
    She can change top (T-shirt / sweater / hoodie), bottoms
    (jeans / sweatpants / shorts / skirt) and colours — saved. */
-const player={pos:V3(0,0,16),yaw:Math.PI,speed:7.2,walkPhase:0,moving:false,pose:"stand"};
-const outfit={top:"tee",topColor:0x4a90d9,bottom:"sweats",bottomColor:0x9aa3ad,hair:0x111114,shoes:0xff8fb8};
+const player={pos:V3(0,0,16),yaw:Math.PI,speed:7.2,walkPhase:0,moving:false,pose:"stand",floorY:0};
+const outfit={top:"tee",topColor:0x4a90d9,bottom:"sweats",bottomColor:0x9aa3ad,hair:0x111114,shoes:0xff8fb8,bow:true,bowColor:0xff6b9d};
 const playerG=new THREE.Group();scene.add(playerG);
 let armL,armR,legL,legR,playerBody;
 function shadeHex(hex,f){return new THREE.Color(hex).multiplyScalar(f).getHex();}
@@ -1581,9 +2000,11 @@ function buildPlayer(){
   });
   ball(0.56,skin,0,2.24,0.16,0.92,0.92,0.92,playerBody); // face front
   ball(0.44,hairC,0,2.66,0.3,1.05,0.5,0.62,playerBody); // fringe
-  ball(0.12,0xff6b9d,0.3,2.78,0.22,1.25,0.7,0.6,playerBody); // bow
-  ball(0.12,0xff6b9d,0.54,2.78,0.22,1.25,0.7,0.6,playerBody);
-  ball(0.08,0xffd66e,0.42,2.78,0.28,1,1,1,playerBody);
+  if(outfit.bow){ // 🎀 bow in her hair — she can take it out in the wardrobe
+    ball(0.12,outfit.bowColor,0.3,2.78,0.22,1.25,0.7,0.6,playerBody);
+    ball(0.12,outfit.bowColor,0.54,2.78,0.22,1.25,0.7,0.6,playerBody);
+    ball(0.08,0xffd66e,0.42,2.78,0.28,1,1,1,playerBody);
+  }
   [-0.2,0.2].forEach(x=>{
     ball(0.085,0x3a2a3f,x,2.34,0.65,1,1.35,0.5,playerBody).castShadow=false;
     ball(0.032,0xffffff,x+0.03,2.42,0.7,1,1,0.5,playerBody).castShadow=false;
@@ -2111,6 +2532,38 @@ function buildParrot(cfg){
   }
   return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,nameY:2.55};
 }
+function buildToucan(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.54,cfg.body,0,0.74,0,0.95,1.12,0.98,body); // velvety black body
+  ball(0.4,0xfff7ec,0,0.78,0.3,0.88,1.05,0.66,body); // snowy white throat & chest
+  ball(0.14,0xffd66e,0,0.42,0.44,1.1,0.7,0.55,body); // sunny belly patch
+  ball(0.45,cfg.body,0,1.52,0.14,1,0.96,0.95,body); // head
+  ball(0.34,0xfff7ec,0,1.44,0.44,0.95,0.92,0.6,body); // white face
+  [-1,1].forEach(sd=>ball(0.17,0x7ec8f7,0.3*sd,1.6,0.52,0.75,0.95,0.5,body)); // sky-blue eye patches
+  // the famous enormous beak: orange with a yellow top and a dark tip
+  const beak=new THREE.Group();beak.position.set(0,1.48,0.72);beak.rotation.x=0.32;body.add(beak);
+  ball(0.3,0xff8a1e,0,0,0.42,0.78,0.95,1.9,beak);
+  ball(0.26,0xffc93c,0,0.16,0.34,0.72,0.62,1.75,beak);
+  ball(0.17,0x3a2a3f,0,-0.05,0.92,0.68,0.85,0.9,beak); // dark tip
+  ball(0.2,0xff6b4a,0,-0.22,0.3,0.7,0.55,1.5,beak);   // coral lower beak
+  const eyes=addFace(body,1.62,0.74,0.21,0.09,0.42);
+  for(let i=0;i<3;i++){ // jaunty crest feathers
+    const crest=ball(0.12,[0xffd66e,0xff8a1e,0x35b06a][i],(i-1)*0.15,2.02,0.02,0.7,1.7,0.7,body);
+    crest.rotation.z=(i-1)*-0.35;
+  }
+  const flippers=[];
+  [-1,1].forEach(sd=>{
+    const wing=ball(0.37,cfg.body,0.54*sd,0.84,-0.05,0.42,1.3,0.95,body);
+    wing.rotation.z=0.22*sd;flippers.push(wing);
+    ball(0.2,0xff6b4a,0.6*sd,0.42,-0.18,0.4,0.85,0.8,body); // coral wing flash
+    ball(0.13,0x7ec8f7,0.2*sd,0.09,0.3,1.15,0.4,1.3,body); // blue feet
+  });
+  const tail=new THREE.Group();tail.position.set(0,0.42,-0.5);body.add(tail);
+  const tailFeather=box(0.42,1.15,0.09,cfg.body,0,-0.42,-0.18,tail);
+  tailFeather.rotation.x=0.42;
+  ball(0.16,0xff6b4a,0,0.08,-0.52,1.1,0.7,0.8,tail); // red undertail
+  return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,tail:tail,nameY:2.7};
+}
 function buildSloth(cfg){
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
   ball(0.66,cfg.body,0,0.68,0,1.02,0.95,0.98,body);
@@ -2390,7 +2843,7 @@ function buildClownfish(cfg){
   return {group:g,body:body,eyes:[],ears:[],tail:tail,flippers:flippers,nameY:1.3};
 }
 const BUILDERS={bunny:buildBunny,puppy:buildPuppy,kitty:buildKitty,capybara:buildCapybara,cow:buildCow,koi:buildKoi,turtle:buildTurtle,hamster:buildHamster,hedgehog:buildHedgehog,frog:buildFrog,duck:buildDuck,fawn:buildFawn,owl:buildOwl,panda:buildPanda,alpaca:buildAlpaca,
- tiger:buildTiger,croc:buildCroc,monkey:buildMonkey,parrot:buildParrot,sloth:buildSloth,elephant:buildElephant,
+ tiger:buildTiger,croc:buildCroc,monkey:buildMonkey,parrot:buildParrot,toucan:buildToucan,sloth:buildSloth,elephant:buildElephant,
  fox:buildFox,polarbear:buildPolarBear,penguin:buildPenguin,seal:buildSeal,
  dolphin:buildDolphin,shark:buildShark,crab:buildCrab,seagull:buildSeagull,octopus:buildOctopus,clownfish:buildClownfish};
 
@@ -2426,6 +2879,7 @@ const DEFS=[
  {id:"raja",name:"Raja",species:"Tiger",emoji:"🐯",kind:"tiger",loc:"jungle",scale:1.08,cfg:{body:0xff9a3c},pos:[-14,8],food:"🍖",foodName:"a tasty jungle snack",pitch:480,unlock:0,tag:"#ffab4a"},
  {id:"snap",name:"Snap",species:"Crocodile",emoji:"🐊",kind:"croc",loc:"jungle",scale:1.15,cfg:{body:0x4cb97f},swim:{x:24,z:12,rx:11,rz:7,y:0.1},food:"🍉",foodName:"a juicy watermelon",pitch:420,unlock:0,tag:"#63cf85"},
  {id:"kiki",name:"Kiki",species:"Monkey",emoji:"🐵",kind:"monkey",loc:"jungle",cfg:{body:0xa9744f},pos:[-24,-10],food:"🍌",foodName:"a yummy banana",pitch:1080,unlock:0,tag:"#ffd66e"},
+ {id:"toco",name:"Toco",species:"Toucan",emoji:"🐦",kind:"toucan",loc:"jungle",cfg:{body:0x2b2b38},pos:[-8,18],food:"🥭",foodName:"a sweet mango",pitch:1160,unlock:0,tag:"#ffab4a"},
  {id:"rio",name:"Rio",species:"Parrot",emoji:"🦜",kind:"parrot",loc:"jungle",cfg:{body:0xff6b7a,wing:0x2ec4d8},pos:[6,-20],food:"🥭",foodName:"a sweet mango",pitch:1280,unlock:34,tag:"#ff8fa8"},
  {id:"milo",name:"Milo",species:"Sloth",emoji:"🦥",kind:"sloth",loc:"jungle",cfg:{body:0xa88a6a},pos:[-34,20],food:"🍃",foodName:"soft jungle leaves",pitch:560,unlock:64,speed:0.55,tag:"#c9b896"},
  {id:"ellie",name:"Ellie",species:"Baby Elephant",emoji:"🐘",kind:"elephant",loc:"jungle",scale:1.05,cfg:{body:0xa8bcd4},pos:[16,-28],food:"🍍",foodName:"a sweet pineapple",pitch:400,unlock:110,speed:1.05,tag:"#a8c8e8"},
@@ -2571,8 +3025,22 @@ function updateParticles(dt){
 }
 
 /* ================= gentle audio ================= */
-let audioCtx=null,masterGain=null,musicOn=true,musicTimer=0,noteIdx=0;
-const MELODY=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33,523.25];
+let audioCtx=null,masterGain=null,musicOn=true,musicTimer=0,noteIdx=0,ambientTimer=5;
+/* 🎵 every place has its own gentle music to match its vibe */
+const MUSIC={
+  // 🌲 forest: soft music-box lullaby
+  forest:{tempo:0.46,type:"sine",vol:0.055,bassEvery:8,
+    notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33,523.25]},
+  // 🌴 jungle: warm marimba bounce, sunny pentatonic
+  jungle:{tempo:0.34,type:"triangle",vol:0.07,bassEvery:4,
+    notes:[392,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,880,783.99,659.25,587.33,523.25,392,440,523.25,587.33]},
+  // ❄️ arctic: slow, sparkly wind-chime notes with lots of space
+  arctic:{tempo:0.85,type:"sine",vol:0.045,bassEvery:0,
+    notes:[1046.5,0,1318.5,0,987.77,0,1174.66,0,880,0,1046.5,0,783.99,0,659.25,0]},
+  // 🏖️ beach: breezy ukulele-style plucks in a sunny major key
+  beach:{tempo:0.38,type:"triangle",vol:0.06,bassEvery:6,
+    notes:[659.25,783.99,1046.5,783.99,880,783.99,659.25,587.33,523.25,659.25,783.99,659.25,587.33,659.25,523.25,0]}
+};
 function initAudio(){
   if(audioCtx)return;
   try{
@@ -2605,14 +3073,41 @@ function sfxSplash(){
   src.connect(f);f.connect(g);g.connect(masterGain);src.start();
 }
 function sfxFanfare(){[523.25,659.25,783.99,1046.5,783.99,1046.5].forEach((f,i)=>tone(f,0.6,"triangle",0.15,i*0.13));}
+function sfxBirdChirp(){ // two soft jungle chirps, never startling
+  const base=rand(2100,2800);
+  tone(base,0.16,"sine",0.028,0,base*1.35);
+  tone(base*1.18,0.2,"sine",0.024,0.22,base*0.9);
+}
+function sfxWave(){ // a slow, quiet wash of ocean
+  if(!audioCtx||!musicOn)return;
+  const len=audioCtx.sampleRate*2.4,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.sin(i/len*Math.PI);
+  const src=audioCtx.createBufferSource();src.buffer=buf;
+  const f=audioCtx.createBiquadFilter();f.type="lowpass";f.frequency.value=520;
+  const g=audioCtx.createGain();g.gain.value=0.055;
+  src.connect(f);f.connect(g);g.connect(masterGain);src.start();
+}
 function updateMusic(dt){
   if(!audioCtx||!musicOn)return;
+  const track=MUSIC[currentLoc]||MUSIC.forest;
   musicTimer-=dt;
   if(musicTimer<=0){
-    musicTimer=0.46;
-    const f=MELODY[noteIdx%MELODY.length];noteIdx++;
-    tone(f,0.9,"sine",0.055);tone(f*2,0.7,"sine",0.018);
-    if(noteIdx%8===0)tone(f/2,1.8,"sine",0.04);
+    musicTimer=track.tempo;
+    const f=track.notes[noteIdx%track.notes.length];noteIdx++;
+    if(f>0){
+      tone(f,0.95,track.type,track.vol);
+      tone(f*2,0.7,"sine",track.vol*0.32);
+      if(track.bassEvery&&noteIdx%track.bassEvery===0)tone(f/2,1.8,"sine",0.038);
+    }
+  }
+  // gentle place sounds woven into the music
+  ambientTimer-=dt;
+  if(ambientTimer<=0){
+    if(currentLoc==="jungle"){sfxBirdChirp();ambientTimer=rand(5,10);}
+    else if(currentLoc==="beach"){sfxWave();ambientTimer=rand(6,9);}
+    else if(currentLoc==="arctic"){tone(rand(1568,2093),1.6,"sine",0.02);ambientTimer=rand(6,11);}
+    else{ambientTimer=rand(9,16);if(Math.random()<0.6)sfxBirdChirp();}
   }
 }
 
@@ -2658,7 +3153,8 @@ function loadGame(){
     const o=data.outfit;
     if(["tee","sweater","hoodie"].indexOf(o.top)>=0)outfit.top=o.top;
     if(["jeans","sweats","shorts","skirt"].indexOf(o.bottom)>=0)outfit.bottom=o.bottom;
-    ["topColor","bottomColor","hair","shoes"].forEach(k=>{
+    if(typeof o.bow==="boolean")outfit.bow=o.bow;
+    ["topColor","bottomColor","hair","shoes","bowColor"].forEach(k=>{
       if(typeof o[k]==="number"&&o[k]>=0&&o[k]<=0xffffff)outfit[k]=o[k];
     });
     buildPlayer();
@@ -2943,9 +3439,11 @@ const WARDROBE_COLORS={
                 ["Purple",0xb79ced],["Mint",0xa9e8bc],["Cream",0xf2e3c8],["Black",0x3a3a44]],
   wHair:[["Black",0x111114],["Brown",0x6b4230],["Blonde",0xf2d492],
          ["Pink",0xff9ec6],["Purple",0xa78bfa],["Blue",0x5aa7e8]],
-  wShoes:[["Pink",0xff8fb8],["White",0xffffff],["Blue",0x5aa7e8],["Purple",0xa78bfa],["Mint",0x63cf9a]]
+  wShoes:[["Pink",0xff8fb8],["White",0xffffff],["Blue",0x5aa7e8],["Purple",0xa78bfa],["Mint",0x63cf9a]],
+  wBowColor:[["Pink",0xff6b9d],["Red",0xe83a4a],["Purple",0xa78bfa],["Blue",0x5aa7e8],
+             ["Mint",0x63cf9a],["Sunny",0xffd66e],["White",0xffffff]]
 };
-const WARDROBE_KEYS={wTopColor:"topColor",wBottomColor:"bottomColor",wHair:"hair",wShoes:"shoes"};
+const WARDROBE_KEYS={wTopColor:"topColor",wBottomColor:"bottomColor",wHair:"hair",wShoes:"shoes",wBowColor:"bowColor"};
 Object.keys(WARDROBE_COLORS).forEach(rowId=>{
   const row=$(rowId);
   WARDROBE_COLORS[rowId].forEach(c=>{
@@ -2955,6 +3453,7 @@ Object.keys(WARDROBE_COLORS).forEach(rowId=>{
     b.dataset.color=c[1];
     b.addEventListener("click",()=>{
       initAudio();outfit[WARDROBE_KEYS[rowId]]=c[1];
+      if(rowId==="wBowColor")outfit.bow=true; // picking a bow colour puts the bow in!
       buildPlayer();syncWardrobe();saveGame();sfxPop(920);
     });
     row.appendChild(b);
@@ -2965,6 +3464,8 @@ function syncWardrobe(){
     b.classList.toggle("on",b.dataset.top===outfit.top));
   document.querySelectorAll("#wBottom .wChoice").forEach(b=>
     b.classList.toggle("on",b.dataset.bottom===outfit.bottom));
+  document.querySelectorAll("#wBow .wChoice").forEach(b=>
+    b.classList.toggle("on",(b.dataset.bow==="on")===!!outfit.bow));
   Object.keys(WARDROBE_COLORS).forEach(rowId=>{
     document.querySelectorAll("#"+rowId+" .wSwatch").forEach(b=>
       b.classList.toggle("on",Number(b.dataset.color)===outfit[WARDROBE_KEYS[rowId]]));
@@ -2986,6 +3487,13 @@ document.querySelectorAll("#wBottom .wChoice").forEach(b=>{
     toast({jeans:"👖 Jeans!",sweats:"🩶 Comfy sweatpants!",shorts:"🩳 Shorts!",skirt:"👗 Twirly skirt!"}[outfit.bottom]);
   });
 });
+document.querySelectorAll("#wBow .wChoice").forEach(b=>{
+  b.addEventListener("click",()=>{
+    initAudio();outfit.bow=b.dataset.bow==="on";
+    buildPlayer();syncWardrobe();saveGame();sfxPop(outfit.bow?980:760);
+    toast(outfit.bow?"🎀 Bow in your hair!":"✨ No bow — hair flowing free!");
+  });
+});
 function openWardrobe(){
   initAudio();syncWardrobe();
   const ov=$("wardrobe");ov.style.display="flex";
@@ -3000,31 +3508,57 @@ $("outfitBtn").addEventListener("click",openWardrobe);
 $("wardrobeClose").addEventListener("click",closeWardrobe);
 $("wardrobe").addEventListener("click",e=>{if(e.target===$("wardrobe"))closeWardrobe();});
 
-/* ================= her bed: sit & lay down ================= */
+/* ================= beds: sit & lay down (forest bedroom + every house) ================= */
+let activeBed=null;
 function herBedWorld(){return houseLocalToWorld(herBed.local.x,herBed.local.y,herBed.local.z);}
-function nearHerBed(){
-  return currentLoc==="forest"&&player.pos.distanceTo(herBedWorld())<3.6;
+const forestBed=(function(){
+  function lw(x,z){const v=houseLocalToWorld(x,0,z);return {x:v.x,z:v.z};}
+  return {
+    group:herBedGroup,blanket:bedBlanket,hangout:null,
+    center:lw(-7.35,-4.55),mattressTop:herBed.local.y,
+    sit:Object.assign(lw(-6.05,-4.55),{y:herBed.local.y-0.98,yaw:house.rotation.y+Math.PI/2}),
+    lay:Object.assign(lw(-7.35,-3.05),{y:1.34,yaw:house.rotation.y}),
+    layCenter:lw(-7.35,-4.4),
+    head:Object.assign(lw(-7.35,-5.6),{y:2.1}),
+    stand:Object.assign(lw(-5.35,-4.55),{yaw:house.rotation.y+Math.PI/2}),
+    minFloorY:0
+  };
+})();
+function bedHere(){ // the bed she can reach in this location, if she's close
+  if(player.pose!=="stand"&&activeBed)return activeBed;
+  const bed=currentLoc==="forest"?forestBed
+    :(hangouts.find(h=>h.loc===currentLoc)||{}).bed;
+  if(!bed)return null;
+  if(player.floorY<(bed.minFloorY||0))return null; // bungalow bed is upstairs!
+  const d=Math.hypot(player.pos.x-bed.center.x,player.pos.z-bed.center.z);
+  return d<3.9?bed:null;
 }
+function nearHerBed(){return !!bedHere();}
 function setPose(pose){
+  const bed=bedHere()||activeBed;
+  if(!bed&&pose!=="stand")return;
+  if(bed)activeBed=bed;
   player.pose=pose;
-  if(bedBlanket)bedBlanket.visible=(pose==="lay");
+  hangouts.forEach(h=>{if(h.bed.blanket)h.bed.blanket.visible=false;});
+  if(bedBlanket)bedBlanket.visible=false;
+  if(pose==="lay"&&activeBed&&activeBed.blanket)activeBed.blanket.visible=true;
   if(pose==="sit"){
-    const p=houseLocalToWorld(-6.05,0,-4.55);
-    player.pos.set(p.x,0,p.z);
-    player.yaw=house.rotation.y+Math.PI/2; // facing out into her room
+    player.pos.set(activeBed.sit.x,0,activeBed.sit.z);
+    player.yaw=activeBed.sit.yaw; // facing out into the room
     toast("🛏️ Sitting on your bed! Tap again to lay down, or walk to get up.");
     sfxPop(700);
   }else if(pose==="lay"){
-    const p=houseLocalToWorld(-7.35,0,-3.05);
-    player.pos.set(p.x,0,p.z);
-    player.yaw=house.rotation.y; // head on the pillow, feet to the foot of the bed
+    player.pos.set(activeBed.lay.x,0,activeBed.lay.z);
+    player.yaw=activeBed.lay.yaw; // head on the pillow, feet to the foot of the bed
     toast("😴 Tucked under the blanket. Sweet dreams! Tap to get up.");
     sfxChime();
-    burstHearts(herBedWorld(),7);
+    burstHearts(V3(activeBed.center.x,activeBed.mattressTop+0.4,activeBed.center.z),7);
   }else{
-    const p=houseLocalToWorld(-5.35,0,-4.55);
-    player.pos.set(p.x,0,p.z);
-    player.yaw=house.rotation.y+Math.PI/2;
+    if(activeBed){
+      player.pos.set(activeBed.stand.x,0,activeBed.stand.z);
+      player.yaw=activeBed.stand.yaw;
+    }
+    activeBed=null;
     toast("☀️ Up you get!");
     sfxPop(820);
   }
@@ -3066,6 +3600,7 @@ function travelTo(id,quiet){
   const dx=to[0]-from[0],dz=to[1]-from[1];
   currentLoc=id;
   player.pose="stand";if(bedBlanket)bedBlanket.visible=false;
+  hangouts.forEach(h=>{if(h.bed.blanket)h.bed.blanket.visible=false;});
   player.pos.set(dest.spawn[0],0,dest.spawn[1]);
   player.yaw=Math.PI;player.walkPhase=0;
   cam.yaw=cam.targetYaw=dest.camYaw;
@@ -3082,6 +3617,8 @@ function travelTo(id,quiet){
   sun.target.updateMatrixWorld();
   animals.forEach(a=>{if(a.mode==="follow"){a.mode="wander";a.wait=1;pickWanderTarget(a);}});
   currentAnimal=null;selectedAnimal=null;cardDismissedFor=null;
+  noteIdx=0;musicTimer=0.25;ambientTimer=3.5; // the new place's music starts fresh
+  player.floorY=0;activeBed=null;
   refreshCard(true);refreshMapButtons();closeMap();
   hintText="";
   if(!quiet){
@@ -3206,12 +3743,15 @@ function tapAnimal(cx,cy){
   if(!state.playing)return;
   const ndc=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/innerHeight)*2+1);
   raycaster.setFromCamera(ndc,camera);
-  // tapping her dresser opens the wardrobe; tapping her bed sits/lays
+  // 👆 tapping herself opens the wardrobe — change clothes & bow!
+  if(raycaster.intersectObject(playerG,true).length){openWardrobe();return;}
+  // tapping her dresser opens the wardrobe; tapping a bed sits/lays
   if(currentLoc==="forest"&&dresserGroup&&player.pos.distanceTo(herBedWorld())<9){
     if(raycaster.intersectObject(dresserGroup,true).length){openWardrobe();return;}
-    if(herBedGroup&&nearHerBed()&&raycaster.intersectObject(herBedGroup,true).length){
-      setPose(player.pose==="stand"?"sit":(player.pose==="sit"?"lay":"stand"));return;
-    }
+  }
+  const bed=bedHere();
+  if(bed&&bed.group&&raycaster.intersectObject(bed.group,true).length){
+    setPose(player.pose==="stand"?"sit":(player.pose==="sit"?"lay":"stand"));return;
   }
   const hits=raycaster.intersectObjects(animals.filter(a=>a.unlocked).map(a=>a.group),true);
   if(!hits.length)return;
@@ -3243,6 +3783,7 @@ function pickWanderTarget(a){
     // land friends stay out of the water (the frozen arctic pond is fine to cross!)
     if(a.def.loc!=="arctic"&&inLocWater(a.def.loc,x,z,2.5))continue;
     if(a.def.loc==="forest"&&nearHouse(x,z,-1))continue;
+    if(hangouts.some(h=>h.loc===a.def.loc&&Math.hypot(x-h.cx,z-h.cz)<11.5))continue;
     a.target.set(x,0,z);return;
   }
   a.target.set(o[0],0,o[1]+20);
@@ -3284,6 +3825,9 @@ function updateAnimal(a,dt,t){
     if(isInsideHouse(a.pos)){ // wandered in by accident: stroll back out
       const door=houseLocalToWorld(0,0,9);a.target.copy(door);a.wait=0;
     }
+    const inHang=hangouts.find(h=>h.loc===a.def.loc&&
+      Math.abs(hangoutLocal(h,a.pos).x)<h.w/2&&Math.abs(hangoutLocal(h,a.pos).z)<h.d/2);
+    if(inHang){a.target.set(inHang.doorWorld.x,0,inHang.doorWorld.z);a.wait=0;}
   }
   else if(a.mode==="follow"){
     a.followTimer+=dt;
@@ -3426,7 +3970,7 @@ function updateAnimal(a,dt,t){
       a.body.rotation.x=Math.sin(a.phase)*0.05;
       if(a.def.kind==="penguin")a.body.rotation.z=Math.sin(a.phase*1.6)*0.16; // waddle
       if(a.def.kind==="crab")a.body.rotation.z=Math.sin(a.phase*2.2)*0.08; // scuttle
-      if(a.def.kind==="parrot")bobY+=Math.abs(Math.sin(a.phase*1.4))*0.22; // flutter-hop
+      if(a.def.kind==="parrot"||a.def.kind==="toucan")bobY+=Math.abs(Math.sin(a.phase*1.4))*0.22; // flutter-hop
     }else{
       const idle=Math.sin(t*2.1+a.phase);
       bobY+=Math.abs(idle)*0.045;
@@ -3541,8 +4085,35 @@ function updateAmbience(dt,t){
   }
   windowMat.emissiveIntensity=0.12+night*1.5;
   const inside=isInsideHouse(player.pos);
-  houseLight.position.copy(houseLocalToWorld(0,3.4,0));
-  houseLight.intensity=inside?1.15:(0.25+night*0.75);
+  const inHangout=isInsideHangout(player.pos);
+  if(inHangout){
+    houseLight.position.set(inHangout.cx,player.floorY+3.2,inHangout.cz);
+    houseLight.intensity=1.2;
+  }else{
+    houseLight.position.copy(houseLocalToWorld(0,3.4,0));
+    houseLight.intensity=inside?1.15:(0.25+night*0.75);
+  }
+  hangouts.forEach(h=>{ // dollhouse fade for the hut / cabin / bungalow
+    const hIn=inHangout===h;
+    const rT=hIn?0.07:1,wT=hIn?0.32:1;
+    h.fadeMats[2].opacity+=(rT-h.fadeMats[2].opacity)*Math.min(1,dt*5);
+    h.fadeMats[0].opacity+=(wT-h.fadeMats[0].opacity)*Math.min(1,dt*5);
+    h.fadeMats[1].opacity=h.fadeMats[0].opacity;
+    h.roofMesh.castShadow=!hIn;
+  });
+  // colourful jungle birds circling through the canopy
+  const birdsOut=currentLoc==="jungle"&&day>0.35&&w!=="rainy";
+  jungleBirds.forEach(b=>{
+    b.g.visible=birdsOut;
+    if(!birdsOut)return;
+    const tt=t*b.speed+b.phase;
+    const px=b.cx+Math.cos(tt)*b.r,pz=b.cz+Math.sin(tt)*b.r;
+    b.g.position.set(px,b.h+Math.sin(t*0.9+b.phase)*0.8,pz);
+    b.g.rotation.y=Math.atan2(-Math.sin(tt)*Math.sign(b.speed),Math.cos(tt)*Math.sign(b.speed));
+    b.g.rotation.z=Math.sign(b.speed)*0.18;
+    const flap=Math.sin(t*7.5+b.phase*3)*0.75;
+    b.wings[0].rotation.z=flap;b.wings[1].rotation.z=-flap;
+  });
   flames.forEach((f,i)=>{
     f.scale.set(1,1+Math.sin(t*11+i*1.7)*0.24,1);
     f.rotation.y=t*2+i;
@@ -3632,7 +4203,7 @@ function updatePlayer(dt,t){
     player.moving=false;
     playerG.rotation.y=player.yaw;
     if(player.pose==="sit"){
-      playerG.position.set(player.pos.x,herBed.local.y-0.98+Math.sin(t*2)*0.015,player.pos.z);
+      playerG.position.set(player.pos.x,(activeBed?activeBed.sit.y:0.11)+Math.sin(t*2)*0.015,player.pos.z);
       playerBody.rotation.x=-0.06;playerBody.rotation.z=Math.sin(t*1.6)*0.03;
       playerBody.scale.y=1+Math.sin(t*2)*0.012;
       legL.rotation.x=-1.32+Math.sin(t*2.3)*0.13; // legs out, feet kicking happily
@@ -3640,15 +4211,15 @@ function updatePlayer(dt,t){
       armL.rotation.x=0.55;armR.rotation.x=0.55;  // hands propped behind her
       armL.rotation.z=0.28;armR.rotation.z=-0.28;
     }else{ // lay: head on the pillow, blanket tucked over her
-      playerG.position.set(player.pos.x,1.34+Math.sin(t*1.5)*0.02,player.pos.z);
+      playerG.position.set(player.pos.x,(activeBed?activeBed.lay.y:1.34)+Math.sin(t*1.5)*0.02,player.pos.z);
       playerBody.rotation.x=-Math.PI/2+0.05;playerBody.rotation.z=0;
       playerBody.scale.y=1+Math.sin(t*1.5)*0.015; // slow sleepy breathing
       legL.rotation.x=0;legR.rotation.x=0;
       armL.rotation.x=0.12;armR.rotation.x=0.12;
       armL.rotation.z=0.2;armR.rotation.z=-0.2;
-      if(Math.random()<dt*0.5){
-        const hp=houseLocalToWorld(-7.35,2.1,-5.6);
-        spawnParticle(TEX.zzz,hp,V3(0.2,0.6,0),2.2,0.65,0.12);
+      if(Math.random()<dt*0.5&&activeBed){
+        spawnParticle(TEX.zzz,V3(activeBed.head.x,activeBed.head.y,activeBed.head.z),
+          V3(0.2,0.6,0),2.2,0.65,0.12);
       }
     }
     return;
@@ -3674,6 +4245,9 @@ function updatePlayer(dt,t){
     player.walkPhase+=dt*(playerSwimming()?7.5:(playerWading()?6.5:10.5));
   }
   collideWorld(player.pos,0.55,true);
+  // upstairs in the bungalow? (stairs ramp + loft floor)
+  player.floorY+=(floorHeightAt(player.pos)-player.floorY)*Math.min(1,dt*9);
+  if(Math.abs(player.floorY)<0.01)player.floorY=0;
   const swimming=playerSwimming();
   if(swimming&&player.moving&&Math.random()<dt*7)
     spawnParticle(TEX.drop,V3(player.pos.x+rand(-0.7,0.7),0.45,player.pos.z+rand(-0.7,0.7)),
@@ -3698,7 +4272,7 @@ function updatePlayer(dt,t){
   if(wading&&player.moving&&Math.random()<dt*8) // squelch splash splash
     spawnParticle(TEX.drop,V3(player.pos.x+rand(-0.6,0.6),0.35,player.pos.z+rand(-0.6,0.6)),
       V3(rand(-0.5,0.5),rand(0.9,1.6),rand(-0.5,0.5)),0.6,0.42,-3.2);
-  const bob=(wading?-0.38:0)+(player.moving?Math.abs(Math.sin(player.walkPhase))*(wading?0.09:0.14):Math.sin(t*2)*0.03);
+  const bob=player.floorY+(wading?-0.38:0)+(player.moving?Math.abs(Math.sin(player.walkPhase))*(wading?0.09:0.14):Math.sin(t*2)*0.03);
   playerG.position.set(player.pos.x,bob,player.pos.z);
   playerG.rotation.y=player.yaw;
   const swing=player.moving?Math.sin(player.walkPhase)*0.75:Math.sin(t*2)*0.08;
@@ -3710,13 +4284,15 @@ function updatePlayer(dt,t){
 function updateCamera(dt){
   cam.yaw+=(cam.targetYaw-cam.yaw)*Math.min(1,dt*7);
   cam.pitch+=(cam.targetPitch-cam.pitch)*Math.min(1,dt*7);
-  const inside=isInsideHouse(player.pos);
+  const inside=insideAnyHouse(player.pos);
   const wantDist=inside?Math.min(cam.targetDist,11.5):cam.targetDist;
   cam.dist+=(wantDist-cam.dist)*Math.min(1,dt*4);
-  const targetY=player.pose==="lay"?1.5:(player.pose==="sit"?1.9:(playerSwimming()?1.5:2.1));
+  const targetY=player.pose==="lay"?(activeBed?activeBed.lay.y+0.25:1.5)
+    :(player.pose==="sit"?(activeBed?activeBed.sit.y+1.05:1.9)
+    :(player.floorY+(playerSwimming()?1.5:2.1)));
   const target=V3(player.pos.x,targetY,player.pos.z);
-  if(player.pose==="lay"){ // look at her middle, not her feet
-    const mid=houseLocalToWorld(-7.35,1.5,-4.4);target.x=mid.x;target.z=mid.z;
+  if(player.pose==="lay"&&activeBed){ // look at her middle, not her feet
+    target.x=activeBed.layCenter.x;target.z=activeBed.layCenter.z;
   }
   const cx=target.x+Math.sin(cam.yaw)*Math.cos(cam.pitch)*cam.dist;
   const cz=target.z+Math.cos(cam.yaw)*Math.cos(cam.pitch)*cam.dist;
@@ -3751,8 +4327,18 @@ function updateNearestAndHint(){
   else if(player.pose==="sit")hint="🛏️ Sitting on your bed — tap 😴 Lay down, or walk to get up";
   else if(follower&&currentLoc==="forest"&&!isInsideHouse(player.pos))hint="🏠 Walk into the cozy house with "+follower.def.name+"!";
   else if(nearHerBed())hint="🛏️ Your bed! Tap Sit, or tap the bed itself";
-  else if(isInHerRoom(player.pos))hint="💗 Your very own bedroom! Tap the dresser to change outfit 👕";
+  else if(isInHerRoom(player.pos))hint="💗 Your very own bedroom! Tap yourself or the dresser to change outfit 👕🎀";
   else if(isInsideHouse(player.pos))hint="🏠 Cozy house — your bedroom is through the pink door 💗";
+  else if(isInsideHangout(player.pos)){
+    const h=isInsideHangout(player.pos);
+    hint=h.twoFloor
+      ?(player.floorY>2?"🏖️ Upstairs in your bungalow loft — your bed is here! 🛏️"
+        :"🏖️ Your beach bungalow! Climb the stairs to your loft bed 🛏️")
+      :h.emoji+" "+h.name+" — hang out as long as you like! Your bed is here 🛏️";
+  }
+  else if(hangouts.some(h=>h.loc===currentLoc&&Math.hypot(player.pos.x-h.cx,player.pos.z-h.cz)<26))
+    hint=hangouts.find(h=>h.loc===currentLoc).emoji+" That's your "+
+      hangouts.find(h=>h.loc===currentLoc).name+" — walk right in and hang out!";
   else if(currentAnimal)hint=currentAnimal.def.emoji+" Say hello to "+currentAnimal.def.name+"!";
   else if(playerSwimming())hint="🏊 You're swimming! Splash 🐬 and Finley 🦈 will swim over to you";
   else if(playerWading())hint="🐸 The swamp! Squelch through the long grass and lily pads";
