@@ -34,12 +34,14 @@
   .roundBtn{width:54px;height:54px;border-radius:50%;font-size:25px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 6px 18px rgba(120,80,140,.25);transition:transform .15s}
   .roundBtn:active{transform:scale(.9)}
   /* ---------- weather ---------- */
-  #weatherBar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;z-index:20}
+  #weatherBar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;z-index:20;transition:opacity .3s}
   #weatherBar button{border-radius:999px;padding:9px 15px;font-size:16px;font-weight:800;background:transparent;color:#8a6d92;transition:all .2s;min-height:44px}
   #weatherBar button.on{background:linear-gradient(135deg,#ffd66e,#ffab7a);color:#fff;box-shadow:0 4px 12px rgba(255,170,90,.5)}
   /* ---------- hint / toast / banner ---------- */
   #hint{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:8px 18px;font-weight:900;font-size:15px;z-index:19;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
-  #toast{position:fixed;bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translate(-50%,16px);padding:11px 22px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:18px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw}
+  #toast{position:fixed;top:calc(264px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-10px);padding:11px 22px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:18px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw}
+  body.card-open #hint{opacity:0}
+  @media (max-height:520px){body.card-open #weatherBar{opacity:0;pointer-events:none}}
   #toast.show{opacity:1;transform:translate(-50%,0)}
   #unlockBanner{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%) scale(.6);z-index:40;text-align:center;padding:26px 38px;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,238,248,.96));border:4px solid #ffd3e8;box-shadow:0 18px 50px rgba(200,100,170,.4);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.34,1.8,.64,1)}
   #unlockBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -47,12 +49,14 @@
   #unlockBanner h2{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;margin:2px 0;font-size:30px;color:#e7548c}
   #unlockBanner p{margin:0;font-weight:900;color:#8a6d92;font-size:16px}
   /* ---------- animal card ---------- */
-  #animalCard{display:none;position:fixed;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translate(-50%,140%);visibility:hidden;z-index:25;background:rgba(255,255,255,.94);border:3.5px solid #ffd3e8;border-radius:28px;box-shadow:0 14px 36px rgba(160,90,150,.32);padding:12px 16px 14px;width:min(430px,calc(100vw - 190px));min-width:290px;text-align:center;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s .4s}
-  #animalCard.show{transform:translate(-50%,0);visibility:visible;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s 0s}
-  #animalName{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-size:25px;font-weight:800;line-height:1.05;color:#6b4a75}
-  #animalSub{font-size:13.5px;font-weight:900;color:#b08bb8;margin:2px 0 9px}
+  /* interaction box lives up top, so the animal stays in view below it */
+  #animalCard{display:none;position:fixed;top:calc(122px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-170%);visibility:hidden;pointer-events:none;z-index:25;background:rgba(255,255,255,.94);border:3.5px solid #ffd3e8;border-radius:28px;box-shadow:0 14px 36px rgba(160,90,150,.32);padding:10px 16px 12px;width:min(430px,calc(100vw - 32px));min-width:290px;text-align:center;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s .4s}
+  #animalCard.open{display:block}
+  #animalCard.show{transform:translate(-50%,0);visibility:visible;pointer-events:auto;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s 0s}
+  #animalName{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-size:24px;font-weight:800;line-height:1.05;color:#6b4a75}
+  #animalSub{font-size:13.5px;font-weight:900;color:#b08bb8;margin:2px 0 8px}
   #cardBtns{display:flex;gap:8px;justify-content:center}
-  .careBtn{flex:1;padding:12px 4px;border-radius:18px;font-size:16.5px;font-weight:800;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.14);transition:transform .12s;min-height:54px;line-height:1.15}
+  .careBtn{flex:1;padding:10px 4px;border-radius:18px;font-size:16.5px;font-weight:800;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.14);transition:transform .12s;min-height:52px;line-height:1.15}
   .careBtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.14)}
   .careBtn small{display:block;font-size:11.5px;font-weight:900;opacity:.92}
   #btnPet{background:linear-gradient(160deg,#ff8fb8,#f75d97)}
@@ -140,8 +144,8 @@
     #weatherBar button{padding:8px 9px;font-size:13.5px;white-space:nowrap}
     #hint{top:calc(162px + env(safe-area-inset-top,0px));font-size:13px;white-space:normal;text-align:center;line-height:1.3}
     .roundBtn{width:45px;height:45px;font-size:21px}
-    #animalCard{width:calc(100vw - 24px);min-width:0;bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #toast{bottom:calc(320px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:15.5px}
+    #animalCard{width:calc(100vw - 24px);min-width:0;top:calc(160px + env(safe-area-inset-top,0px))}
+    #toast{top:calc(300px + env(safe-area-inset-top,0px));font-size:15.5px}
     #lookHint{display:none}
     #wardrobe{align-items:flex-end;padding:10px}
     #wardrobe .panel{max-width:100%;max-height:78dvh;padding:14px 16px 16px}
@@ -156,6 +160,19 @@
     .chip{font-size:12px;padding:5px 10px}
     #playBtn{margin-top:12px;font-size:21px;padding:13px 44px;min-height:56px}
     .introFaces{font-size:36px!important}
+  }
+  /* short / landscape screens: one slim row up top, animal clear below */
+  @media (max-height:520px){
+    #animalCard{top:calc(100px + env(safe-area-inset-top,0px));width:min(680px,calc(100vw - 20px));min-width:0;
+      grid-template-columns:minmax(140px,auto) 1fr;grid-template-areas:"name btns" "sub btns";
+      align-items:center;column-gap:14px;text-align:left;padding:9px 14px 10px;border-radius:24px}
+    #animalCard.open{display:grid}
+    #animalName{grid-area:name;font-size:21px;white-space:nowrap}
+    #animalSub{grid-area:sub;margin:1px 0 0;font-size:12.5px}
+    #cardBtns{grid-area:btns}
+    .careBtn{min-height:48px;padding:8px 4px;font-size:15.5px}
+    #toast{top:calc(184px + env(safe-area-inset-top,0px));font-size:15px;padding:8px 18px}
+    #lookHint{display:none}
   }
 </style>
 </head>
@@ -3350,12 +3367,14 @@ function tuckIntoBed(a){
   free.takenBy=a;a.bed=free;a.mode="toBed";
   toast("🛏️ "+a.def.name+" found a cozy bed…");
 }
-let cardShown=false;
+let cardShown=false,cardHideTimer=null;
 function refreshCard(force){
   const card=$("animalCard");
   if(!currentAnimal){
     if(cardShown){cardShown=false;card.classList.remove("show");
-      setTimeout(()=>{if(!cardShown)card.style.display="none";},400);}
+      document.body.classList.remove("card-open");
+      clearTimeout(cardHideTimer);
+      cardHideTimer=setTimeout(()=>{if(!cardShown)card.classList.remove("open");},400);}
     return;
   }
   const a=currentAnimal,d=a.def;
@@ -3376,8 +3395,9 @@ function refreshCard(force){
   else if(d.loc!=="forest")tuck.innerHTML="🌙 Tuck in<small>cozy nap here · +3</small>";
   else tuck.innerHTML="🌙 Tuck in<small>take to the house · +3</small>";
   if(!cardShown){
-    cardShown=true;card.style.display="block";
-    requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add("show")));
+    cardShown=true;document.body.classList.add("card-open");
+    clearTimeout(cardHideTimer);card.classList.add("open");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cardShown)card.classList.add("show");}));
   }
 }
 $("cardClose").addEventListener("click",()=>{
@@ -3703,6 +3723,7 @@ addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(e.key.startsWit
 addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;});
 
 const cam={yaw:0.5,pitch:0.42,dist:17,targetYaw:0.5,targetPitch:0.42,targetDist:17};
+let cardLift=0; // eases the view up while the interaction box is open, so the animal sits below it
 const pointers=new Map();
 let dragMoved=0,lastPinch=0,downAt=0,downX=0,downY=0;
 const canvas=renderer.domElement;
@@ -4287,9 +4308,11 @@ function updateCamera(dt){
   const inside=insideAnyHouse(player.pos);
   const wantDist=inside?Math.min(cam.targetDist,11.5):cam.targetDist;
   cam.dist+=(wantDist-cam.dist)*Math.min(1,dt*4);
-  const targetY=player.pose==="lay"?(activeBed?activeBed.lay.y+0.25:1.5)
+  const liftFactor=innerHeight<=520?0.30:(innerWidth<innerHeight?0.20:0.15);
+  cardLift+=((cardShown?cam.dist*liftFactor:0)-cardLift)*Math.min(1,dt*4);
+  const targetY=cardLift+(player.pose==="lay"?(activeBed?activeBed.lay.y+0.25:1.5)
     :(player.pose==="sit"?(activeBed?activeBed.sit.y+1.05:1.9)
-    :(player.floorY+(playerSwimming()?1.5:2.1)));
+    :(player.floorY+(playerSwimming()?1.5:2.1))));
   const target=V3(player.pos.x,targetY,player.pos.z);
   if(player.pose==="lay"&&activeBed){ // look at her middle, not her feet
     target.x=activeBed.layCenter.x;target.z=activeBed.layCenter.z;
