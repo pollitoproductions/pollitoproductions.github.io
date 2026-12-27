@@ -103,17 +103,18 @@
   #joyBase{position:fixed;left:18px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.32);border:3px solid rgba(255,255,255,.75);z-index:22;touch-action:none;box-shadow:0 8px 24px rgba(90,70,130,.25)}
   #joyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffc7dd);border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 6px 16px rgba(180,90,140,.4);font-size:24px;display:flex;align-items:center;justify-content:center;pointer-events:none}
   #lookHint{position:fixed;right:16px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:9px 15px;font-size:13px;font-weight:900;color:#8a6d92;z-index:18;text-align:center;line-height:1.35;pointer-events:none}
-  #outfitBtn,#bedBtn,#actBtn,#questBtn,#jumpBtn,#speedBtn,#diveBtn,#skateJumpBtn,#skateTrickBtn{position:fixed;right:16px;z-index:23;padding:13px 20px;border-radius:999px;font-size:17px;font-weight:800;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.16),0 12px 26px rgba(140,80,150,.35);min-height:56px;transition:transform .12s}
+  #outfitBtn,#bedBtn,#actBtn,#questBtn,#jumpBtn,#speedBtn,#diveBtn,#clamBtn,#skateJumpBtn,#skateTrickBtn{position:fixed;right:16px;z-index:23;padding:13px 20px;border-radius:999px;font-size:17px;font-weight:800;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.16),0 12px 26px rgba(140,80,150,.35);min-height:56px;transition:transform .12s}
   #outfitBtn{bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#c3a6f5,#9b7ed9)}
   #bedBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ff9ec6,#f75d97);display:none}
   #actBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ffb86b,#ff8a5c);display:none}
   #questBtn{bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ffd66e,#ffab4a);display:none}
   #jumpBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#7ed491,#3fae6a);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
   #speedBtn{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#6fd3f2,#4a90d9);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
-  #diveBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#2ec4d8,#2a7fae);display:none;font-size:19px;padding:15px 24px}
+  #diveBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#2ec4d8,#2a7fae);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+  #clamBtn{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ff9ec6,#c95d9e);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
   #skateJumpBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#7ec8f7,#4a90d9);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
   #skateTrickBtn{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#c3a6f5,#9b7ed9);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
-  #outfitBtn:active,#bedBtn:active,#actBtn:active,#questBtn:active,#jumpBtn:active,#speedBtn:active,#diveBtn:active,#skateJumpBtn:active,#skateTrickBtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+  #outfitBtn:active,#bedBtn:active,#actBtn:active,#questBtn:active,#jumpBtn:active,#speedBtn:active,#diveBtn:active,#clamBtn:active,#skateJumpBtn:active,#skateTrickBtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
   /* ---------- side-quest screen ---------- */
   #questOverlay{display:none;z-index:57}
   .questRow{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #f6e3f2;border-radius:22px;padding:12px 16px;margin-top:10px;text-align:left}
@@ -201,7 +202,7 @@
     #wardrobe h1{font-size:25px}
     #outfitBtn{padding:12px 17px;font-size:16px}
     #bedBtn,#actBtn,#questBtn{padding:12px 17px;font-size:16px}
-    #jumpBtn,#speedBtn,#diveBtn,#skateJumpBtn,#skateTrickBtn{padding:14px 21px;font-size:18px}
+    #jumpBtn,#speedBtn,#diveBtn,#clamBtn,#skateJumpBtn,#skateTrickBtn{padding:14px 21px;font-size:18px}
     #joyBase{width:112px;height:112px}
     .panel{padding:16px 18px 18px;border-radius:28px}
     .panel p{font-size:14.5px;margin:8px 0;line-height:1.38}
@@ -280,6 +281,7 @@
 <button id="jumpBtn">⬆️ Jump!</button>
 <button id="speedBtn">💨 Trot</button>
 <button id="diveBtn">🤿 Dive!</button>
+<button id="clamBtn">🦪 Open clam!</button>
 <button id="skateJumpBtn">⛸️ Jump!</button>
 <button id="skateTrickBtn">✨ Trick!</button>
 <button id="outfitBtn">👕 Outfit</button>
@@ -322,10 +324,10 @@
 
 <div class="overlay" id="intro">
   <div class="panel">
-    <div class="introFaces" style="font-size:52px;line-height:1.15">🐰🐹🐮🦉</div>
+    <div class="introFaces" style="font-size:44px;line-height:1.1">🐰🐹🐮🦉</div>
     <h1>Animal Care<br><span class="g">Meadow</span> <span class="b">🌈</span></h1>
     <p>Pet and feed your friends and tuck them in. <b>Tap yourself</b> to change clothes and put a <b>bow in your hair</b>! 🎀</p>
-    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 Jungle</b> treehouse, <b>❄️ Arctic</b> ice rink ⛸️, <b>🏖️ Beach</b>, and the <b>🚜 Farm</b> with its big back arena 🏇. <b>Swim in the water everywhere</b> 🏊 — every place has a two-floor house with a kitchen and <b>⭐ quests</b>!</p>
+    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 Jungle</b>, <b>❄️ Arctic</b> ice rink ⛸️, <b>🏖️ Beach</b>, <b>🚜 Farm</b>. <b>Swim everywhere</b> 🏊 — in the ocean, tap <b>🤿 Dive!</b> for the coral reef, pearl clams 🦪 and gentle giants 🐋!</p>
     <p>Care earns <b style="color:#e7548c">Care Hearts 💗</b> to unlock friends… maybe even <b>Clover, the legendary pink cow</b>! ✨</p>
     <div class="chips">
       <span class="chip">🕹️ Joystick / WASD — walk, swim &amp; skate</span>
@@ -366,23 +368,23 @@
       </svg>
       <button class="locBtn isHere" id="locForest" data-loc="forest">
         <div class="locEmoji">🌲🏠</div><div class="locName">Mystical Forest</div>
-        <div class="locWho">Clover, Bruno the bear, Nuez the squirrel &amp; Alba the deer</div><span class="here">📍 You are here</span>
+        <div class="locWho">Clover, Bruno the bear &amp; sparkling Gin Rin koi ✨</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locJungle" data-loc="jungle">
         <div class="locEmoji">🌴🐯</div><div class="locName">The Jungle</div>
-        <div class="locWho">Pink river dolphin, leopards, frogs &amp; a real treehouse 🌴</div><span class="here">📍 You are here</span>
+        <div class="locWho">Red panda, gorilla, jaguar, blue morpho &amp; treehouse 🌴</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locArctic" data-loc="arctic">
         <div class="locEmoji">❄️🐻‍❄️</div><div class="locName">The Arctic</div>
-        <div class="locWho">Narwhal, arctic wolf, reindeer, cozy cabin &amp; ice rink ⛸️</div><span class="here">📍 You are here</span>
+        <div class="locWho">Orca, puffin, lynx, tundra swan &amp; ice rink ⛸️</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locBeach" data-loc="beach">
         <div class="locEmoji">🏖️🐬</div><div class="locName">The Beach</div>
-        <div class="locWho">Sea otters, jellyfish, sea stars, stingrays &amp; turtles!</div><span class="here">📍 You are here</span>
+        <div class="locWho">Dive underwater 🤿 coral reef, pearls &amp; gentle giants 🐋</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locFarm" data-loc="farm">
         <div class="locEmoji">🚜🐴</div><div class="locName">The Farm</div>
-        <div class="locWho">Ride the horses! Big arena, pond, chickens &amp; pollitos 🐣</div><span class="here">📍 You are here</span>
+        <div class="locWho">Mini pigs, llamas, goats, ducks &amp; ride the horses! 🐴</div><span class="here">📍 You are here</span>
       </button>
     </div>
     <button class="closeBtn" id="mapClose">Stay here 🌿</button>
@@ -472,19 +474,19 @@ const HOUSE_POS=V3(-25,0,-21);
 /* ---- travel locations: each place lives far apart in one big world ---- */
 const LOCATIONS={
   forest:{id:"forest",name:"Mystical Forest",emoji:"🌲",origin:[0,0],spawn:[0,16],camYaw:0.5,
-    arrive:"🌲 Welcome home to the Mystical Forest! Bruno the brown bear, Nuez the squirrel and Alba the deer live here!",
+    arrive:"🌲 Welcome home to the Mystical Forest! Bruno the bear, Alba the deer, and sparkling Gin Rin & butterfly koi in the pond! ✨",
     skyDay:0x9fc9d8,skyRain:0x5f7a90,skyWind:0x7599ad,skySnow:0xb9cdd6,skyNight:0x232348,fogNear:52,fogFar:138},
   jungle:{id:"jungle",name:"The Jungle",emoji:"🌴",origin:[420,0],spawn:[420,26],camYaw:0.35,
-    arrive:"🌴 Welcome to the tropical Jungle! Rosa the pink river dolphin splashes in the pool — you can swim with her! — and your real treehouse waits in the big tree!",
+    arrive:"🌴 Welcome to the tropical Jungle! Red panda, gorilla, jaguar and a blue morpho butterfly — and your real treehouse waits in the big tree!",
     skyDay:0x8fe3c8,skyRain:0x4f7a6a,skyWind:0x7ab8a0,skySnow:0xb9d8cc,skyNight:0x14281f,fogNear:40,fogFar:115},
   arctic:{id:"arctic",name:"The Arctic",emoji:"❄️",origin:[-420,0],spawn:[-420,24],camYaw:0.35,
-    arrive:"❄️ Welcome to the Arctic! Nora the narwhal swims in the ice hole, and there's a big ice-skating rink ⛸️ — step on the ice and your skates appear!",
+    arrive:"❄️ Welcome to the Arctic! An orca, tundra swan and sea otter swim in the ice hole, a puffin and lynx play in the snow, and the ice rink is ready ⛸️!",
     skyDay:0xcfe6f2,skyRain:0x8aa8bc,skyWind:0xaac8dc,skySnow:0xdcecf4,skyNight:0x1c2a4a,fogNear:48,fogFar:132},
   beach:{id:"beach",name:"The Beach",emoji:"🏖️",origin:[0,420],spawn:[0,439],camYaw:0,
-    arrive:"🏖️ Welcome to the Beach! Sea otters, jellyfish and ten sea turtles! 🐢 Collect shells 🐚, dive 🤿, and check the ⭐ quests in your bungalow!",
+    arrive:"🏖️ Welcome to the Beach! Swim in the ocean and tap 🤿 Dive! to explore the coral reef underwater — open clams for pearls 🦪 and swim a little while… gentle giants may visit 🐋",
     skyDay:0x8fd8f2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x1e2c52,fogNear:58,fogFar:165},
   farm:{id:"farm",name:"The Farm",emoji:"🚜",origin:[0,-420],spawn:[0,-394],camYaw:0.35,
-    arrive:"🚜 Welcome to the Farm! The big riding arena is at the back 🏇, there's a pond to swim in, the barn doors stand open 🌾, and there are pollitos 🐣!",
+    arrive:"🚜 Welcome to the Farm! Really cute mini pigs 🐷, llamas, goats, farm dogs, and ducks on the pond 🦆 — plus the big arena at the back 🏇!",
     skyDay:0xa8ddf2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x232348,fogNear:56,fogFar:150}
 };
 let currentLoc="forest";
@@ -527,6 +529,8 @@ const arenaJumps=[];           // farm riding-arena jumps {x,z,name,id}
 const houseSpots=[];           // cozy things to do in houses (eat, relax, read…)
 const questScreens=[];         // the little ⭐ quest screen in every house
 const pickables=[];            // quest tulips & shells to collect
+const clams=[];                // 🦪 pearl clams on the underwater reef
+let uwBackdrop=null;           // the blue underwater world (walls + surface + light rays)
 /* ---- dollhouse cutaway ----
    No milky transparent walls: while she's inside a building, only the
    walls standing between the camera and her fade fully away (with their
@@ -1411,6 +1415,16 @@ function playerWading(){ // shallow edges + squelching through the jungle swamp
   return false;
 }
 /* ⛸️ on the ice = the skating rink, or the frozen pond (not the hole) */
+/* 🤿 diving underwater in the beach ocean: the Dive button only
+   shows up while she's swimming in the ocean, and it takes her
+   down into the coral reef to swim with the little reef friends,
+   open pearl clams, and — after swimming a little while — meet
+   the whale shark and the blue whale. Tap Surface to come back up. */
+let underwater=false;         // she's down in the reef right now
+let uwBlend=0;                // 0 = surface, 1 = fully underwater (smooth)
+let oceanSwimTime=0;          // how long she's been swimming in the ocean
+let currentClam=null;         // the clam she's close enough to open
+function inOcean(){return currentLoc==="beach"&&playerSwimming();}
 let skating=false;            // skates are on her feet right now
 let skateJumpY=0,skateJumpVy=0;
 let trickT=0,trickDur=0,trickKind=0,trickCount=0,skateHeartAt=0;
@@ -2159,6 +2173,180 @@ function makePalm(g,x,z,s,lean,frondCol){
     }
   }
   grassTufts(g,55,[0x8fd49a,0x6fc47e,0xa8dd9a],(x,z)=>z<8||inLocWater("beach",x,420+z,1));
+})();
+
+/* ---------- 🤿 THE CORAL REEF: underwater at the beach ----------
+   Swim in the ocean and the 🤿 Dive! button appears. Down here:
+   corals, sea fans (gorgonians), anemones, kelp, little reef
+   friends, and clams to open for pearls. The reef floor sits
+   below the sand, so it's a secret until she dives. */
+(function buildReef(){
+  const g=new THREE.Group();g.position.set(0,0,420);scene.add(g);
+  const FLOOR=-4.9;
+  ellipseDisc(g,0,-30,63,38,0xe8d9a8,FLOOR);                       // sandy reef floor
+  ellipseDisc(g,0,-34,46,26,0xdfc898,FLOOR+0.03);
+  ellipseDisc(g,-24,-22,20,12,0xf2e3b8,FLOOR+0.05);
+  ellipseDisc(g,26,-40,22,13,0xf2e3b8,FLOOR+0.05);
+  function inReef(x,z,m){const dx=x/(58-(m||0)),dz=(z+30)/(33-(m||0));return dx*dx+dz*dz<0.94;}
+  function reefSpot(m){for(let k=0;k<40;k++){const x=rand(-52,52),z=rand(-60,-6);
+    if(inReef(x,z,m||4))return [x,z];}return [0,-30];}
+  /* the blue underwater world around her: soft walls, the shining
+     surface seen from below, and sun rays slanting down */
+  const bg=new THREE.Group();g.add(bg);
+  const wallMat=new THREE.MeshBasicMaterial({color:0x14779e,side:THREE.BackSide,
+    transparent:true,opacity:0,depthWrite:false,fog:true});
+  const wall=new THREE.Mesh(new THREE.CylinderGeometry(1,1,5.8,48,1,true),wallMat);
+  wall.scale.set(65,1,40);wall.position.set(0,-2.1,-30);bg.add(wall);
+  const surf=ellipseDisc(bg,0,-30,63,38,0x9fe8ff,-0.04,
+    {transparent:true,opacity:0,side:THREE.DoubleSide,emissive:0x5ec8e8,emissiveIntensity:0.55,depthWrite:false});
+  const rayMats=[];
+  for(let i=0;i<8;i++){
+    const rm=new THREE.MeshBasicMaterial({color:0xd8f6ff,transparent:true,opacity:0,
+      depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false});
+    const ray=new THREE.Mesh(new THREE.ConeGeometry(rand(1.6,3.2),5.4,10,1,true),rm);
+    const pt=reefSpot(10);
+    ray.position.set(pt[0],-2.5,pt[1]);ray.rotation.z=0.32;ray.rotation.x=0.1;
+    bg.add(ray);rayMats.push(rm);
+  }
+  bg.visible=false;
+  uwBackdrop={group:bg,wallMat:wallMat,surfMat:surf.material,rayMats:rayMats};
+  /* ---- corals ---- */
+  function staghorn(x,z,col,sc){
+    const c=new THREE.Group();c.position.set(x,FLOOR,z);c.scale.setScalar(sc||1);g.add(c);
+    ball(0.55,0xcbbfa3,0,0.18,0,1.15,0.55,1,c); // rock it grows on
+    for(let i=0;i<7;i++){
+      const a=i/7*Math.PI*2,bx=Math.cos(a)*0.32,bz=Math.sin(a)*0.32;
+      const br=cyl(0.07,0.13,rand(1.1,1.9),col,bx,0.85,bz,c,7);
+      br.rotation.z=Math.cos(a)*0.42;br.rotation.x=-Math.sin(a)*0.42;
+      ball(0.11,0xffffff,bx+Math.cos(a)*0.42,rand(1.5,2.05),bz+Math.sin(a)*0.42,1,1.25,1,c); // pale tips
+    }
+    cyl(0.09,0.15,1.7,col,0,1.05,0,c,7);
+    ball(0.12,0xffffff,0,1.95,0,1,1.3,1,c);
+  }
+  function brainCoral(x,z,col,sc){
+    const c=new THREE.Group();c.position.set(x,FLOOR,z);c.scale.setScalar(sc||1);g.add(c);
+    ball(0.95,col,0,0.32,0,1.15,0.62,1,c);
+    [0.78,0.56,0.34].forEach((r,i)=>{
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(r,0.07,6,26),mat(0xffffff));
+      ring.rotation.x=Math.PI/2;ring.position.y=0.62-i*0.05;ring.scale.set(1.12,0.96,1);c.add(ring);
+    });
+    ball(0.16,0xffffff,0,0.82,0,1,0.6,1,c);
+  }
+  function seaFan(x,z,col,sc,ry){ // gorgonian sea fan, swaying gently
+    const c=new THREE.Group();c.position.set(x,FLOOR,z);c.rotation.y=ry||rand(0,3.14);
+    c.scale.setScalar(sc||1);g.add(c);
+    ball(0.42,0xb9a888,0,0.14,0,1.1,0.5,0.9,c);
+    cyl(0.05,0.09,0.7,col,0,0.5,0,c,7);
+    const fan=new THREE.Group();fan.position.y=0.8;c.add(fan);
+    const web=ball(1.05,col,0,0.95,0,1.12,1.18,0.07,fan);
+    web.material=mat(col,{transparent:true,opacity:0.88,side:THREE.DoubleSide,
+      emissive:col,emissiveIntensity:0.16});
+    for(let i=-2;i<=2;i++){ // veins fanning out
+      const vein=cyl(0.022,0.035,2.0,0xffffff,Math.sin(i*0.42)*0.62,0.95,0.055,fan,5);
+      vein.rotation.z=-i*0.42;vein.material=mat(0xffffff,{transparent:true,opacity:0.65});
+      const vein2=cyl(0.022,0.035,2.0,0xffffff,Math.sin(i*0.42)*0.62,0.95,-0.055,fan,5);
+      vein2.rotation.z=-i*0.42;vein2.material=vein.material;
+    }
+    swayThings.push({obj:fan,phase:rand(0,6.28),amt:0.055,base:0});
+  }
+  function tubeSponge(x,z,col,sc){
+    const c=new THREE.Group();c.position.set(x,FLOOR,z);c.scale.setScalar(sc||1);g.add(c);
+    ball(0.5,0xcbbfa3,0,0.16,0,1.15,0.5,1,c);
+    [[0,1.5,0,0.3],[0.45,1.0,0.2,0.22],[-0.42,0.85,-0.15,0.2]].forEach(tb=>{
+      const tube=cyl(tb[3]*0.82,tb[3],tb[1],col,tb[0],tb[1]/2+0.15,tb[2],c,12);
+      tube.rotation.z=tb[0]*0.24;
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(tb[3]*0.82,0.055,6,18),mat(0xffffff));
+      rim.rotation.x=Math.PI/2;rim.position.set(tb[0]-tb[0]*0.12,tb[1]+0.16,tb[2]);c.add(rim);
+      ball(tb[3]*0.7,0x5b4360,tb[0]-tb[0]*0.12,tb[1]+0.13,tb[2],1,0.3,1,c); // dark opening
+    });
+  }
+  function anemone(x,z,col,tipCol,sc){
+    const c=new THREE.Group();c.position.set(x,FLOOR,z);c.scale.setScalar(sc||1);g.add(c);
+    ball(0.62,col,0,0.3,0,1.1,0.62,1,c);
+    for(let i=0;i<16;i++){
+      const a=i/16*Math.PI*2,rr=0.2+(i%3)*0.17;
+      const tent=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.62,7),mat(col));
+      tent.position.set(Math.cos(a)*rr,0.78,Math.sin(a)*rr);
+      tent.rotation.z=Math.cos(a)*0.38;tent.rotation.x=-Math.sin(a)*0.38;c.add(tent);
+      ball(0.085,tipCol,Math.cos(a)*(rr+0.13),1.08,Math.sin(a)*(rr+0.13),1,1,1,c);
+    }
+    swayThings.push({obj:c,phase:rand(0,6.28),amt:0.03,base:0});
+  }
+  function kelp(x,z,sc){
+    const c=new THREE.Group();c.position.set(x,FLOOR,z);c.scale.setScalar(sc||1);g.add(c);
+    ball(0.4,0xa89a80,0,0.14,0,1.1,0.5,0.95,c);
+    for(let i=0;i<4;i++){
+      const blade=ball(0.3,[0x2e9e6a,0x35b06a,0x2a8a5e,0x4cb97f][i],
+        (i-1.5)*0.24,1.7,(i%2-0.5)*0.3,0.55,5.6,0.16,c);
+      blade.rotation.z=(i-1.5)*0.09;
+      ball(0.13,0x8fd49a,(i-1.5)*0.24+0.16,2.6,(i%2-0.5)*0.3,1,1.3,0.6,c); // leaf
+    }
+    swayThings.push({obj:c,phase:rand(0,6.28),amt:0.075,base:0});
+  }
+  function rockArch(x,z,ry,sc){
+    const c=new THREE.Group();c.position.set(x,FLOOR,z);c.rotation.y=ry;c.scale.setScalar(sc||1);g.add(c);
+    [[-2.2,0.9,0,1.5],[2.2,0.9,0,1.5],[-1.7,2.3,0,1.35],[1.7,2.3,0,1.35],[0,3.1,0,1.7],
+     [-0.9,3.5,0.3,1.1],[1.0,3.45,-0.3,1.05]].forEach(rk=>{
+      ball(rk[3],0x9ab0b8,rk[0],rk[1],rk[2],1,0.82,0.92,c);
+    });
+    ball(0.5,0xff8fa8,-1.8,3.6,0.5,1,0.7,1,c); // coral on top
+    ball(0.4,0xc9aef2,1.6,3.7,-0.4,1,0.7,1,c);
+    ball(0.34,0xffd66e,0.1,4.35,0.2,1,0.7,1,c);
+  }
+  const coralCols=[0xff8fa8,0xffab7a,0xc9aef2,0xff6b9d,0xffd66e,0x7ed8c9];
+  [[-20,-20],[16,-16],[-34,-36],[30,-30],[4,-46],[-8,-30],[40,-44],[-44,-24],[22,-52],[-26,-52]]
+    .forEach((pt,i)=>staghorn(pt[0],pt[1],coralCols[i%6],rand(0.9,1.35)));
+  [[-14,-40],[26,-20],[-40,-44],[10,-26],[44,-34],[-4,-16]]
+    .forEach((pt,i)=>brainCoral(pt[0],pt[1],coralCols[(i+2)%6],rand(0.9,1.3)));
+  [[-28,-16,0xb79ced],[20,-38,0xff8fb8],[-16,-50,0xffab7a],[36,-18,0xc9aef2],
+   [2,-36,0xff6b9d],[-46,-38,0x9ad8f2],[48,-46,0xffb7d5],[12,-56,0xb79ced]]
+    .forEach(pt=>seaFan(pt[0],pt[1],pt[2],rand(0.95,1.4)));
+  [[-36,-28,0xffd66e],[34,-50,0xc9aef2],[-2,-54,0xffab7a],[46,-26,0x7ed8c9],[-50,-48,0xff8fa8]]
+    .forEach(pt=>tubeSponge(pt[0],pt[1],pt[2],rand(0.9,1.25)));
+  [[20,-14,0xff8fb8,0xffe27a],[-24,-30,0x63cf9a,0xffb7d5],[8,-42,0xc9aef2,0xffffff],
+   [-42,-18,0xffab7a,0xfff3d6],[40,-38,0x7ed8c9,0xffd66e]]
+    .forEach(pt=>anemone(pt[0],pt[1],pt[2],pt[3],rand(1.0,1.35)));
+  for(let i=0;i<14;i++){const pt=reefSpot(8);kelp(pt[0],pt[1],rand(0.8,1.3));}
+  rockArch(-32,-46,0.6,1.15);rockArch(34,-24,-0.8,1.0);
+  for(let i=0;i<26;i++){ // pebbles, shells and starfish on the reef floor
+    const pt=reefSpot(3);
+    if(i%4===0){
+      const star=new THREE.Group();star.position.set(pt[0],FLOOR+0.09,pt[1]);
+      star.rotation.y=rand(0,3);g.add(star);
+      const col=[0xffab7a,0xff8fb8,0xc9aef2][i%3];
+      ball(0.3,col,0,0,0,1,0.42,1,star);
+      for(let k=0;k<5;k++){const a=k/5*Math.PI*2;
+        ball(0.24,col,Math.cos(a)*0.42,0,Math.sin(a)*0.42,1.35,0.38,0.8,star).rotation.y=-a;}
+    }else ball(rand(0.16,0.4),[0xffc7dd,0xffffff,0xc9d6e4,0xffe3c2][i%4],
+      pt[0],FLOOR+0.08,pt[1],1,0.5,0.85,g);
+  }
+  /* ---- 🦪 pearl clams: open one and see what colour pearl you found ---- */
+  const clamSpots=[[-12,-18],[14,-22],[-30,-40],[28,-44],[0,-32],[-44,-30],[44,-36],[-18,-54],[18,-12]];
+  clamSpots.forEach((pt,i)=>{
+    const c=new THREE.Group();c.position.set(pt[0],FLOOR+0.06,pt[1]);
+    c.rotation.y=rand(0,6.28);c.scale.setScalar(rand(1.15,1.45));g.add(c);
+    const shellCol=[0xc9aef2,0xffb7d5,0x9ad8f2,0xffd9a8][i%4];
+    ball(0.62,shellCol,0,0.14,0,1.18,0.52,0.96,c);                    // bottom shell
+    [0.5,0.36,0.22].forEach((r,k)=>{                                  // shell ridges
+      const ridge=new THREE.Mesh(new THREE.TorusGeometry(r,0.045,6,22),mat(0xffffff));
+      ridge.rotation.x=Math.PI/2;ridge.position.y=0.2+k*0.07;
+      ridge.scale.set(1.18,0.96,1);c.add(ridge);
+    });
+    ball(0.5,0xffe3ef,0,0.3,0.02,1.05,0.42,0.85,c);                   // soft pink inside
+    const lid=new THREE.Group();lid.position.set(0,0.34,-0.52);c.add(lid);
+    ball(0.62,shellCol,0,0.12,0.52,1.18,0.52,0.96,lid);               // top shell
+    ball(0.3,0xffffff,0,0.34,0.52,1.1,0.5,0.9,lid);                   // shiny spot
+    ball(0.14,0xff8fb8,0.3,0.4,0.62,1,0.7,1,lid);                     // little flower
+    ball(0.08,0xffe27a,0.3,0.48,0.66,1,0.7,1,lid);
+    const pearl=new THREE.Mesh(new THREE.SphereGeometry(0.22,18,14),
+      mat(0xffffff,{roughness:0.18,metalness:0.25,emissive:0xffffff,emissiveIntensity:0.35}));
+    pearl.position.set(0,0.42,0.06);pearl.scale.setScalar(0.01);pearl.visible=false;c.add(pearl);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.055,6,28),
+      mat(0xffd66e,{emissive:0xffc93c,emissiveIntensity:0.75,transparent:true,opacity:0.9}));
+    ring.rotation.x=Math.PI/2;ring.position.y=0.07;c.add(ring);
+    clams.push({group:c,lid:lid,pearl:pearl,ring:ring,x:pt[0],z:420+pt[1],
+      openT:0,open:false,cooldown:0,phase:i*1.37});
+  });
 })();
 
 
@@ -3448,6 +3636,15 @@ function buildPuppy(cfg){
   const tail=new THREE.Group();tail.position.set(0,0.82,-0.68);body.add(tail);
   const tm=cyl(0.09,0.13,0.62,cfg.body,0,0.26,-0.1,tail,9);tm.rotation.x=0.5;
   ball(0.14,0xfff7ec,0,0.55,-0.26,1,1,1,tail);
+  if(cfg.bandana){ // farm dog bandana round the neck
+    const band=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.13,8,20),mat(cfg.bandana));
+    band.position.set(0,0.94,0.34);band.rotation.x=Math.PI/2-0.32;body.add(band);
+    const tri=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.55,4),mat(cfg.bandana));
+    tri.position.set(0,0.62,0.78);tri.rotation.x=Math.PI;tri.rotation.y=Math.PI/4;
+    tri.scale.z=0.4;body.add(tri);
+    ball(0.07,0xffffff,0.12,0.78,0.86,1,1,0.5,body).castShadow=false;
+    ball(0.06,0xffffff,-0.14,0.66,0.84,1,1,0.5,body).castShadow=false;
+  }
   // collar + tag
   const collar=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.09,8,20),mat(cfg.collar||0x7ec8f7));
   collar.position.set(0,0.92,0.36);collar.rotation.x=Math.PI/2-0.35;body.add(collar);
@@ -3466,8 +3663,21 @@ function buildKitty(cfg){
     cone.rotation.y=Math.PI/4;cone.castShadow=true;ear.add(cone);
     const inner=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.28,4),mat(0xffb7d5));
     inner.position.set(0,-0.03,0.09);inner.rotation.y=Math.PI/4;ear.add(inner);
+    if(cfg.lynx){ // Canada lynx: tall black ear tufts
+      const tuft=cyl(0.02,0.045,0.5,0x3a2a3f,0,0.42,0,ear,6);tuft.rotation.z=-0.18*s;
+      ball(0.06,0x3a2a3f,-0.05*s,0.68,0,1,1.3,1,ear);
+    }
     ear.rotation.z=-0.16*s;ears.push(ear);
   });
+  if(cfg.lynx){ // cheek ruffs, spots, big snowshoe paws
+    [-1,1].forEach(s=>{
+      ball(0.26,0xfff7ec,0.5*s,0.92,0.4,0.55,1.15,0.8,body);
+      ball(0.2,cfg.body,0.3*s,0.13,0.46,1.1,0.5,1.5,body);
+      ball(0.2,cfg.body,0.36*s,0.13,-0.46,1.1,0.5,1.4,body);
+    });
+    [[-0.52,0.85,-0.3],[0.54,0.75,0.05],[-0.5,0.62,0.22],[0.5,0.95,-0.55],[0,1.06,-0.35]]
+      .forEach(sp=>ball(0.11,0x8a6d5a,sp[0],sp[1],sp[2],0.55,0.8,1,body));
+  }
   if(cfg.stripes)for(let i=-1;i<=1;i++)box(0.09,0.2,0.06,cfg.stripes,i*0.17,1.48,0.6,body);
   const eyes=addFace(body,1.18,0.68,0.2,0.095,0.4);
   ball(0.065,0xff8fb8,0,1.03,0.72,1.2,0.75,0.6,body);
@@ -3554,14 +3764,36 @@ function buildCow(cfg){
   }
   return {group:g,body:body,eyes:eyes,ears:[],tail:tail,nameY:3.15};
 }
-function buildKoi(cfg){
+function buildKoi(cfg){ // baby koi — cfg.ginrin sparkles, cfg.butterfly flows
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
   ball(0.42,cfg.body,0,0,0,0.78,0.55,1.5,body);
   (cfg.spots||[]).forEach(sp=>ball(sp[2],cfg.spot,sp[0],0.16,sp[1],0.9,0.45,1.1,body));
+  if(cfg.ginrin){ // Gin Rin: sparkling diamond scales all down her back
+    for(let i=0;i<14;i++){
+      const zz=0.42-i*0.075,xx=Math.sin(i*2.4)*0.13;
+      const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.055),
+        mat(i%3?0xffffff:0xffe9a8,{emissive:i%3?0xd8f2ff:0xffd66e,emissiveIntensity:1.1,roughness:0.15}));
+      gem.position.set(xx,0.24-Math.abs(xx)*0.35,zz);gem.scale.y=0.55;body.add(gem);
+    }
+    ball(0.16,0xffd66e,0,0.26,0.52,1,0.6,1,body); // golden crown spot
+  }
   const tail=new THREE.Group();tail.position.set(0,0,-0.6);body.add(tail);
   const fin=ball(0.34,cfg.fin||cfg.body,0,0,-0.32,1.15,0.22,1.1,tail);
+  if(cfg.butterfly){ // butterfly koi: long flowing dragon fins
+    [-1,1].forEach(s=>{
+      const flow=ball(0.3,cfg.fin||cfg.body,0.24*s,0.02,-0.72,0.85,0.16,1.9,tail);
+      flow.rotation.y=0.34*s;
+      const flow2=ball(0.22,0xffffff,0.4*s,-0.04,-1.05,0.7,0.13,1.6,tail);
+      flow2.rotation.y=0.5*s;
+    });
+    ball(0.2,cfg.fin||cfg.body,0,0.3,-0.18,0.3,0.9,1.7,body); // flowing dorsal fin
+    [-1,1].forEach(s=>{ // whiskers
+      const w=cyl(0.014,0.02,0.42,0xffffff,0.14*s,0.02,0.72,body,5);
+      w.rotation.z=1.15*s;w.rotation.x=0.5;w.castShadow=false;
+    });
+  }
   [-1,1].forEach(s=>{
-    const f=ball(0.2,cfg.fin||cfg.body,0.36*s,-0.05,0.05,1.1,0.2,0.7,body);f.rotation.z=0.5*s;
+    const f=ball(0.2,cfg.fin||cfg.body,0.36*s,-0.05,0.05,cfg.butterfly?1.9:1.1,0.2,cfg.butterfly?1.15:0.7,body);f.rotation.z=0.5*s;
     ball(0.075,0x3a2a3f,0.17*s,0.17,0.48,1,1,0.6,body).castShadow=false;
     ball(0.028,0xffffff,0.19*s,0.22,0.53,1,1,0.5,body).castShadow=false;
     const b=ball(0.09,0xffa8c8,0.3*s,0.08,0.34,1,0.6,0.6,body);b.castShadow=false;
@@ -3642,13 +3874,28 @@ function buildFrog(cfg){
   ball(0.15,0xffb7d5,0,0.92,-0.08,1,0.8,1,body); // lotus bud on head
   return {group:g,body:body,eyes:eyes,ears:[],nameY:1.6};
 }
-function buildDuck(cfg){
+function buildDuck(cfg){ // ducklings, farm ducks — and cfg.swan, the tundra swan
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
-  ball(0.52,cfg.body,0,0.42,-0.05,1,0.85,1.15,body);
-  ball(0.42,cfg.body,0,0.92,0.38,1,0.95,0.95,body); // head
-  ball(0.24,0xffab4a,0,0.82,0.8,1.25,0.5,0.95,body); // bill
-  ball(0.1,cfg.body,0,1.38,0.34,0.7,1.15,0.7,body); // head tuft
-  const eyes=addFace(body,1.0,0.74,0.19,0.085,0.37);
+  ball(0.52,cfg.body,0,0.42,-0.05,cfg.swan?1.08:1,0.85,cfg.swan?1.35:1.15,body);
+  if(cfg.chest)ball(0.4,cfg.chest,0,0.44,0.34,0.92,0.82,0.72,body); // mallard chestnut chest
+  if(cfg.swan){ // long graceful S neck
+    const neck1=cyl(0.17,0.22,0.85,cfg.body,0,0.85,0.42,body,11);neck1.rotation.x=0.5;
+    const neck2=cyl(0.15,0.17,0.8,cfg.body,0,1.32,0.62,body,11);neck2.rotation.x=-0.28;
+    ball(0.34,cfg.body,0,1.78,0.72,0.95,0.92,1.05,body); // head
+    ball(0.2,0x3a2a3f,0,1.72,1.06,1.05,0.72,0.9,body);   // black bill base + knob
+    ball(0.11,0x3a2a3f,0,1.9,0.98,1,0.9,0.8,body);       // the knob
+    const bill=new THREE.Mesh(new THREE.ConeGeometry(0.15,0.55,10),mat(0xffab4a));
+    bill.position.set(0,1.66,1.3);bill.rotation.x=Math.PI/2+0.18;body.add(bill);
+    ball(0.09,0xffd66e,0.24,2.08,0.62,1.25,0.65,0.6,body); // tiny bow
+    ball(0.09,0xffd66e,0.42,2.08,0.62,1.25,0.65,0.6,body);
+  }else{
+    ball(0.42,cfg.head||cfg.body,0,0.92,0.38,1,0.95,0.95,body); // head
+    if(cfg.ring){const ring=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.09,8,20),mat(0xffffff));
+      ring.position.set(0,0.62,0.4);ring.rotation.x=Math.PI/2-0.3;body.add(ring);} // mallard neck ring
+    ball(0.24,0xffab4a,0,0.82,0.8,1.25,0.5,0.95,body); // bill
+    ball(0.1,cfg.head||cfg.body,0,1.38,0.34,0.7,1.15,0.7,body); // head tuft
+  }
+  const eyes=cfg.swan?addFace(body,1.86,1.0,0.17,0.08,0.33):addFace(body,1.0,0.74,0.19,0.085,0.37);
   const flippers=[];
   [-1,1].forEach(s=>{
     const w=ball(0.3,cfg.wing||0xffe9a8,0.5*s,0.5,-0.08,0.45,0.75,1.35,body);
@@ -3656,7 +3903,9 @@ function buildDuck(cfg){
     ball(0.14,0xffab4a,0.22*s,0.08,0.34,1.1,0.35,1.3,body); // feet
   });
   const tail=ball(0.22,cfg.body,0,0.62,-0.62,0.9,0.7,1,body);tail.rotation.x=-0.6;
-  return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,nameY:1.95};
+  if(cfg.swan){ball(0.34,0xffffff,-0.3,0.78,-0.42,0.8,0.75,1.15,body); // folded wings
+    ball(0.34,0xffffff,0.3,0.78,-0.42,0.8,0.75,1.15,body);}
+  return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,nameY:cfg.swan?2.75:1.95};
 }
 function buildFawn(cfg){
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
@@ -3703,23 +3952,44 @@ function buildOwl(cfg){
   beak.position.set(0,1.12,0.66);beak.rotation.x=Math.PI;body.add(beak);
   return {group:g,body:body,eyes:eyes,ears:[],nameY:2.35};
 }
-function buildPanda(cfg){
+function buildPanda(cfg){ // baby panda — and cfg.red, the red panda
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
-  ball(0.72,0xffffff,0,0.68,-0.05,1.05,0.95,1.05,body);
-  ball(0.55,0xffffff,0,1.34,0.3,1,0.95,0.95,body); // head
+  const fur=cfg.red?0xc95d3a:0xffffff, dark=cfg.red?0x6b3428:0x3a3a44;
+  ball(0.72,fur,0,0.68,-0.05,1.05,0.95,1.05,body);
+  if(cfg.red)ball(0.5,0x8a4230,0,0.5,0.32,0.88,0.8,0.68,body); // dark belly
+  ball(0.55,cfg.red?0xfff4e0:0xffffff,0,1.34,0.3,1,0.95,0.95,body); // head
+  if(cfg.red){ball(0.4,0xc95d3a,0,1.58,0.14,1.02,0.72,0.9,body); // rusty cap
+    ball(0.2,0xffffff,-0.26,1.72,0.42,1,0.7,0.6,body);           // white brow spots
+    ball(0.2,0xffffff,0.26,1.72,0.42,1,0.7,0.6,body);}
+  const ears=[];
   [-1,1].forEach(s=>{
-    ball(0.22,0x3a3a44,0.42*s,1.8,0.18,1,1,0.65,body); // ears
-    const patch=ball(0.17,0x3a3a44,0.23*s,1.44,0.78,0.85,1.25,0.45,body);
+    if(cfg.red){ // pointy ears with white rims
+      const ear=new THREE.Group();ear.position.set(0.44*s,1.78,0.16);body.add(ear);
+      const cone=new THREE.Mesh(new THREE.ConeGeometry(0.24,0.5,10),mat(0xffffff));
+      cone.castShadow=true;ear.add(cone);
+      const inner=new THREE.Mesh(new THREE.ConeGeometry(0.15,0.36,10),mat(0xc95d3a));
+      inner.position.set(0,-0.03,0.08);ear.add(inner);
+      ear.rotation.z=-0.3*s;ears.push(ear);
+    }else ball(0.22,dark,0.42*s,1.8,0.18,1,1,0.65,body); // ears
+    const patch=ball(0.17,dark,0.23*s,1.44,0.78,0.85,1.25,0.45,body);
     patch.rotation.z=0.35*s;
-    ball(0.24,0x3a3a44,0.68*s,0.78,0.28,0.7,1.2,0.85,body); // arms
-    ball(0.24,0x3a3a44,0.42*s,0.16,0.48,0.95,0.55,1.35,body); // feet
+    if(cfg.red){const tear=ball(0.09,0xc95d3a,0.3*s,1.22,0.8,0.7,1.5,0.45,body);tear.rotation.z=0.3*s;}
+    ball(0.24,dark,0.68*s,0.78,0.28,0.7,1.2,0.85,body); // arms
+    ball(0.24,dark,0.42*s,0.16,0.48,0.95,0.55,1.35,body); // feet
   });
   const eyes=addFace(body,1.46,0.84,0.23,0.09,0.46);
-  ball(0.09,0x3a3a44,0,1.28,0.86,1.2,0.8,0.6,body);
-  cyl(0.07,0.07,1.15,0x7ede97,0.62,0.95,0.62,body,8).rotation.z=0.5; // bamboo
-  ball(0.16,0x4cb97f,0.88,1.48,0.62,1.4,0.4,0.7,body).rotation.z=-0.6;
-  ball(0.14,0x63cf85,0.78,1.3,0.62,1.4,0.4,0.7,body).rotation.z=0.5;
-  return {group:g,body:body,eyes:eyes,ears:[],nameY:2.5};
+  ball(0.09,dark,0,1.28,0.86,1.2,0.8,0.6,body);
+  let tail=null;
+  if(cfg.red){ // long ringed tail curling up
+    tail=new THREE.Group();tail.position.set(0,0.62,-0.66);body.add(tail);
+    for(let i=0;i<6;i++)
+      ball(0.3-i*0.018,i%2?0xe8a87a:0xc95d3a,Math.sin(i*0.55)*0.24,0.24+i*0.3,-0.24-i*0.1,0.95,1.05,0.95,tail);
+  }else{
+    cyl(0.07,0.07,1.15,0x7ede97,0.62,0.95,0.62,body,8).rotation.z=0.5; // bamboo
+    ball(0.16,0x4cb97f,0.88,1.48,0.62,1.4,0.4,0.7,body).rotation.z=-0.6;
+    ball(0.14,0x63cf85,0.78,1.3,0.62,1.4,0.4,0.7,body).rotation.z=0.5;
+  }
+  return {group:g,body:body,eyes:eyes,ears:ears,tail:tail,nameY:cfg.red?2.9:2.5};
 }
 function buildAlpaca(cfg){
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
@@ -3727,7 +3997,15 @@ function buildAlpaca(cfg){
   ball(0.6,cfg.body,0,1.32,-0.35,1,0.85,1,body);
   cyl(0.3,0.36,0.95,cfg.body,0,1.85,0.62,body,12).rotation.x=0.22; // long neck
   ball(0.46,cfg.face,0,2.42,0.78,0.9,0.98,0.95,body); // head
-  ball(0.5,cfg.body,0,2.78,0.68,1,0.72,0.95,body); // fluffy topknot
+  if(!cfg.llama)ball(0.5,cfg.body,0,2.78,0.68,1,0.72,0.95,body); // fluffy topknot (alpacas)
+  else{ // llama: smooth head, banana ears, colourful saddle blanket
+    ball(0.34,cfg.body,0,2.74,0.66,0.95,0.6,0.9,body);
+    box(1.35,0.14,1.5,0xff6b9d,0,1.72,-0.18,body);
+    box(1.38,0.1,0.34,0xffd66e,0,1.68,0.42,body);
+    box(1.38,0.1,0.34,0x2ec4b6,0,1.68,-0.78,body);
+    [-1,1].forEach(s=>{const ear2=ball(0.14,cfg.face,0.4*s,2.95,0.6,0.6,1.9,0.65,body);
+      ear2.rotation.z=-0.38*s;});
+  }
   ball(0.28,cfg.face,0,2.26,1.18,0.95,0.72,0.8,body); // muzzle
   ball(0.07,0xc95d8e,0,2.32,1.42,1.2,0.75,0.55,body);
   const ears=[];
@@ -3750,10 +4028,11 @@ function buildTiger(cfg){
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
   ball(0.78,cfg.body,0,0.72,-0.08,1,0.92,1.22,body);
   ball(0.52,0xfff7ec,0,0.6,0.34,0.85,0.82,0.72,body);
-  if(cfg.leopard){ // rosette spots all over, like a real leopard
+  if(cfg.leopard||cfg.jaguar){ // rosette spots all over, like a real leopard / jaguar
     [[-0.72,1.0,-0.55],[0.72,0.9,-0.3],[-0.74,0.78,-0.05],[0.7,1.08,0.12],
      [-0.68,1.12,0.28],[0.74,0.72,-0.68],[0,1.42,-0.4],[-0.35,1.38,0.05],[0.38,1.4,-0.75]]
-      .forEach(sp=>ball(0.17,0x6b4230,sp[0],sp[1],sp[2],0.5,0.85,1,body));
+      .forEach(sp=>{ball(cfg.jaguar?0.2:0.17,0x6b4230,sp[0],sp[1],sp[2],0.5,0.85,1,body);
+        if(cfg.jaguar)ball(0.08,0x3a2a3f,sp[0]*1.02,sp[1],sp[2],0.5,0.8,1,body);}); // jaguar rosette centres
   }else for(let i=0;i<5;i++)[-1,1].forEach(s=>{ // stripes down the sides
     const st=box(0.08,0.52,0.14,0x3a2a3f,0.74*s,0.86,-0.62+i*0.34,body);
     st.rotation.x=0.25;
@@ -3761,7 +4040,7 @@ function buildTiger(cfg){
   ball(0.6,cfg.body,0,1.32,0.52,1,0.94,0.95,body); // head
   ball(0.36,0xfff7ec,0,1.14,0.98,1.05,0.75,0.8,body); // muzzle
   ball(0.1,0xff8fb8,0,1.26,1.3,1.2,0.8,0.6,body);
-  if(cfg.leopard)[[-0.24,1.82,0.8],[0.22,1.86,0.78],[0,1.72,0.94]].forEach(sp=>
+  if(cfg.leopard||cfg.jaguar)[[-0.24,1.82,0.8],[0.22,1.86,0.78],[0,1.72,0.94]].forEach(sp=>
     ball(0.09,0x6b4230,sp[0],sp[1],sp[2],1,0.85,0.5,body)); // forehead spots
   else for(let i=-1;i<=1;i++)box(0.09,0.24,0.06,0x3a2a3f,i*0.2,1.8,0.86,body); // forehead stripes
   const ears=[];
@@ -3770,7 +4049,7 @@ function buildTiger(cfg){
     ball(0.12,0xfff7ec,0.44*s,1.82,0.56,1,1,0.45,body);
     ball(0.21,cfg.body,0.4*s,0.17,0.52,0.95,0.6,1.4,body);
     ball(0.21,cfg.body,0.44*s,0.17,-0.62,0.95,0.6,1.3,body);
-    if(cfg.leopard)ball(0.1,0x6b4230,0.56*s,1.4,0.88,0.6,0.9,0.6,body); // cheek spot
+    if(cfg.leopard||cfg.jaguar)ball(0.1,0x6b4230,0.56*s,1.4,0.88,0.6,0.9,0.6,body); // cheek spot
     else box(0.07,0.3,0.12,0x3a2a3f,0.56*s,1.32,0.86,body).rotation.z=0.4*s; // cheek stripes
   });
   const eyes=addFace(body,1.44,1.02,0.25,0.1,0.5);
@@ -3910,6 +4189,9 @@ function buildSloth(cfg){
   const smile=new THREE.Mesh(new THREE.TorusGeometry(0.14,0.03,6,14,Math.PI),mat(0x8a6d5a));
   smile.position.set(0,1.26,0.7);smile.rotation.z=Math.PI;body.add(smile);
   ball(0.16,0x35b06a,0.3,1.92,0.24,1.3,0.45,0.8,body).rotation.z=-0.5; // leaf hat
+  if(cfg.bow){ball(0.13,0xff6b9d,-0.42,1.86,0.34,1.3,0.7,0.6,body);
+    ball(0.13,0xff6b9d,-0.18,1.86,0.34,1.3,0.7,0.6,body);
+    ball(0.08,0xffd66e,-0.3,1.86,0.4,1,1,1,body);}
   return {group:g,body:body,eyes:eyes,ears:[],nameY:2.5};
 }
 function buildElephant(cfg){
@@ -3962,6 +4244,7 @@ function buildFox(cfg){
     cone.rotation.y=Math.PI/4;ear.add(cone);
     const inner=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.32,4),mat(0xffc7dd));
     inner.position.set(0,-0.03,0.09);inner.rotation.y=Math.PI/4;ear.add(inner);
+    if(cfg.earTip)ball(0.09,cfg.earTip,0,0.28,0,0.9,1.1,0.7,ear);
     ear.rotation.z=-0.14*s;ears.push(ear);
     ball(0.17,cfg.body,0.32*s,0.15,0.46,0.92,0.58,1.4,body);
     ball(0.17,cfg.body,0.36*s,0.15,-0.52,0.92,0.58,1.3,body);
@@ -4006,9 +4289,22 @@ function buildPenguin(cfg){
   ball(0.44,0xffffff,0,0.7,0.3,0.85,1.18,0.62,body); // white tummy
   ball(0.44,cfg.body,0,1.72,0.08,1,0.95,0.95,body); // head
   ball(0.34,0xffffff,0,1.66,0.38,0.95,0.9,0.6,body); // face
-  const beak=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.36,9),mat(0xffab4a));
-  beak.position.set(0,1.6,0.72);beak.rotation.x=Math.PI/2;body.add(beak);
-  ball(0.13,0xffd66e,0.3,2.16,0.1,0.75,1.5,0.75,body).rotation.z=-0.45; // head feather
+  if(cfg.puffin){ // Atlantic puffin: huge rainbow beak, white cheeks, no scarf
+    ball(0.3,0xffffff,-0.3,1.68,0.34,0.72,0.95,0.55,body);
+    ball(0.3,0xffffff,0.3,1.68,0.34,0.72,0.95,0.55,body);
+    const beakCols=[0xff6b4a,0xffab4a,0xffd66e];
+    beakCols.forEach((bc,i)=>{
+      const bk=new THREE.Mesh(new THREE.ConeGeometry(0.24-i*0.045,0.34,10),mat(bc));
+      bk.position.set(0,1.58,0.66+i*0.17);bk.rotation.x=Math.PI/2;
+      bk.scale.set(0.62,1,1.25);body.add(bk);
+    });
+    ball(0.1,0x7ec8f7,-0.2,1.9,0.6,1,0.7,0.5,body).castShadow=false; // eye stripes
+    ball(0.1,0x7ec8f7,0.2,1.9,0.6,1,0.7,0.5,body).castShadow=false;
+  }else{
+    const beak=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.36,9),mat(0xffab4a));
+    beak.position.set(0,1.6,0.72);beak.rotation.x=Math.PI/2;body.add(beak);
+    ball(0.13,0xffd66e,0.3,2.16,0.1,0.75,1.5,0.75,body).rotation.z=-0.45; // head feather
+  }
   const eyes=addFace(body,1.82,0.68,0.19,0.09,0.38);
   const flippers=[];
   [-1,1].forEach(s=>{
@@ -4016,9 +4312,11 @@ function buildPenguin(cfg){
     flip.rotation.z=0.3*s;flippers.push(flip);
     ball(0.17,0xffab4a,0.24*s,0.09,0.34,1.15,0.38,1.45,body); // feet
   });
-  const scarf=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.14,8,20),mat(0xff8fb8));
-  scarf.position.set(0,1.36,0.1);scarf.rotation.x=Math.PI/2-0.18;body.add(scarf);
-  box(0.3,0.68,0.09,0xff8fb8,-0.36,1.0,0.42,body).rotation.z=-0.14;
+  if(!cfg.puffin){
+    const scarf=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.14,8,20),mat(0xff8fb8));
+    scarf.position.set(0,1.36,0.1);scarf.rotation.x=Math.PI/2-0.18;body.add(scarf);
+    box(0.3,0.68,0.09,0xff8fb8,-0.36,1.0,0.42,body).rotation.z=-0.14;
+  }else ball(0.16,0xff8fb8,0.34,2.12,0.3,1.3,0.7,0.6,body); // bow instead
   return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,nameY:2.75};
 }
 function buildSeal(cfg){
@@ -4053,9 +4351,17 @@ function buildDolphin(cfg){
     [[-0.42,0.42,-0.5],[0.44,0.36,-0.15],[-0.4,0.3,0.25],[0.38,0.46,-0.8],[0,0.56,-0.35]]
       .forEach(sp=>ball(0.13,0x7aa8c8,sp[0],sp[1],sp[2],0.6,0.7,1,body));
   }
-  ball(0.42,cfg.body,0,0.24,0.78,0.92,0.85,0.95,body); // head
-  ball(0.2,cfg.body,0,0.12,cfg.longBeak?1.42:1.3,0.85,0.62,cfg.longBeak?1.9:1.35,body); // beak
-  ball(0.09,0xffa8c8,0,0.2,cfg.longBeak?1.82:1.58,1,0.75,0.7,body);
+  ball(0.42,cfg.body,0,0.24,0.78,cfg.orca?1.02:0.92,0.85,0.95,body); // head
+  if(cfg.orca){ // orca: round head, no beak, white eye patches
+    ball(0.3,cfg.body,0,0.14,1.14,1.05,0.8,0.85,body);
+    ball(0.14,0xffffff,-0.42,0.42,0.86,0.55,0.8,1.15,body).castShadow=false;
+    ball(0.14,0xffffff,0.42,0.42,0.86,0.55,0.8,1.15,body).castShadow=false;
+    ball(0.3,0xeaf2f8,0,0.52,-0.72,0.85,0.5,1.1,body); // grey saddle patch
+    ball(0.08,0xffa8c8,0,0.08,1.42,1.15,0.75,0.6,body); // smile
+  }else{
+    ball(0.2,cfg.body,0,0.12,cfg.longBeak?1.42:1.3,0.85,0.62,cfg.longBeak?1.9:1.35,body); // beak
+    ball(0.09,0xffa8c8,0,0.2,cfg.longBeak?1.82:1.58,1,0.75,0.7,body);
+  }
   if(cfg.tusk){ // the famous spiral tusk — unicorn of the sea!
     const tusk=new THREE.Mesh(new THREE.ConeGeometry(0.1,1.85,10),mat(0xfff3d6));
     tusk.position.set(0,0.42,2.05);tusk.rotation.x=Math.PI/2-0.16;tusk.castShadow=true;body.add(tusk);
@@ -4072,8 +4378,8 @@ function buildDolphin(cfg){
     }
   }
   if(!cfg.tusk){ // narwhals have a low ridge instead of a dorsal fin
-    const dorsal=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.72,8),mat(cfg.body));
-    dorsal.position.set(0,0.72,-0.28);dorsal.scale.z=0.42;dorsal.rotation.x=-0.35;body.add(dorsal);
+    const dorsal=new THREE.Mesh(new THREE.ConeGeometry(cfg.orca?0.34:0.3,cfg.orca?1.25:0.72,8),mat(cfg.body));
+    dorsal.position.set(0,cfg.orca?0.98:0.72,-0.28);dorsal.scale.z=0.36;dorsal.rotation.x=-0.3;body.add(dorsal);
   }else ball(0.3,cfg.body,0,0.55,-0.35,0.5,0.55,1.5,body);
   const eyes=addFace(body,0.38,1.1,0.26,0.09,0.44);
   const flippers=[];
@@ -4093,15 +4399,23 @@ function buildShark(cfg){
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
   ball(0.66,cfg.body,0,0.08,-0.12,0.92,0.85,1.6,body);
   ball(0.5,0xffffff,0,-0.16,0.24,0.85,0.66,1.4,body); // white belly
-  ball(0.48,cfg.body,0,0.22,0.8,0.98,0.88,0.95,body); // head
-  ball(0.34,0xffffff,0,0.02,1.12,1.02,0.66,0.85,body); // grin
-  for(let i=0;i<7;i++){ // friendly teeth
+  ball(0.48,cfg.body,0,0.22,0.8,cfg.whaleshark?1.3:0.98,cfg.whaleshark?0.72:0.88,0.95,body); // head
+  ball(0.34,0xffffff,0,0.02,1.12,cfg.whaleshark?1.45:1.02,0.66,0.85,body); // grin
+  if(cfg.whaleshark){ // whale shark: wide gentle mouth, polka-dot spots, no teeth
+    const mouth=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.045,6,20,Math.PI),mat(0x5b7a92));
+    mouth.position.set(0,0.06,1.44);mouth.rotation.z=Math.PI;mouth.scale.set(1.5,0.8,1);body.add(mouth);
+    [[-0.5,0.5,0.3],[0.52,0.46,0.05],[-0.56,0.34,-0.35],[0.55,0.55,-0.6],[0,0.62,-0.2],
+     [-0.3,0.6,-0.85],[0.32,0.58,-0.95],[-0.58,0.42,-0.8],[0.58,0.36,-0.15],[0.18,0.64,0.42],
+     [-0.2,0.58,0.62],[0.44,0.5,0.55]].forEach(sp=>
+      ball(0.09,0xffffff,sp[0],sp[1],sp[2],0.6,0.7,1,body).castShadow=false);
+    ball(0.13,0xffb7d5,-0.5,0.62,0.85,1,0.85,1,body); // flower by her eye
+  }else for(let i=0;i<7;i++){ // friendly teeth
     const tooth=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.15,6),mat(0xffffff));
     tooth.position.set(-0.27+i*0.09,0.1,1.42-Math.abs(i-3)*0.035);
     tooth.rotation.x=Math.PI;body.add(tooth);
   }
-  const dorsal=new THREE.Mesh(new THREE.ConeGeometry(0.42,1.0,8),mat(cfg.body));
-  dorsal.position.set(0,0.92,-0.3);dorsal.scale.z=0.36;dorsal.rotation.x=-0.3;body.add(dorsal);
+  const dorsal=new THREE.Mesh(new THREE.ConeGeometry(0.42,cfg.whaleshark?0.8:1.0,8),mat(cfg.body));
+  dorsal.position.set(0,cfg.whaleshark?0.8:0.92,-0.3);dorsal.scale.z=0.36;dorsal.rotation.x=-0.3;body.add(dorsal);
   const eyes=addFace(body,0.42,1.16,0.3,0.095,0.5);
   [-1,1].forEach(s=>{for(let i=0;i<3;i++) // gill lines
     box(0.04,0.34,0.05,0x6a8aaa,0.58*s,0.14,0.52-i*0.14,body);});
@@ -4116,7 +4430,7 @@ function buildShark(cfg){
   upper.position.set(0,0.42,-0.82);upper.scale.x=0.32;upper.rotation.x=-0.5;tail.add(upper);
   const lower=new THREE.Mesh(new THREE.ConeGeometry(0.26,0.68,8),mat(cfg.body));
   lower.position.set(0,-0.34,-0.76);lower.scale.x=0.32;lower.rotation.x=Math.PI+0.45;tail.add(lower);
-  ball(0.16,0xffb7d5,0.34,0.78,0.92,1,0.85,1,body); // flower by his fin — a gentle shark
+  if(!cfg.whaleshark)ball(0.16,0xffb7d5,0.34,0.78,0.92,1,0.85,1,body); // flower by his fin — a gentle shark
   return {group:g,body:body,eyes:eyes,ears:[],tail:tail,flippers:flippers,nameY:1.95};
 }
 function buildCrab(cfg){
@@ -4242,6 +4556,13 @@ function buildDeer(cfg){ // reindeer / caribou and the forest deer share a build
   if(cfg.spots)[[-0.6,1.32,-0.5],[0.62,1.18,-0.2],[-0.62,1.02,0.12],[0.58,1.42,-0.78],[0,1.58,-0.35]]
     .forEach(sp=>ball(0.15,0xfff7ec,sp[0],sp[1],sp[2],0.55,0.8,1,body));
   if(cfg.creamNeck)ball(0.52,0xfff4e0,0,1.5,0.5,0.9,1.05,0.85,body); // reindeer cream neck
+  if(cfg.bongo){ // bongo: chestnut coat, white stripes, white leg socks
+    [-1,1].forEach(s=>{for(let i=0;i<4;i++){
+      const stripe=box(0.07,0.95,0.13,0xffffff,0.74*s,1.08,-0.72+i*0.42,body);
+      stripe.rotation.x=0.18;
+    }});
+    ball(0.3,0xffffff,0,1.62,0.98,0.95,0.8,0.7,body); // white cheek marks
+  }
   cyl(0.3,0.4,0.72,cfg.body,0,1.72,0.66,body,12).rotation.x=0.42; // neck
   ball(0.52,cfg.body,0,2.16,0.88,0.92,0.95,0.98,body); // head
   ball(0.32,0xfff0dd,0,1.98,1.32,0.95,0.75,0.82,body); // muzzle
@@ -4251,8 +4572,16 @@ function buildDeer(cfg){ // reindeer / caribou and the forest deer share a build
     const ear=ball(0.3,cfg.body,0.6*s,2.36,0.74,1.35,0.55,0.8,body);
     ear.rotation.z=-0.4*s;ears.push(ear);
     ball(0.18,0xffc7dd,0.62*s,2.34,0.86,1.3,0.42,0.55,body);
+    if(cfg.bongo){ // lyre horns curving back, with pale tips
+      const horn=new THREE.Group();horn.position.set(0.28*s,2.56,0.7);body.add(horn);
+      const h1=cyl(0.05,0.09,0.95,0xe8dcc8,0.1*s,0.42,-0.14,horn,8);
+      h1.rotation.z=-0.22*s;h1.rotation.x=0.34;
+      const h2=cyl(0.03,0.05,0.6,0xfff7ec,0.24*s,0.92,-0.42,horn,8);
+      h2.rotation.z=-0.3*s;h2.rotation.x=0.55;
+    }
     // antlers: a main beam with little branches
     const ant=new THREE.Group();ant.position.set(0.3*s,2.58,0.72);body.add(ant);
+    if(cfg.bongo)ant.visible=false;
     const beam=cyl(0.055,0.085,cfg.bigAntlers?1.25:0.9,0xd8c6a8,0.22*s,0.5,-0.1,ant,8);
     beam.rotation.z=-0.42*s;beam.rotation.x=0.18;
     [[0.08,0.34,0.12,0.62],[0.3,0.68,-0.02,0.55],[0.48,0.98,-0.16,0.45]].forEach(br=>{
@@ -4283,6 +4612,7 @@ function buildOtter(cfg){
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
   ball(0.56,cfg.body,0,0.28,-0.15,0.92,0.72,1.45,body); // sleek body
   ball(0.4,0xffe3c2,0,0.2,0.28,0.82,0.6,1.05,body); // cream belly
+  if(cfg.giant)ball(0.34,0xfff4e0,0,0.42,0.78,0.95,0.85,0.75,body); // giant river otter cream throat
   ball(0.44,cfg.body,0,0.68,0.72,1,0.94,0.95,body); // round head
   ball(0.28,0xffe3c2,0,0.54,1.06,1.05,0.72,0.8,body); // muzzle
   ball(0.09,0x3a2a3f,0,0.66,1.3,1.2,0.8,0.6,body);
@@ -4495,12 +4825,297 @@ function buildChicken(cfg){ // hens — and, with cfg.chick, the cute little pol
   return {group:g,body:body,eyes:eyes,ears:[],tail:tail,flippers:flippers,
     nameY:cfg.chick?2.3:2.45};
 }
+/* ---- her newest friends: farm, arctic, jungle & the reef ---- */
+function buildPig(cfg){ // American mini pig — really, really cute
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.66,cfg.body,0,0.58,-0.08,1.02,0.92,1.12,body);          // round tummy body
+  ball(0.46,0xffe3ef,0,0.46,0.3,0.85,0.78,0.7,body);             // pale belly
+  if(cfg.spot){ball(0.3,cfg.spot,-0.52,0.82,-0.42,0.6,0.85,1,body);
+    ball(0.24,cfg.spot,0.55,0.66,0.08,0.55,0.8,0.95,body);
+    ball(0.2,cfg.spot,0.3,1.28,0.62,0.9,0.8,0.55,body);}          // spots, one over her eye
+  ball(0.54,cfg.body,0,1.02,0.5,1,0.94,0.95,body);               // big round head
+  ball(0.3,0xff9ec6,0,0.9,1.0,1.1,0.82,0.62,body);               // snout
+  [-1,1].forEach(sd=>ball(0.065,0xc95d8e,0.12*sd,0.93,1.26,1,1.25,0.5,body).castShadow=false); // nostrils
+  const smile=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.028,6,14,Math.PI),mat(0xc95d8e));
+  smile.position.set(0,0.72,1.12);smile.rotation.z=Math.PI;body.add(smile);
+  const ears=[];
+  [-1,1].forEach(sd=>{ // floppy ears
+    const ear=new THREE.Group();ear.position.set(0.4*sd,1.46,0.36);body.add(ear);
+    const flap=ball(0.24,cfg.body,0.1*sd,-0.16,0,0.75,1.25,0.5,ear);flap.rotation.z=0.4*sd;
+    ball(0.15,0xffc7dd,0.14*sd,-0.18,0.09,0.65,1.1,0.4,ear).rotation.z=0.4*sd;
+    ears.push(ear);
+    cyl(0.13,0.15,0.42,cfg.body,0.36*sd,0.22,0.42,body,10);       // tiny legs
+    cyl(0.13,0.15,0.42,cfg.body,0.38*sd,0.22,-0.52,body,10);
+    ball(0.15,0xc95d8e,0.36*sd,0.07,0.48,1,0.55,1.25,body);       // hooves
+    ball(0.15,0xc95d8e,0.38*sd,0.07,-0.46,1,0.55,1.25,body);
+  });
+  const eyes=addFace(body,1.16,0.98,0.24,0.1,0.46);
+  ball(0.14,cfg.body,0,1.56,0.52,1.15,0.6,0.9,body);             // hair tuft
+  const tail=new THREE.Group();tail.position.set(0,0.82,-0.78);body.add(tail);
+  const curl=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.05,7,18,4.6),mat(0xff9ec6));
+  curl.position.set(0,0.14,-0.14);curl.rotation.set(0.5,0.3,1.1);tail.add(curl); // curly tail!
+  if(cfg.bow){ball(0.14,0xff6b9d,0.36,1.62,0.6,1.3,0.7,0.6,body);
+    ball(0.14,0xff6b9d,0.6,1.62,0.6,1.3,0.7,0.6,body);
+    ball(0.09,0xffd66e,0.48,1.62,0.66,1,1,1,body);}
+  if(cfg.flower){ball(0.13,0xffffff,-0.44,1.56,0.58,1,0.8,0.7,body);
+    ball(0.08,0xffd66e,-0.44,1.62,0.66,1,0.8,0.7,body);}
+  const collar=new THREE.Mesh(new THREE.TorusGeometry(0.44,0.08,8,20),mat(cfg.collar||0x7ed8c9));
+  collar.position.set(0,0.78,0.52);collar.rotation.x=Math.PI/2-0.32;body.add(collar);
+  ball(0.11,0xffd66e,0,0.48,0.86,1,1,0.6,body);                  // bell
+  return {group:g,body:body,eyes:eyes,ears:ears,tail:tail,nameY:2.25};
+}
+function buildGoat(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.68,cfg.body,0,0.82,-0.08,0.98,0.92,1.18,body);
+  ball(0.46,0xfff7ec,0,0.7,0.3,0.85,0.8,0.7,body);
+  if(cfg.spot){ball(0.3,cfg.spot,-0.55,1.05,-0.4,0.55,0.85,1,body);
+    ball(0.24,cfg.spot,0.56,0.86,0.12,0.55,0.8,0.95,body);}
+  cyl(0.27,0.36,0.6,cfg.body,0,1.42,0.58,body,11).rotation.x=0.45; // neck
+  ball(0.46,cfg.body,0,1.82,0.8,0.92,0.96,0.98,body);             // head
+  ball(0.28,0xfff0dd,0,1.66,1.2,0.92,0.75,0.82,body);             // muzzle
+  ball(0.09,0xc95d8e,0,1.74,1.44,1.2,0.8,0.6,body);
+  const beard=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.42,8),mat(cfg.beard||0xd8cfc4));
+  beard.position.set(0,1.34,1.16);beard.rotation.x=Math.PI;body.add(beard); // little beard
+  const ears=[];
+  [-1,1].forEach(sd=>{
+    const ear=ball(0.26,cfg.body,0.54*sd,1.92,0.66,1.3,0.5,0.75,body);
+    ear.rotation.z=-0.55*sd;ears.push(ear);                        // floppy ears
+    ball(0.15,0xffc7dd,0.58*sd,1.88,0.76,1.25,0.4,0.55,body).rotation.z=-0.55*sd;
+    const horn=new THREE.Group();horn.position.set(0.24*sd,2.22,0.66);body.add(horn);
+    const h1=cyl(0.045,0.08,0.62,0xe8dcc8,0.08*sd,0.26,-0.1,horn,8);
+    h1.rotation.z=-0.3*sd;h1.rotation.x=0.42;
+    const h2=cyl(0.028,0.045,0.42,0xfff7ec,0.2*sd,0.56,-0.34,horn,8);
+    h2.rotation.z=-0.42*sd;h2.rotation.x=0.72;
+    cyl(0.12,0.14,0.78,cfg.body,0.38*sd,0.4,0.46,body,10);
+    cyl(0.12,0.14,0.78,cfg.body,0.4*sd,0.4,-0.64,body,10);
+    ball(0.14,0x6b4a35,0.38*sd,0.07,0.52,1,0.55,1.3,body);
+    ball(0.14,0x6b4a35,0.4*sd,0.07,-0.58,1,0.55,1.3,body);
+  });
+  const eyes=addFace(body,1.94,1.22,0.22,0.095,0.42);
+  ball(0.2,cfg.body,0,2.26,0.86,1.1,0.62,0.9,body);               // forelock tuft
+  const tail=new THREE.Group();tail.position.set(0,1.18,-0.84);body.add(tail);
+  const t1=cyl(0.06,0.09,0.5,cfg.body,0,0.24,-0.08,tail,8);t1.rotation.x=-0.5;
+  ball(0.13,0xfff7ec,0,0.5,-0.22,1,1.15,1,tail);                  // tail tip up!
+  const collar=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.08,8,20),mat(cfg.collar||0xff8fb8));
+  collar.position.set(0,1.4,0.66);collar.rotation.x=Math.PI/2-0.38;body.add(collar);
+  ball(0.14,0xffd66e,0,1.08,0.96,1,1.05,0.85,body);               // bell
+  return {group:g,body:body,eyes:eyes,ears:ears,tail:tail,nameY:3.15};
+}
+function buildErmine(cfg){ // stoat in her white winter coat, black tail tip
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.46,cfg.body,0,0.42,-0.12,0.92,0.82,1.5,body);            // long slim body
+  ball(0.34,0xffffff,0,0.34,0.26,0.85,0.72,1.05,body);
+  ball(0.38,cfg.body,0,0.78,0.62,0.98,0.92,0.98,body);            // head
+  ball(0.24,0xfff7ec,0,0.66,0.94,1,0.75,0.82,body);               // muzzle
+  ball(0.075,0xff8fb8,0,0.74,1.14,1.2,0.8,0.6,body);
+  const ears=[];
+  [-1,1].forEach(sd=>{
+    const ear=ball(0.15,cfg.body,0.3*sd,1.1,0.5,1,1,0.6,body);ears.push(ear);
+    ball(0.085,0xffc7dd,0.3*sd,1.1,0.6,1,1,0.45,body);
+    ball(0.13,cfg.body,0.28*sd,0.11,0.42,0.9,0.5,1.35,body);      // tiny feet
+    ball(0.13,cfg.body,0.3*sd,0.11,-0.52,0.9,0.5,1.3,body);
+  });
+  const eyes=addFace(body,0.88,0.94,0.18,0.09,0.36);
+  const tail=new THREE.Group();tail.position.set(0,0.5,-0.78);body.add(tail);
+  const t1=ball(0.17,cfg.body,0,0.06,-0.34,0.85,0.85,1.9,tail);t1.rotation.x=0.24;
+  ball(0.15,0x3a2a3f,0,0.2,-0.78,0.9,0.95,1.25,tail);             // the black tip!
+  ball(0.11,0xff8fb8,0.3,1.24,0.62,1.25,0.65,0.55,body);          // bow
+  ball(0.11,0xff8fb8,0.5,1.24,0.62,1.25,0.65,0.55,body);
+  return {group:g,body:body,eyes:eyes,ears:ears,tail:tail,nameY:1.85};
+}
+function buildGorilla(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.85,cfg.body,0,0.92,-0.08,1.08,1.0,1.02,body);            // big round body
+  ball(0.58,0x6a6a78,0,0.98,0.42,0.95,0.92,0.68,body);            // silver chest
+  ball(0.56,cfg.body,0,1.98,0.34,1,0.96,0.95,body);               // head
+  ball(0.42,0x8a7a72,0,1.82,0.74,1.02,0.82,0.72,body);            // muzzle
+  ball(0.4,0x4a4a56,0,2.22,0.62,1.1,0.55,0.7,body);               // brow ridge
+  [-1,1].forEach(sd=>ball(0.06,0x3a2a3f,0.13*sd,1.9,1.08,1,0.85,0.5,body).castShadow=false);
+  const smile=new THREE.Mesh(new THREE.TorusGeometry(0.14,0.03,6,14,Math.PI),mat(0x5b4360));
+  smile.position.set(0,1.72,1.06);smile.rotation.z=Math.PI;body.add(smile);
+  const ears=[];
+  [-1,1].forEach(sd=>{
+    const ear=ball(0.2,cfg.body,0.56*sd,2.06,0.26,0.6,1,0.9,body);ears.push(ear);
+    ball(0.12,0x8a7a72,0.62*sd,2.06,0.32,0.45,0.85,0.75,body);
+    const arm=cyl(0.2,0.17,1.25,cfg.body,0.86*sd,0.92,0.3,body,11); // long arms
+    arm.rotation.z=0.34*sd;arm.rotation.x=-0.14;
+    ball(0.24,0x6a6a78,1.08*sd,0.34,0.42,1,0.82,1.15,body);       // knuckle hands
+    ball(0.3,cfg.body,0.52*sd,0.24,0.62,0.95,0.62,1.45,body);     // feet
+  });
+  const eyes=addFace(body,2.08,0.86,0.22,0.095,0.44);
+  ball(0.22,0x35b06a,0.34,2.56,0.4,1.35,0.45,0.8,body).rotation.z=-0.5; // leaf hat
+  ball(0.16,0xffd66e,-0.5,0.62,0.86,1,1.15,1,body);               // banana snack
+  ball(0.12,0xffe27a,-0.42,0.86,0.9,0.8,1.2,0.8,body).rotation.z=-0.5;
+  return {group:g,body:body,eyes:eyes,ears:ears,nameY:3.35};
+}
+function buildReefFish(cfg){ // mandarinfish, Moorish idol, blue tang, betta
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  const pat=cfg.pattern;
+  ball(0.46,cfg.body,0,0.1,0,0.66,pat==="idol"?1.12:0.98,pat==="betta"?1.15:1.32,body);
+  if(pat==="mandarin"){ // swirly orange, blue and green patterns
+    [[-0.28,0.34,0.3],[0.28,0.3,0.12],[-0.29,0.02,-0.14],[0.29,0.42,-0.3],[0,0.52,0.05]]
+      .forEach(sp=>ball(0.17,0xff8a3c,sp[0],sp[1],sp[2],0.5,0.85,1.05,body));
+    [[-0.29,0.18,0.42],[0.29,0.12,-0.42],[-0.28,0.46,-0.42],[0.28,-0.06,0.3]]
+      .forEach(sp=>ball(0.12,0x35d0c9,sp[0],sp[1],sp[2],0.5,0.8,1,body));
+    ball(0.2,0xffd66e,0,0.56,-0.28,0.55,0.7,1,body);
+  }else if(pat==="idol"){ // black, white and sunny yellow bands
+    ball(0.47,0x2b2b38,0,0.12,0.3,0.68,1.14,0.34,body);
+    ball(0.47,0xffd66e,0,0.1,-0.34,0.68,1.1,0.3,body);
+    ball(0.3,0xffffff,0,0.06,0.62,0.72,0.9,0.9,body);             // pointy snout
+    ball(0.09,0xffd66e,0,0.02,0.92,1,0.8,0.7,body);
+    const streamer=cyl(0.02,0.045,1.15,0xffffff,0,0.95,-0.34,body,6); // long dorsal streamer
+    streamer.rotation.x=0.62;
+  }else if(pat==="tang"){ // royal blue, black palette marking, yellow tail
+    [-1,1].forEach(sd=>{
+      const mark=ball(0.3,0x1e2a6b,0.27*sd,0.3,-0.05,0.42,0.75,1.65,body);
+      mark.rotation.x=0.16;
+    });
+    ball(0.2,0x7ec8f7,0,-0.22,0.28,0.7,0.7,1.1,body);             // pale belly
+  }else if(pat==="betta"){ // flowing silk fins
+    ball(0.3,0x7a4ae8,0,0.3,0.24,0.6,0.85,1,body);
+    ball(0.24,0x2ec4d8,-0.26,0.16,-0.2,0.45,0.8,1.05,body);
+    ball(0.24,0x2ec4d8,0.26,0.16,-0.2,0.45,0.8,1.05,body);
+    const skirt=ball(0.34,cfg.fin||0xe85ab8,0,-0.34,-0.18,0.4,1.15,1.5,body);
+    skirt.material=mat(cfg.fin||0xe85ab8,{transparent:true,opacity:0.9,side:THREE.DoubleSide});
+    const crown=ball(0.3,cfg.fin||0xe85ab8,0,0.58,-0.2,0.36,0.95,1.4,body);
+    crown.material=skirt.material;
+  }
+  const tail=new THREE.Group();tail.position.set(0,0.1,-0.56);body.add(tail);
+  const tailCol=pat==="tang"?0xffd66e:(cfg.fin||cfg.body);
+  const tf=ball(0.32,tailCol,0,0,-0.3,0.26,pat==="betta"?1.5:1.05,pat==="betta"?1.35:0.9,tail);
+  if(pat==="betta"){tf.material=mat(tailCol,{transparent:true,opacity:0.9,side:THREE.DoubleSide});
+    ball(0.24,0x7a4ae8,0,-0.18,-0.62,0.2,1.2,1.1,tail).material=tf.material;}
+  const flippers=[];
+  [-1,1].forEach(sd=>{
+    const fin=ball(0.2,cfg.fin||cfg.body,0.34*sd,-0.04,0.06,1.15,0.72,0.45,body);
+    fin.rotation.z=0.5*sd;flippers.push(fin);
+    ball(0.08,0x3a2a3f,0.19*sd,0.3,0.48,1,1.15,0.6,body).castShadow=false;
+    ball(0.03,0xffffff,0.21*sd,0.36,0.54,1,1,0.5,body).castShadow=false;
+    const b=ball(0.095,0xffa8c8,0.28*sd,0.1,0.4,1,0.62,0.55,body);b.castShadow=false;
+  });
+  if(pat!=="idol")ball(0.085,0xff8fb8,0,0.04,0.64,1,0.85,0.6,body); // kissy lips
+  if(pat!=="betta"&&pat!=="idol")ball(0.24,cfg.fin||cfg.body,0,0.56,-0.12,0.28,0.7,1.2,body); // dorsal
+  return {group:g,body:body,eyes:[],ears:[],tail:tail,flippers:flippers,nameY:1.35};
+}
+function buildSeahorse(cfg){
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.4,cfg.body,0,0.32,0.02,0.82,1.25,0.95,body);             // upright belly
+  ball(0.3,0xfff3d6,0,0.26,0.26,0.78,1.1,0.68,body);              // pale tummy
+  [0.62,0.36,0.1].forEach(y=>{                                     // belly rings
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(0.32,0.04,6,20),mat(cfg.ring||0xffd66e));
+    ring.rotation.x=Math.PI/2;ring.position.set(0,y,0.05);ring.scale.set(0.85,0.95,1);body.add(ring);
+  });
+  ball(0.34,cfg.body,0,1.02,0.18,0.9,0.92,0.95,body);             // head
+  const snout=cyl(0.07,0.1,0.44,cfg.body,0,0.98,0.58,body,10);    // tube snout
+  snout.rotation.x=Math.PI/2;
+  ball(0.075,0xff8fb8,0,0.98,0.82,1,0.9,0.7,body);
+  for(let i=0;i<5;i++){                                            // coronet crown
+    const spike=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.24,7),mat(cfg.ring||0xffd66e));
+    const a=(i/5-0.4)*1.7;
+    spike.position.set(Math.sin(a)*0.2,1.36+Math.cos(a)*0.06,0.14+Math.cos(a)*0.1);
+    spike.rotation.z=-Math.sin(a)*0.5;body.add(spike);
+  }
+  const eyes=addFace(body,1.1,0.46,0.17,0.085,0.32);
+  const flippers=[];                                               // fluttery back fin
+  const backFin=ball(0.26,cfg.fin||0xffb7d5,0,0.52,-0.4,0.22,1.1,0.85,body);
+  backFin.material=mat(cfg.fin||0xffb7d5,{transparent:true,opacity:0.85,side:THREE.DoubleSide});
+  flippers.push(backFin);
+  [-1,1].forEach(sd=>{
+    const fin=ball(0.16,cfg.fin||0xffb7d5,0.3*sd,0.72,0.08,1.1,0.65,0.4,body);
+    fin.rotation.z=0.55*sd;flippers.push(fin);
+  });
+  const tail=new THREE.Group();tail.position.set(0,-0.14,-0.08);body.add(tail);
+  const curl=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.11,9,20,4.4),mat(cfg.body));
+  curl.position.set(0,-0.3,0.1);curl.rotation.set(0.3,Math.PI/2,2.2);tail.add(curl); // curled tail
+  ball(0.09,0xffd66e,0.26,1.3,0.36,1,1,1,body);                   // star clip
+  return {group:g,body:body,eyes:eyes,ears:[],tail:tail,flippers:flippers,nameY:2.05};
+}
+function buildUrchin(cfg){ // sea urchin: a spiky ball with a sweet face
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.5,cfg.body,0,0.42,0,1,0.92,1,body);
+  for(let i=0;i<26;i++){ // spines all over (but not through her face)
+    const a=i/26*Math.PI*2,tilt=0.5+((i*7)%5)*0.24;
+    const sx=Math.cos(a)*Math.sin(tilt),sz=Math.sin(a)*Math.sin(tilt),sy=Math.cos(tilt);
+    if(sz>0.45&&sy>-0.1&&sy<0.75)continue;
+    const spine=new THREE.Mesh(new THREE.ConeGeometry(0.055,0.52,6),mat(cfg.spine||cfg.body));
+    spine.position.set(sx*0.58,0.42+sy*0.52,sz*0.58);
+    spine.rotation.set(sz*1.25,0,-sx*1.25);body.add(spine);
+    ball(0.045,0xffffff,sx*0.82,0.42+sy*0.76,sz*0.82,1,1,1,body).castShadow=false;
+  }
+  ball(0.34,0xfff3d6,0,0.4,0.34,0.95,0.85,0.62,body);             // face patch
+  const eyes=addFace(body,0.52,0.6,0.16,0.085,0.32);
+  ball(0.065,0xff8fb8,0,0.34,0.66,1.15,0.8,0.6,body);
+  ball(0.13,0xffd66e,0.28,0.92,0.18,1,0.85,1,body);               // tiny shell hat
+  ball(0.08,0xff8fb8,0.28,1.02,0.2,1,0.75,1,body);
+  return {group:g,body:body,eyes:eyes,ears:[],nameY:1.7};
+}
+function buildBlueWhale(cfg){ // the biggest, gentlest friend of all
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.72,cfg.body,0,0.1,-0.3,0.92,0.82,2.15,body);             // long body
+  ball(0.55,0xd8ecf7,0,-0.18,0.35,0.85,0.62,1.7,body);            // pale belly
+  ball(0.52,cfg.body,0,0.16,1.18,1.12,0.72,1.05,body);            // broad flat head
+  ball(0.4,0xd8ecf7,0,-0.06,1.42,1.1,0.55,0.85,body);             // chin
+  for(let i=0;i<4;i++){                                            // throat pleats
+    const pleat=new THREE.Mesh(new THREE.TorusGeometry(0.42-i*0.03,0.028,6,20),mat(0xa8c8e8));
+    pleat.position.set(0,-0.08,1.05-i*0.3);pleat.scale.set(1.05,0.82,1);body.add(pleat);
+  }
+  [[-0.58,0.42,0.2],[0.6,0.36,-0.5],[-0.55,0.3,-1.1],[0.5,0.48,0.7],[0,0.66,-0.4]]
+    .forEach(sp=>ball(0.13,0xa8c8e8,sp[0],sp[1],sp[2],0.55,0.7,1.1,body).castShadow=false); // mottles
+  const smile=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.04,6,20,Math.PI),mat(0x5b7a92));
+  smile.position.set(0,0.02,1.78);smile.rotation.z=Math.PI;smile.scale.set(1.45,0.75,1);body.add(smile);
+  const eyes=addFace(body,0.34,1.56,0.42,0.085,0.66);
+  const dorsal=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.42,8),mat(cfg.body));
+  dorsal.position.set(0,0.62,-1.55);dorsal.scale.z=0.4;dorsal.rotation.x=-0.45;body.add(dorsal);
+  const flippers=[];
+  [-1,1].forEach(sd=>{
+    const flip=ball(0.42,cfg.body,0.78*sd,-0.28,0.62,1.55,0.22,0.72,body);
+    flip.rotation.z=0.42*sd;flip.rotation.y=0.3*sd;flippers.push(flip);
+  });
+  const tail=new THREE.Group();tail.position.set(0,0.12,-1.78);body.add(tail);
+  ball(0.34,cfg.body,0,0,-0.34,0.72,0.55,1.25,tail);
+  [-1,1].forEach(sd=>{
+    const fluke=ball(0.44,cfg.body,0.52*sd,0.02,-0.92,1.5,0.18,0.85,tail);
+    fluke.rotation.y=0.52*sd;
+  });
+  ball(0.15,0xffb7d5,0.52,0.66,1.3,1,0.85,1,body);                // flower by her eye
+  ball(0.09,0xffe27a,0.52,0.74,1.36,1,0.8,1,body);
+  return {group:g,body:body,eyes:eyes,ears:[],tail:tail,flippers:flippers,nameY:1.9};
+}
+function buildMorpho(cfg){ // blue morpho butterfly, wings like blue silk
+  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  ball(0.2,0x3a2a4a,0,0.32,0,0.85,0.85,1.7,body);                 // fuzzy body
+  ball(0.24,0x3a2a4a,0,0.42,0.42,1,0.95,0.95,body);               // head
+  const eyes=addFace(body,0.5,0.62,0.12,0.07,0.24);
+  ball(0.05,0xff8fb8,0,0.36,0.66,1.15,0.8,0.6,body);
+  [-1,1].forEach(sd=>{ // antennae with sparkly tips
+    const ant=cyl(0.016,0.022,0.52,0x3a2a4a,0.14*sd,0.78,0.5,body,5);
+    ant.rotation.z=-0.42*sd;ant.rotation.x=-0.3;ant.castShadow=false;
+    ball(0.055,0x7ec8f7,0.26*sd,1.02,0.58,1,1,1,body).castShadow=false;
+  });
+  const flippers=[]; // wings (flap via the flipper animation)
+  [-1,1].forEach(sd=>{
+    const pivot=new THREE.Group();pivot.position.set(0.1*sd,0.44,0.05);body.add(pivot);
+    const upper=ball(0.62,0x2a7ae8,0.62*sd,0.1,0.28,1.35,0.1,1.05,pivot);
+    upper.material=mat(0x2a7ae8,{emissive:0x1a5ac9,emissiveIntensity:0.55,side:THREE.DoubleSide,roughness:0.4});
+    const shine=ball(0.44,0x6fd3f2,0.58*sd,0.16,0.3,1.25,0.08,0.9,pivot);
+    shine.material=mat(0x6fd3f2,{emissive:0x4ab8e8,emissiveIntensity:0.7,side:THREE.DoubleSide,roughness:0.35});
+    const lower=ball(0.5,0x1e5ac9,0.52*sd,0.06,-0.42,1.2,0.1,1.0,pivot);
+    lower.material=upper.material;
+    ball(0.13,0xffffff,1.18*sd,0.14,0.62,1,0.35,1,pivot).castShadow=false; // wing spots
+    ball(0.1,0xffffff,1.02*sd,0.12,-0.72,1,0.35,1,pivot).castShadow=false;
+    pivot.rotation.z=0.24*sd;
+    flippers.push(pivot);
+  });
+  return {group:g,body:body,eyes:eyes,ears:[],flippers:flippers,nameY:1.55};
+}
 const BUILDERS={bunny:buildBunny,puppy:buildPuppy,kitty:buildKitty,capybara:buildCapybara,cow:buildCow,koi:buildKoi,turtle:buildTurtle,hamster:buildHamster,hedgehog:buildHedgehog,frog:buildFrog,duck:buildDuck,fawn:buildFawn,owl:buildOwl,panda:buildPanda,alpaca:buildAlpaca,
  tiger:buildTiger,croc:buildCroc,monkey:buildMonkey,parrot:buildParrot,toucan:buildToucan,sloth:buildSloth,elephant:buildElephant,
  fox:buildFox,polarbear:buildPolarBear,penguin:buildPenguin,seal:buildSeal,
  dolphin:buildDolphin,shark:buildShark,crab:buildCrab,seagull:buildSeagull,octopus:buildOctopus,clownfish:buildClownfish,
  wolf:buildWolf,deer:buildDeer,otter:buildOtter,jellyfish:buildJellyfish,seastar:buildSeaStar,stingray:buildStingray,
- bear:buildPolarBear,squirrel:buildSquirrel,horse:buildHorse,chicken:buildChicken,chick:buildChicken};
+ bear:buildPolarBear,squirrel:buildSquirrel,horse:buildHorse,chicken:buildChicken,chick:buildChicken,
+ pig:buildPig,goat:buildGoat,ermine:buildErmine,gorilla:buildGorilla,reeffish:buildReefFish,
+ seahorse:buildSeahorse,urchin:buildUrchin,bluewhale:buildBlueWhale,morpho:buildMorpho};
 
 /* ================= animal roster ================= */
 const DEFS=[
@@ -4603,7 +5218,51 @@ const DEFS=[
  {id:"chocolate",name:"Chocolate",species:"Cow",emoji:"🐮",kind:"cow",loc:"farm",scale:1.1,cfg:{body:0x8a5a3b,spot:0xffffff,tuft:0x5b3826,muzzle:0xffc7dd,collar:0xffd66e,spots:[[-0.82,1.28,-0.25,0.4],[0.85,0.92,0.3,0.35],[-0.8,0.82,0.48,0.29]]},pos:[10,-10],food:"🌽",foodName:"sweet corn",pitch:420,unlock:0,tag:"#c99a68",speed:1.1},
  {id:"estrella",name:"Estrella",species:"Horse",emoji:"🐴",kind:"horse",loc:"farm",scale:1.12,rideable:true,cfg:{body:0xb98a5a,mane:0x6b4230,blanket:0xff8fb8,muzzle:0xffe3c2},pos:[18,10],food:"🍎",foodName:"a shiny apple",pitch:640,unlock:0,tag:"#ff8fb8",speed:1.6},
  {id:"canela",name:"Canela",species:"Horse",emoji:"🐴",kind:"horse",loc:"farm",scale:1.08,rideable:true,cfg:{body:0x9a5a3b,mane:0x3a2a24,blanket:0x63b06a,muzzle:0xd9a86c,patch:0xffffff},pos:[29,16],food:"🥕",foodName:"a crunchy carrot",pitch:600,unlock:0,tag:"#63b06a",speed:1.6},
- {id:"trueno",name:"Trueno",species:"Horse",emoji:"🐴",kind:"horse",loc:"farm",scale:1.14,rideable:true,cfg:{body:0xf2ece2,mane:0xc9aef2,blanket:0xa78bfa,muzzle:0xffc7dd,patch:0xd8c6f7,sock:0xffc7dd},pos:[13,19],food:"🍏",foodName:"a crisp green apple",pitch:680,unlock:0,tag:"#c9aef2",speed:1.6}
+ {id:"trueno",name:"Trueno",species:"Horse",emoji:"🐴",kind:"horse",loc:"farm",scale:1.14,rideable:true,cfg:{body:0xf2ece2,mane:0xc9aef2,blanket:0xa78bfa,muzzle:0xffc7dd,patch:0xd8c6f7,sock:0xffc7dd},pos:[13,19],food:"🍏",foodName:"a crisp green apple",pitch:680,unlock:0,tag:"#c9aef2",speed:1.6},
+ /* 🚜 her farm list: really cute mini pigs, llamas, farm dogs, goats, ducks on the pond */
+ {id:"petal",name:"Petal",species:"American Mini Pig",emoji:"🐷",kind:"pig",loc:"farm",scale:0.82,cfg:{body:0xffc7dd,bow:true,collar:0xff8fb8},pos:[-15,-15],food:"🍓",foodName:"a sweet strawberry",pitch:1180,unlock:0,tag:"#ff8fb8",speed:1.7},
+ {id:"truffle",name:"Truffle",species:"American Mini Pig",emoji:"🐷",kind:"pig",loc:"farm",scale:0.78,cfg:{body:0xffe3ef,spot:0x8a6d92,flower:true,collar:0x7ed8c9},pos:[-11,-20],food:"🍎",foodName:"a shiny apple",pitch:1120,unlock:0,tag:"#c3a6f5",speed:1.7},
+ {id:"andina",name:"Andina",species:"Llama",emoji:"🦙",kind:"alpaca",loc:"farm",scale:1.12,cfg:{body:0xe8d8c8,face:0xfff4e0,llama:true},pos:[-38,-16],food:"🥕",foodName:"a crunchy carrot",pitch:660,unlock:0,tag:"#e8b7d5",speed:1.5},
+ {id:"pacha",name:"Pacha",species:"Llama",emoji:"🦙",kind:"alpaca",loc:"farm",scale:1.08,cfg:{body:0xb98a5a,face:0xffe3c2,llama:true},pos:[-33,-26],food:"🌽",foodName:"sweet corn",pitch:620,unlock:0,tag:"#d9a86c",speed:1.5},
+ {id:"rusty",name:"Rusty",species:"Farm Dog",emoji:"🐕",kind:"puppy",loc:"farm",scale:1.18,cfg:{body:0xc9743a,patch:0xffffff,ears:0x8a5a3b,collar:0xe83a4a,bandana:0xe83a4a},pos:[9,-15],food:"🦴",foodName:"a yummy bone",pitch:560,unlock:0,tag:"#ffab7a",speed:2.2},
+ {id:"maple",name:"Maple",species:"Farm Dog",emoji:"🐕",kind:"puppy",loc:"farm",scale:1.12,cfg:{body:0xf2e3c8,patch:0xb98a5a,ears:0xa9744f,collar:0x2ec4b6,bandana:0x2ec4b6},pos:[17,-20],food:"🍪",foodName:"a doggy cookie",pitch:600,unlock:0,tag:"#7ed8c9",speed:2.2},
+ {id:"bramble",name:"Bramble",species:"Goat",emoji:"🐐",kind:"goat",loc:"farm",scale:1.0,cfg:{body:0xffffff,spot:0xb98a5a,beard:0xd8cfc4,collar:0xff8fb8},pos:[-14,-21],food:"🥬",foodName:"a leafy lettuce",pitch:840,unlock:0,tag:"#ffb7d5",speed:1.9},
+ {id:"juniper",name:"Juniper",species:"Goat",emoji:"🐐",kind:"goat",loc:"farm",scale:0.94,cfg:{body:0xd8cfc4,spot:0x6b4a35,beard:0xffffff,collar:0x63b06a},pos:[16,-21],food:"🍏",foodName:"a crisp green apple",pitch:880,unlock:0,tag:"#a9e8bc",speed:1.9},
+ {id:"pato",name:"Pato",species:"Mallard Duck",emoji:"🦆",kind:"duck",loc:"farm",scale:1.02,cfg:{body:0xb9c4cc,head:0x1e9e6a,wing:0x8aa8bc,chest:0x9a5a3b,ring:true},swim:{x:-2,z:-7,rx:6.4,rz:4.2,y:0.14},food:"🌽",foodName:"sweet corn bits",pitch:980,unlock:0,tag:"#63cf9a"},
+ {id:"perla",name:"Perla",species:"Duck",emoji:"🦆",kind:"duck",loc:"farm",scale:0.98,cfg:{body:0xffffff,wing:0xf2e3c8},swim:{x:-2,z:-7,rx:6.4,rz:4.2,y:0.14},food:"🍞",foodName:"soft bread crumbs",pitch:1060,unlock:0,tag:"#ffd9a8"},
+ {id:"limoncito",name:"Limoncito",species:"Duckling",emoji:"🐥",kind:"duck",loc:"farm",scale:0.66,cfg:{body:0xffe27a,wing:0xffd66e},swim:{x:-2,z:-7,rx:5.6,rz:3.8,y:0.14},food:"🍓",foodName:"a tiny strawberry",pitch:1380,unlock:0,tag:"#ffe27a"},
+ /* ❄️ her arctic list: tundra swan, puffin, sea otter, orca, ermine, lynx, arctic fox */
+ {id:"aurora",name:"Aurora",species:"Tundra Swan",emoji:"🦢",kind:"duck",loc:"arctic",scale:1.18,cfg:{body:0xffffff,wing:0xf2f7fa,swan:true},swim:{x:-28,z:10,rx:5.8,rz:3.9,y:0.16},food:"🥬",foodName:"a leafy lettuce",pitch:920,unlock:0,tag:"#a8ddf7"},
+ {id:"faro",name:"Faro",species:"Atlantic Puffin",emoji:"🐦",kind:"penguin",loc:"arctic",scale:0.8,cfg:{body:0x2b2b38,puffin:true},pos:[-15,31],food:"🐟",foodName:"a tiny fish",pitch:1240,unlock:0,tag:"#ffab7a",speed:1.6},
+ {id:"kelp",name:"Kelp",species:"Sea Otter",emoji:"🦦",kind:"otter",loc:"arctic",scale:0.98,cfg:{body:0x8a5a3b},swim:{x:-28,z:10,rx:6.2,rz:4.1,y:0.12},food:"🦪",foodName:"a crunchy clam",pitch:1040,unlock:0,tag:"#c99a68"},
+ {id:"noche",name:"Noche",species:"Orca (Killer Whale)",emoji:"🐬",kind:"dolphin",loc:"arctic",scale:1.38,cfg:{body:0x2b2b38,belly:0xffffff,orca:true},swim:{x:-28,z:10,rx:6.6,rz:4.3,y:0.1},food:"🐟",foodName:"a chilly fish",pitch:520,unlock:0,tag:"#8aa8c4",noLeap:true,visitR:4.6},
+ {id:"mota",name:"Mota",species:"Ermine (Stoat)",emoji:"🐭",kind:"ermine",loc:"arctic",scale:0.92,cfg:{body:0xffffff},pos:[9,-19],food:"🫐",foodName:"frosty berries",pitch:1320,unlock:0,tag:"#ffffff",speed:2.5},
+ {id:"lince",name:"Lince",species:"Canada Lynx",emoji:"🐱",kind:"kitty",loc:"arctic",scale:1.22,cfg:{body:0xc9b8a8,stripes:0x8a6d5a,tip:0x3a2a3f,collar:0x7ec8f7,lynx:true},pos:[-5,-35],food:"🍖",foodName:"a tasty arctic snack",pitch:640,unlock:0,tag:"#d8c6a8",speed:2.0},
+ {id:"artica",name:"Ártica",species:"Arctic Fox",emoji:"🦊",kind:"fox",loc:"arctic",scale:0.96,cfg:{body:0xf7ead8,earTip:0x8a6d5a},pos:[39,-17],food:"🫐",foodName:"frosty berries",pitch:1020,unlock:0,tag:"#ffe3c2",speed:2.2},
+ /* 🌲 forest pond: Gin Rin + butterfly koi */
+ {id:"diamante",name:"Diamante",species:"Gin Rin Koi (Sparkling Diamond Scales)",emoji:"✨",kind:"koi",cfg:{body:0xfff7ec,spot:0xff8a3c,fin:0xffd9a8,ginrin:true,spots:[[0.06,0.18,0.2],[-0.09,-0.28,0.17]]},pond:true,food:"✨",foodName:"sparkly fish flakes",pitch:1260,unlock:0,tag:"#ffd66e"},
+ {id:"mariposa",name:"Mariposa",species:"Butterfly Koi (Longfin Dragon)",emoji:"🎏",kind:"koi",cfg:{body:0xffffff,spot:0xff6b9d,fin:0xffb7d5,butterfly:true,spots:[[0.05,0.1,0.19],[-0.08,-0.32,0.15]]},pond:true,food:"✨",foodName:"sparkly fish flakes",pitch:1180,unlock:0,tag:"#ff8fb8"},
+ /* 🌴 her jungle list: giant river otter, red panda, bongo, blue morpho, sloth, jaguar, gorilla */
+ {id:"rio",name:"Río",species:"Giant River Otter",emoji:"🦦",kind:"otter",loc:"jungle",scale:1.32,cfg:{body:0x6b4230,giant:true},swim:{x:24,z:12,rx:11,rz:7,y:0.12},food:"🐟",foodName:"a splashy river fish",pitch:760,unlock:0,tag:"#d9a86c"},
+ {id:"mora",name:"Mora",species:"Red Panda",emoji:"🦝",kind:"panda",loc:"jungle",scale:0.94,cfg:{red:true},pos:[-27,33],food:"🎋",foodName:"crunchy bamboo",pitch:940,unlock:0,tag:"#ffab7a",speed:1.7},
+ {id:"tambor",name:"Tambor",species:"Bongo",emoji:"🦌",kind:"deer",loc:"jungle",scale:1.06,cfg:{body:0xa8542e,bongo:true},pos:[-37,-5],food:"🍃",foodName:"soft jungle leaves",pitch:580,unlock:0,tag:"#ffab7a",speed:1.8},
+ {id:"azulina",name:"Azulina",species:"Blue Morpho Butterfly",emoji:"🦋",kind:"morpho",loc:"jungle",scale:1.05,cfg:{},pos:[-6,29],food:"🌺",foodName:"sweet flower nectar",pitch:1480,unlock:0,tag:"#6fd3f2",speed:1.6,fly:true},
+ {id:"perezosa",name:"Perezosa",species:"Baby Sloth",emoji:"🦥",kind:"sloth",loc:"jungle",scale:0.78,cfg:{body:0xbfa07a,bow:true},pos:[29,-25],food:"🍃",foodName:"soft jungle leaves",pitch:720,unlock:0,tag:"#e8d3a8",speed:0.55},
+ {id:"onza",name:"Onza",species:"Jaguar",emoji:"🐆",kind:"tiger",loc:"jungle",scale:1.14,cfg:{body:0xe8a83c,jaguar:true},pos:[11,-35],food:"🍖",foodName:"a tasty jungle snack",pitch:500,unlock:0,tag:"#f2b84a",speed:1.9},
+ {id:"monte",name:"Monte",species:"Gorilla",emoji:"🦍",kind:"gorilla",loc:"jungle",scale:1.12,cfg:{body:0x3f3f4a},pos:[-15,-29],food:"🍌",foodName:"a bunch of bananas",pitch:420,unlock:0,tag:"#a8b8c8",speed:1.35},
+ /* 🤿 the coral reef: dive underwater to find these little friends */
+ {id:"mandarina",name:"Mandarina",species:"Mandarinfish",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.92,cfg:{body:0x2a6ae8,fin:0xff8a3c,pattern:"mandarin"},swim:{x:-16,z:-26,rx:17,rz:9.5,y:-2.7},food:"✨",foodName:"sparkly plankton",pitch:1400,unlock:0,tag:"#ffab4a",under:true,swimSpeed:0.8},
+ {id:"reina",name:"Reina",species:"Moorish Idol",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.98,cfg:{body:0xffffff,fin:0xffd66e,pattern:"idol"},swim:{x:14,z:-30,rx:19,rz:10.5,y:-2.5},food:"✨",foodName:"sparkly plankton",pitch:1340,unlock:0,tag:"#ffd66e",under:true,swimSpeed:0.85},
+ {id:"caballito",name:"Caballito",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.95,cfg:{body:0xffd66e,ring:0xffab4a,fin:0xffb7d5},swim:{x:-26,z:-18,rx:11,rz:6.5,y:-3.3},food:"✨",foodName:"tiny sparkly shrimp",pitch:1440,unlock:0,tag:"#ffd66e",under:true,swimSpeed:0.42},
+ {id:"sirena",name:"Sirena",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.88,cfg:{body:0xff9ec6,ring:0xc9aef2,fin:0x9ad8f2},swim:{x:24,z:-16,rx:12,rz:7,y:-3.35},food:"✨",foodName:"tiny sparkly shrimp",pitch:1500,unlock:0,tag:"#ff9ec6",under:true,swimSpeed:0.42},
+ {id:"erizo",name:"Erizo",species:"Sea Urchin",emoji:"🦔",kind:"urchin",loc:"beach",scale:0.95,cfg:{body:0x6a4a9e,spine:0x4a3480},swim:{x:-8,z:-38,rx:15,rz:8.5,y:-4.32},food:"🥬",foodName:"a seaweed snack",pitch:1160,unlock:0,tag:"#c9aef2",under:true,swimSpeed:0.14},
+ {id:"puas",name:"Púas",species:"Sea Urchin",emoji:"🦔",kind:"urchin",loc:"beach",scale:0.85,cfg:{body:0xe85a7a,spine:0xb83a5a},swim:{x:30,z:-42,rx:14,rz:8,y:-4.32},food:"🥬",foodName:"a seaweed snack",pitch:1220,unlock:0,tag:"#ff8fa8",under:true,swimSpeed:0.14},
+ {id:"payaso",name:"Payaso",species:"Clownfish",emoji:"🐠",kind:"clownfish",loc:"beach",scale:0.92,cfg:{body:0xff8a3c},swim:{x:20,z:-15,rx:12,rz:7,y:-2.95},food:"✨",foodName:"sparkly fish flakes",pitch:1420,unlock:0,tag:"#ffab4a",under:true,swimSpeed:0.8},
+ {id:"seda",name:"Seda",species:"Betta Fish",emoji:"🐟",kind:"reeffish",loc:"beach",scale:1.0,cfg:{body:0xc93a9e,fin:0xe85ab8,pattern:"betta"},swim:{x:-32,z:-34,rx:14,rz:8.5,y:-2.4},food:"✨",foodName:"sparkly fish flakes",pitch:1360,unlock:0,tag:"#ff8fd8",under:true,swimSpeed:0.7},
+ {id:"cielo",name:"Cielo",species:"Blue Tang",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.98,cfg:{body:0x2a6ae8,fin:0x2a6ae8,pattern:"tang"},swim:{x:26,z:-40,rx:19,rz:9.5,y:-2.6},food:"🥬",foodName:"a seaweed snack",pitch:1300,unlock:0,tag:"#6fb8f2",under:true,swimSpeed:0.9},
+ /* 🐋 the gentle giants: swim in the ocean a little while and they'll show up */
+ {id:"lunares",name:"Lunares",species:"Whale Shark",emoji:"🦈",kind:"shark",loc:"beach",scale:2.55,cfg:{body:0x7a9ab8,whaleshark:true},swim:{x:0,z:-32,rx:40,rz:18,y:-2.65},food:"✨",foodName:"a cloud of sparkly plankton",pitch:460,unlock:0,tag:"#a8c8e8",under:true,later:true,swimSpeed:0.95,visitR:7.5,labelScale:1.9},
+ {id:"oceano",name:"Océano",species:"Blue Whale",emoji:"🐋",kind:"bluewhale",loc:"beach",scale:3.1,cfg:{body:0x6a94c4},swim:{x:0,z:-34,rx:42,rz:19,y:-2.95},food:"✨",foodName:"a cloud of sparkly krill",pitch:380,unlock:0,tag:"#8fb8e8",under:true,later:true,swimSpeed:0.85,visitR:9,labelScale:2.2}
 ];
 const animals=[];
 DEFS.forEach((def,i)=>{
@@ -4628,12 +5287,15 @@ DEFS.forEach((def,i)=>{
   }else startPos=V3(origin[0]+def.pos[0],0,origin[1]+def.pos[1]);
   g.position.copy(startPos);
   const label=nameSprite(def.name,def.tag);
-  label.position.y=built.nameY;g.add(label);
-  g.visible=def.unlock===0;
+  label.position.y=built.nameY;
+  if(def.labelScale)label.scale.set(1.6*def.labelScale,0.48*def.labelScale,1);
+  g.add(label);
+  g.visible=def.unlock===0&&!def.later; // gentle giants show up after swimming a while
   scene.add(g);
   const a={
     def:def,built:built,group:g,body:built.body,pos:g.position,swimArea:swimArea,label:label,
     mode:def.shore?(def.start==="sand"?"sand":"pond"):(swimArea?"pond":"wander"),unlocked:def.unlock===0,
+    appeared:!def.later, // whale shark & blue whale arrive once she's swum a little
     target:startPos.clone(),wait:rand(0,4),
     approachCooldown:rand(5,16),approaching:false, // horses amble over one at a time, staggered
     stuckCheck:0,lastX:startPos.x,lastZ:startPos.z,targetAge:0, // unstuck recovery
@@ -4641,15 +5303,15 @@ DEFS.forEach((def,i)=>{
     phase:rand(0,6.28),yaw:rand(0,6.28),happy:0,blink:rand(1,4),earTwitch:rand(2,6),
     pondAngle:i*1.7,
     // gentle swimming: slow steering toward drifting targets, never twitchy
-    swimSpeed:def.kind==="dolphin"?1.55:(def.kind==="shark"?1.35:(def.kind==="turtle"?0.78:(def.kind==="clownfish"?0.95:
+    swimSpeed:def.swimSpeed||(def.kind==="dolphin"?1.55:(def.kind==="shark"?1.35:(def.kind==="turtle"?0.78:(def.kind==="clownfish"?0.95:
       (def.kind==="otter"?1.0:(def.kind==="stingray"?0.9:(def.kind==="jellyfish"?0.45:
       (def.kind==="koi"||def.kind==="frog"||def.kind==="duck"||def.kind==="seal"?0.75:
-      (def.kind==="octopus"?0.65:0.55)))))))),
+      (def.kind==="octopus"?0.65:0.55))))))))),
     swimTarget:startPos.clone(),swimWait:rand(0.5,2.5),curSpeed:0,tailPhase:rand(0,6.28),
     faceTimer:0,leapTimer:rand(4,9),leapT:0,
     bed:null,followTimer:0,cooldowns:{},sparkleTimer:rand(0.5,2),hopBoost:0,
     shoreTimer:def.shore?rand(35,90):0,shoreTarget:startPos.clone(),
-    baseY:(def.shore&&def.start==="sand")?shoreSandY({def:def}):(swimArea?swimArea.y:0)
+    baseY:(def.shore&&def.start==="sand")?shoreSandY({def:def}):(swimArea?swimArea.y:(def.fly?2.6:0))
   };
   // remember each flipper/ear's resting angle so animation adds to it
   // instead of snapping it to a new pose every frame
@@ -4930,7 +5592,7 @@ function loadGame(){
   const ids=Array.isArray(data.unlocked)?data.unlocked:[];
   animals.forEach(a=>{
     if(a.def.unlock===0||ids.indexOf(a.def.id)>=0||careHearts>=a.def.unlock){
-      a.unlocked=true;a.group.visible=true;
+      a.unlocked=true;a.group.visible=!a.def.later;
     }
   });
   if(data.weather&&["sunny","rainy","windy","snowy"].indexOf(data.weather)>=0){
@@ -4971,9 +5633,11 @@ function resetGame(){
   careHearts=0;hasSave=false;questState={};
   pickables.forEach(pk=>{pk.picked=false;pk.group.visible=true;});
   beds.forEach(b=>b.takenBy=null);
+  oceanSwimTime=0;underwater=false;uwBlend=0;
   animals.forEach(a=>{
     a.unlocked=a.def.unlock===0;
-    a.group.visible=a.unlocked;
+    a.appeared=!a.def.later;
+    a.group.visible=a.unlocked&&a.appeared;
     a.bed=null;a.cooldowns={};a.happy=0;
     a.mode=a.def.shore?(a.def.start==="sand"?"sand":"pond"):(a.swimArea?"pond":"wander");a.wait=rand(0.5,2);
     a.shoreTimer=a.def.shore?rand(35,90):0;a.faceTimer=0;
@@ -5092,7 +5756,8 @@ function doPet(a){
   const wet=animalInWater(a);
   a.hopBoost=Math.max(a.hopBoost,wet?0.55:0.9);
   burstHearts(a.pos,wet?6:9);
-  if(wet){sfxSplash();for(let i=0;i<5;i++)spawnParticle(TEX.drop,V3(a.pos.x+rand(-0.6,0.6),0.5,a.pos.z+rand(-0.6,0.6)),V3(rand(-0.6,0.6),rand(1.4,2.2),rand(-0.6,0.6)),0.7,0.45,-3.2);}
+  if(wet&&a.pos.y<-0.6)bubbleBurst(a.pos.x,a.pos.y+0.6,a.pos.z,7);
+  else if(wet){sfxSplash();for(let i=0;i<5;i++)spawnParticle(TEX.drop,V3(a.pos.x+rand(-0.6,0.6),0.5,a.pos.z+rand(-0.6,0.6)),V3(rand(-0.6,0.6),rand(1.4,2.2),rand(-0.6,0.6)),0.7,0.45,-3.2);}
   else sfxPop(a.def.pitch);
   if(careCooldown(a,"pet",4)){addCare(1);toast("💗 "+a.def.name+" loves pets! +1");}
   else toast("💗 "+a.def.name+" is so happy!");
@@ -5218,10 +5883,11 @@ function doFeed(a){
   if(foodSprite)scene.remove(foodSprite);
   foodSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTexture(a.def.food),transparent:true,depthWrite:false}));
   const fx=a.pos.x+Math.sin(a.yaw)*1.15,fz=a.pos.z+Math.cos(a.yaw)*1.15;
-  foodSprite.position.set(fx,(wet?0.85:0.95),fz);
+  foodSprite.position.set(fx,(a.pos.y<-0.6?a.pos.y+0.85:(wet?0.85:0.95)),fz);
   foodSprite.scale.set(1.05,1.05,1);foodSprite.renderOrder=8;
   scene.add(foodSprite);foodTimer=1.5;foodAnimal=a;
-  if(wet)sfxSplash();else sfxMunch();
+  if(wet&&a.pos.y<-0.6)bubbleBurst(a.pos.x,a.pos.y+0.7,a.pos.z,6);
+  else if(wet)sfxSplash();else sfxMunch();
   setTimeout(()=>{burstSparkles(a.pos,7);sfxPop(a.def.pitch*1.2);},650);
   if(careCooldown(a,"feed",9)){addCare(2);toast(a.def.food+" "+a.def.name+" ate "+a.def.foodName+"! +2");}
   else toast(a.def.food+" Nom nom nom, "+a.def.name+"!");
@@ -5254,10 +5920,11 @@ function doTuck(a){
     // cozy nap right here: under the palms, in the snow, on warm sand, floating in the sea
     a.mode="sleepHere";a.happy=2;
     burstHearts(a.pos,8);sfxChime();
-    const napSpot=animalInWater(a)?"floating on the gentle waves 🌊"
+    const napSpot=a.def.under?"drifting in the quiet reef 🪸"
+      :(animalInWater(a)?"floating on the gentle waves 🌊"
       :(a.def.loc==="jungle"?"under the big jungle leaves 🌴"
       :(a.def.loc==="arctic"?"curled up in the soft snow ❄️"
-      :(a.def.loc==="farm"?"in the soft farm grass 🚜":"on the warm sand 🏖️")));
+      :(a.def.loc==="farm"?"in the soft farm grass 🚜":"on the warm sand 🏖️"))));
     if(careCooldown(a,"tuck",20)){addCare(3);toast("🌙 "+a.def.name+" is tucked in "+napSpot+". Sweet dreams! +3",3800);}
     else toast("🌙 Sweet dreams, "+a.def.name+"!");
     refreshCard(true);
@@ -5305,6 +5972,9 @@ function refreshCard(force){
   else if(a.mode==="toSand")mood="crawling onto the sand 🐢";
   else if(a.mode==="toSea")mood="paddling back to the sea 🌊";
   else if(d.rideable)mood="ready to ride! 🐴";
+  else if(d.later)mood="a gentle giant, happy to see you 🐋";
+  else if(d.under)mood="swimming in the coral reef 🪸";
+  else if(d.fly)mood="fluttering on the breeze 🦋";
   else mood=isSwimmerDef(d)?"splashing happily 💦":"ready for cuddles "+locOf(d.loc).emoji;
   $("animalSub").textContent=d.species+" · "+mood;
   $("btnFeed").innerHTML=d.food+" Feed<small>"+d.foodName+"</small>";
@@ -5545,7 +6215,9 @@ const QUESTS={
     {id:"arcticIce",emoji:"⛸️",name:"Find the ice hole & skating rink",sub:"Nora swims in the hole — skate on the big rink!",goal:1}],
   beach:[
     {id:"beachShells",emoji:"🐚",name:"Collect 5 shells",sub:"Pretty shells are scattered on the sand",goal:5},
-    {id:"beachDive",emoji:"🤿",name:"Dive underwater 3 times",sub:"Swim in the ocean and tap 🤿 Dive!",goal:3}],
+    {id:"beachDive",emoji:"🤿",name:"Dive underwater 3 times",sub:"Swim in the ocean — the 🤿 Dive! button appears there",goal:3},
+    {id:"beachPearls",emoji:"🦪",name:"Find 3 pearls in clams",sub:"Dive to the coral reef and open the glowing clams",goal:3},
+    {id:"beachWhales",emoji:"🐋",name:"Meet the gentle giants",sub:"Swim in the ocean a little while… a whale shark and a blue whale will visit",goal:2,distinct:true}],
   farm:[
     {id:"farmJumps",emoji:"🏇",name:"Jump 3 arena jumps",sub:"Ride a horse and tap ⬆️ Jump over the jumps",goal:3},
     {id:"farmCourse",emoji:"🏆",name:"Finish the arena course",sub:"Clear 4 different jumps in the big arena at the back",goal:4,distinct:true}]
@@ -5637,7 +6309,10 @@ let currentSpot=null;
 function updateHouseButtons(){
   const inside=insideAnyHouse(player.pos);
   $("questBtn").style.display=(state.playing&&inside&&!riding)?"block":"none";
-  $("diveBtn").style.display=(state.playing&&playerSwimming()&&!riding)?"block":"none";
+  const diveShow=state.playing&&inOcean()&&!riding;
+  $("diveBtn").style.display=diveShow?"block":"none";
+  if(diveShow)$("diveBtn").textContent=underwater?"🌊 Surface!":"🤿 Dive!";
+  $("clamBtn").style.display=(state.playing&&underwater&&currentClam&&!riding)?"block":"none";
   /* ⛸️ the moment she steps on the ice her shoes become ice skates,
      and the second she steps off her shoes come back — with the
      Jump + Trick buttons appearing only while she's on the ice */
@@ -5689,17 +6364,129 @@ $("actBtn").addEventListener("click",()=>{
     toast(sp.msg+" +"+sp.hearts+" 💗",3800);}
   else toast(sp.msg,3200);
 });
-$("diveBtn").addEventListener("click",()=>{
-  if(!playerSwimming()||player.diveT>0)return;
+/* 🤿 the Dive button only shows up in the beach ocean. Tap it to
+   swim underwater in the coral reef; tap 🌊 Surface! to come up.
+   Down there: corals, sea fans, little reef friends, pearl clams,
+   and — after swimming a little while — the gentle giants. */
+function bubbleBurst(x,y,z,n){
+  for(let i=0;i<(n||8);i++)spawnParticle(TEX.drop,
+    V3(x+rand(-0.7,0.7),y+rand(-0.3,0.5),z+rand(-0.7,0.7)),
+    V3(rand(-0.35,0.35),rand(1.1,2.0),rand(-0.35,0.35)),rand(0.9,1.6),rand(0.3,0.55),0.55);
+}
+function toggleDive(){
+  if(!inOcean()||riding)return;
   initAudio();
-  player.diveT=1.6;
+  underwater=!underwater;
   sfxSplash();
-  for(let i=0;i<8;i++)spawnParticle(TEX.drop,
-    V3(player.pos.x+rand(-0.7,0.7),0.5,player.pos.z+rand(-0.7,0.7)),
-    V3(rand(-0.8,0.8),rand(1.4,2.4),rand(-0.8,0.8)),0.7,0.45,-3.2);
-  if(currentLoc==="beach")questProgress("beachDive",1);
-  else toast("🤿 Splash! Underwater!",2000);
-});
+  bubbleBurst(player.pos.x,underwater?-0.6:0.4,player.pos.z,12);
+  if(underwater){
+    questProgress("beachDive",1);
+    toast("🤿 Underwater! Corals, sea fans and little reef friends — look for glowing clams 🦪",4200);
+  }else toast("🌊 Back at the surface! Tap 🤿 Dive! to go down again",3200);
+}
+bindRideButton("diveBtn",toggleDive);
+const PEARLS=[
+  {max:0.16,name:null,hearts:1},
+  {max:0.54,name:"a white pearl 🤍",hearts:2,color:0xffffff,glow:0xeaf6ff},
+  {max:0.79,name:"a pink pearl 🩷",hearts:4,color:0xffb7d5,glow:0xff8fb8},
+  {max:0.94,name:"a golden pearl 💛",hearts:7,color:0xffd66e,glow:0xffc93c},
+  {max:1.01,name:"a RAINBOW pearl 🌈",hearts:12,color:0xc9aef2,glow:0xff8fd8}];
+function openClam(c){
+  if(!c||c.open||c.cooldown>0||!underwater)return;
+  initAudio();
+  c.open=true;c.cooldown=26;
+  const roll=Math.random();
+  const pearl=PEARLS.find(pr=>roll<pr.max)||PEARLS[1];
+  const at=V3(c.x,-4.1,c.z);
+  bubbleBurst(c.x,-4.3,c.z,10);
+  if(pearl.name){
+    c.pearl.visible=true;
+    c.pearl.material.color.setHex(pearl.color);
+    c.pearl.material.emissive.setHex(pearl.glow);
+    c.pearl.material.emissiveIntensity=0.85;
+    burstHearts(at,Math.min(14,4+pearl.hearts));
+    burstSparkles(at,14,1.1);
+    sfxChime();
+    addCare(pearl.hearts);
+    toast("🦪 You found "+pearl.name+"! +"+pearl.hearts+" 💗",4200);
+    questProgress("beachPearls",1);
+  }else{
+    c.pearl.visible=false;
+    sfxPop(880);
+    addCare(1);
+    toast("🦪 Just bubbles this time 🫧 — the clam says hello! +1 💗 Try another clam!",4200);
+  }
+}
+bindRideButton("clamBtn",()=>openClam(currentClam));
+function giantArrives(id,msg){
+  const a=animals.find(o=>o.def.id===id);
+  if(!a||a.appeared)return;
+  a.appeared=true;a.group.visible=true;a.happy=3;
+  burstSparkles(a.pos,26,2.2);burstHearts(a.pos,10);
+  sfxFanfare();
+  toast(msg,5600);
+  questProgress("beachWhales",1,id);
+}
+const UW_DEEP=new THREE.Color(0x14779e),UW_DEEP_NIGHT=new THREE.Color(0x0d3a5c);
+let uwBubbleTimer=0;
+function updateUnderwater(dt,t){
+  if(underwater&&!inOcean())underwater=false; // swam to shore / travelled away
+  uwBlend+=((underwater?1:0)-uwBlend)*Math.min(1,dt*2.6);
+  if(uwBlend<0.003)uwBlend=underwater?uwBlend:0;
+  if(uwBackdrop){
+    uwBackdrop.group.visible=uwBlend>0.02;
+    if(uwBackdrop.group.visible){
+      uwBackdrop.wallMat.opacity=uwBlend*0.94;
+      uwBackdrop.surfMat.opacity=uwBlend*0.5;
+      uwBackdrop.rayMats.forEach((m,i)=>{m.opacity=uwBlend*(0.07+0.035*Math.sin(t*0.7+i*1.7));});
+    }
+  }
+  if(uwBlend>0.01){ // the whole world turns deep-sea blue
+    tmpColor.copy(UW_DEEP_NIGHT).lerp(UW_DEEP,state.day);
+    scene.background.lerp(tmpColor,uwBlend*0.94);
+    scene.fog.color.copy(scene.background);
+    scene.fog.near=lerp(scene.fog.near,7,uwBlend);
+    scene.fog.far=lerp(scene.fog.far,52,uwBlend);
+    hemi.intensity+=uwBlend*0.22;
+    sun.intensity*=1-uwBlend*0.35;
+  }
+  /* gentle giants: swim in the ocean a little while and they show up */
+  if(state.playing&&inOcean()&&!riding){
+    oceanSwimTime+=dt;
+    if(oceanSwimTime>16)giantArrives("lunares",
+      "🦈 Lunares the whale shark is here! "+(underwater?"Swim over and say hello — she's very gentle!":"Dive underwater 🤿 to meet her!"));
+    if(oceanSwimTime>38)giantArrives("oceano",
+      "🐋 Océano the blue whale has come to visit — the biggest friend of all! "+(underwater?"Swim close and pet her!":"Dive underwater 🤿 to meet her!"));
+  }
+  /* pearl clams: lids ease open, glow rings pulse, then close again */
+  currentClam=null;
+  let clamDist=1e9;
+  clams.forEach(c=>{
+    if(c.cooldown>0)c.cooldown-=dt;
+    if(c.open&&c.cooldown<=0){c.open=false;c.pearl.visible=false;}
+    c.openT+=((c.open?1:0)-c.openT)*Math.min(1,dt*3.2);
+    c.lid.rotation.x=-c.openT*0.98;
+    if(c.pearl.visible){
+      const ps=0.4+c.openT*0.75+Math.sin(t*3+c.phase)*0.06;
+      c.pearl.scale.setScalar(Math.max(0.01,ps));
+      c.pearl.position.y=0.42+c.openT*0.22+Math.sin(t*2.2+c.phase)*0.04;
+    }
+    const ready=!c.open&&c.cooldown<=0;
+    c.ring.visible=ready;
+    if(ready){const rp=1+Math.sin(t*2.8+c.phase)*0.1;c.ring.scale.set(rp,rp,1);}
+    if(underwater&&ready){
+      const d=Math.hypot(player.pos.x-c.x,player.pos.z-c.z);
+      if(d<5.2&&d<clamDist){clamDist=d;currentClam=c;}
+    }
+  });
+  if(underwater&&state.playing){ // soft bubbles drift up around her
+    uwBubbleTimer-=dt;
+    if(uwBubbleTimer<=0){
+      uwBubbleTimer=rand(0.5,1.3);
+      bubbleBurst(player.pos.x+rand(-3.5,3.5),rand(-4.4,-2.6),player.pos.z+rand(-3.5,3.5),2);
+    }
+  }
+}
 /* quest tracking that happens just by exploring */
 function updateQuests(dt,t){
   pickables.forEach(pk=>{
@@ -5771,6 +6558,8 @@ function travelTo(id,quiet){
   currentAnimal=null;selectedAnimal=null;cardDismissedFor=null;
   noteIdx=0;musicTimer=0.25;ambientTimer=3.5; // the new place's music starts fresh
   player.floorY=0;player.onLoft=false;player.diveT=0;activeBed=null;
+  underwater=false;uwBlend=0;currentClam=null;
+  $("diveBtn").style.display="none";$("clamBtn").style.display="none";
   skating=false;skateJumpY=0;skateJumpVy=0;trickT=0;
   if(skateL)skateL.visible=false;
   if(skateR)skateR.visible=false;
@@ -5964,13 +6753,14 @@ function tapAnimal(cx,cy){
   if(bed&&bed.group&&raycaster.intersectObject(bed.group,true).length){
     setPose(player.pose==="stand"?"sit":(player.pose==="sit"?"lay":"stand"));return;
   }
-  const hits=raycaster.intersectObjects(animals.filter(a=>a.unlocked).map(a=>a.group),true);
+  const hits=raycaster.intersectObjects(animals.filter(a=>a.unlocked&&a.appeared&&
+    !(a.def.under&&uwBlend<0.5)).map(a=>a.group),true);
   if(!hits.length)return;
   let obj=hits[0].object,a=null;
   while(obj){if(obj.userData.animal){a=obj.userData.animal;break;}obj=obj.parent;}
   if(!a)return;
-  const d=a.pos.distanceTo(player.pos);
-  const reach=isSwimmerDef(a.def)?8.5:6;
+  const d=Math.hypot(a.pos.x-player.pos.x,a.pos.z-player.pos.z);
+  const reach=a.def.visitR?Math.max(8.5,a.def.visitR+2.5):(isSwimmerDef(a.def)?8.5:6);
   if(d<=reach){
     selectedAnimal=a;selectedUntil=performance.now()/1000+6;cardDismissedFor=null;
     facePlayer(a);a.happy=Math.max(a.happy,1.2);
@@ -6076,7 +6866,7 @@ function applyPersonalSpace(a,dt){
      a.mode==="sleepHere"||a.mode==="toBed"||a.mode==="toPad")return;
   const s=a.group.scale.x||1;
   let px=0,pz=0;
-  if(a.def.loc===currentLoc&&a!==selectedAnimal&&a.mode!=="follow"&&
+  if(a.def.loc===currentLoc&&a!==selectedAnimal&&!a.def.visitR&&a.mode!=="follow"&&
      a.mode!=="sand"&&a.mode!=="toSand"&&a.mode!=="toSea"&&
      !insideAnyHouse(player.pos)){
     const dx=a.pos.x-player.pos.x,dz=a.pos.z-player.pos.z;
@@ -6092,6 +6882,8 @@ function applyPersonalSpace(a,dt){
     if(o===a||!o.unlocked||o.def.loc!==a.def.loc)continue;
     if(o.mode==="toBed"||o.mode==="toPad")continue;
     if(animalInWater(o)!==inWater)continue; // no shoving across the shoreline
+    if(Math.abs(a.pos.y-o.pos.y)>2.2)continue; // nor across depths (reef vs surface)
+    if(a.def.visitR||o.def.visitR)continue;    // gentle giants drift where they please
     const dx=a.pos.x-o.pos.x,dz=a.pos.z-o.pos.z;
     const d=Math.hypot(dx,dz),want=1.05+(s+(o.group.scale.x||1))*0.8;
     if(d>=want)continue;
@@ -6263,7 +7055,8 @@ function updateAnimal(a,dt,t){
        so the whole pond never piles onto one spot in front of her. */
     const w=a.swimArea;
     const distPlayer=Math.hypot(player.pos.x-a.pos.x,player.pos.z-a.pos.z);
-    const nearHer=a.def.loc===currentLoc&&distPlayer<9.5;
+    const nearHer=a.def.loc===currentLoc&&distPlayer<(a.def.visitR?a.def.visitR+6:9.5)&&
+      !(a.def.under&&uwBlend<0.5);
     const visiting=a.faceTimer>0||(nearHer&&animals.filter(o=>
       o!==a&&o.unlocked&&o.def.loc===a.def.loc&&o.mode==="pond"&&
       Math.hypot(player.pos.x-o.pos.x,player.pos.z-o.pos.z)<distPlayer).length<2);
@@ -6283,8 +7076,9 @@ function updateAnimal(a,dt,t){
     if(visiting){
       // come to her: each visitor aims for its own spot on a loose
       // ring round her, kept in the water — never the same point
-      let tx=player.pos.x+Math.cos(a.phase)*3.1;
-      let tz=player.pos.z+Math.sin(a.phase)*3.1;
+      const ringR=a.def.visitR||3.1;
+      let tx=player.pos.x+Math.cos(a.phase)*ringR;
+      let tz=player.pos.z+Math.sin(a.phase)*ringR;
       const ndx=(tx-w.cx)/w.rx,ndz=(tz-w.cz)/w.rz,nd=Math.hypot(ndx,ndz);
       if(nd>0.82){tx=w.cx+ndx/nd*0.82*w.rx;tz=w.cz+ndz/nd*0.82*w.rz;}
       const dTarget=Math.hypot(tx-a.pos.x,tz-a.pos.z);
@@ -6337,6 +7131,7 @@ function updateAnimal(a,dt,t){
   const hopSpeed=a.def.kind==="bunny"?9:(a.def.kind==="horse"?10.5:7);
   let bobY=a.baseY,squash=1;
   if(sleeping){
+    if(a.def.fly)bobY=1.15; // morpho naps on a leaf
     const breathe=Math.sin(t*1.7+a.phase)*0.035;
     squash=1+breathe;
     a.body.rotation.z=0.1;
@@ -6350,7 +7145,7 @@ function updateAnimal(a,dt,t){
     a.body.rotation.x=Math.sin(t*1.05+a.phase*1.3)*0.03;
     squash=1+Math.sin(t*1.6+a.phase)*0.014;
     if(a.hopBoost>0)bobY+=Math.abs(Math.sin(t*3.1+a.phase))*0.13*a.hopBoost; // happy wiggle
-    if(a.def.kind==="dolphin"){
+    if(a.def.kind==="dolphin"&&!a.def.noLeap){
       // an occasional joyful leap — never while she's right there petting
       const distPlayer=Math.hypot(player.pos.x-a.pos.x,player.pos.z-a.pos.z);
       if(a.leapT>0){
@@ -6379,9 +7174,10 @@ function updateAnimal(a,dt,t){
       if(a.def.kind==="penguin")a.body.rotation.z=Math.sin(a.phase*1.6)*0.16; // waddle
       if(a.def.kind==="crab")a.body.rotation.z=Math.sin(a.phase*2.2)*0.08; // scuttle
       if(a.def.kind==="parrot"||a.def.kind==="toucan")bobY+=Math.abs(Math.sin(a.phase*1.4))*0.22; // flutter-hop
+      if(a.def.fly)bobY+=Math.sin(t*3.1+a.phase)*0.3; // morpho bobbing on the breeze
     }else{
       const idle=Math.sin(t*2.1+a.phase);
-      bobY+=Math.abs(idle)*0.045;
+      bobY+=a.def.fly?Math.sin(t*2.6+a.phase)*0.34:Math.abs(idle)*0.045;
       squash=1+idle*0.028;
       a.body.rotation.x=0;
     }
@@ -6403,8 +7199,9 @@ function updateAnimal(a,dt,t){
   a.body.scale.set(2-squash>1.12?1.06:1/Math.sqrt(squash),squash,1/Math.sqrt(squash));
   // tail wag / flipper paddle / ear twitch / blink — all slow and smooth.
   // Tail speed follows how fast they're actually moving.
-  const tailRate=animalInWater(a)?1.6+(a.curSpeed||0)*2.4+(a.happy>0?1.6:0)
-                            :(a.happy>0?8:3.6);
+  const tailRate=a.def.kind==="morpho"?17
+    :(animalInWater(a)?1.6+(a.curSpeed||0)*2.4+(a.happy>0?1.6:0)
+                            :(a.happy>0?8:3.6));
   a.tailPhase+=dt*tailRate;
   if(a.built.tail)
     a.built.tail.rotation.y=Math.sin(a.tailPhase)*(animalInWater(a)?0.34:(a.happy>0?0.55:0.28));
@@ -6716,27 +7513,28 @@ function updatePlayer(dt,t){
   }
   legL.rotation.z=0;legR.rotation.z=0;
   const swimming=playerSwimming();
-  if(swimming&&player.moving&&Math.random()<dt*7)
+  if(swimming&&uwBlend<0.4&&player.moving&&Math.random()<dt*7)
     spawnParticle(TEX.drop,V3(player.pos.x+rand(-0.7,0.7),0.45,player.pos.z+rand(-0.7,0.7)),
       V3(rand(-0.6,0.6),rand(1.1,1.9),rand(-0.6,0.6)),0.65,0.45,-3.2);
-  if(swimming){
-    // floating in the ocean: sunk to her shoulders, gentle bob, swimming arms
-    if(player.diveT>0)player.diveT-=dt;
-    const diveDip=player.diveT>0?Math.sin((1-player.diveT/1.6)*Math.PI)*1.55:0;
-    if(player.diveT>0&&Math.random()<dt*10)
-      spawnParticle(TEX.drop,V3(player.pos.x+rand(-0.6,0.6),0.5,player.pos.z+rand(-0.6,0.6)),
-        V3(rand(-0.5,0.5),rand(1,1.8),rand(-0.5,0.5)),0.6,0.42,-3.2);
-    const bob=-1.18-diveDip+Math.sin(t*2.2)*0.09+(player.moving?Math.abs(Math.sin(player.walkPhase))*0.1:0);
+  if(swimming||uwBlend>0.01){
+    // floating at the surface — or, at the beach, diving down into
+    // the coral reef to swim underwater among the little friends
+    const surfBob=-1.18+Math.sin(t*2.2)*0.09+(player.moving?Math.abs(Math.sin(player.walkPhase))*0.1:0);
+    const deepBob=-3.35+Math.sin(t*1.7)*0.14+(player.moving?Math.sin(player.walkPhase*0.8)*0.09:0);
+    const bob=lerp(surfBob,deepBob,uwBlend);
     playerG.position.set(player.pos.x,bob,player.pos.z);
     playerG.rotation.y=player.yaw;
     const stroke=player.moving?Math.sin(player.walkPhase)*1.9:Math.sin(t*2.2)*0.35;
     armL.rotation.x=stroke;armR.rotation.x=-stroke;
-    armL.rotation.z=0.55;armR.rotation.z=-0.55;
+    armL.rotation.z=lerp(0.55,0.85,uwBlend);armR.rotation.z=-lerp(0.55,0.85,uwBlend);
     const kick=player.moving?Math.sin(player.walkPhase*1.7)*0.55:Math.sin(t*2.2)*0.12;
     legL.rotation.x=-kick;legR.rotation.x=kick;
-    playerBody.rotation.x=player.moving?0.34:0.12;
+    playerBody.rotation.x=lerp(player.moving?0.34:0.12,player.moving?0.62:0.38,uwBlend);
     playerBody.rotation.z=Math.sin(t*1.8)*0.05;
     playerBody.scale.y=1;
+    if(uwBlend>0.5&&player.moving&&Math.random()<dt*6) // bubble trail
+      spawnParticle(TEX.drop,V3(player.pos.x+rand(-0.5,0.5),bob+1.9,player.pos.z+rand(-0.5,0.5)),
+        V3(rand(-0.3,0.3),rand(0.9,1.6),rand(-0.3,0.3)),1.1,0.36,0.5);
     return;
   }
   /* ⛸️ skating: long gliding strides, arms out for balance,
@@ -6815,13 +7613,14 @@ function updateCamera(dt){
   cam.yaw+=(cam.targetYaw-cam.yaw)*Math.min(1,dt*7);
   cam.pitch+=(cam.targetPitch-cam.pitch)*Math.min(1,dt*7);
   const inside=insideAnyHouse(player.pos)||insideBarn(player.pos);
-  const wantDist=inside?Math.min(cam.targetDist,11.5):cam.targetDist;
+  const wantDist=lerp(inside?Math.min(cam.targetDist,11.5):cam.targetDist,
+    Math.min(cam.targetDist,11.5),uwBlend);
   cam.dist+=(wantDist-cam.dist)*Math.min(1,dt*4);
   const liftFactor=innerHeight<=520?0.22:(innerWidth<innerHeight?0.16:0.12);
   cardLift+=((cardShown?cam.dist*liftFactor:0)-cardLift)*Math.min(1,dt*4);
-  const targetY=cardLift+(player.pose==="lay"?(activeBed?activeBed.lay.y+0.25:1.5)
+  const targetY=cardLift+lerp(player.pose==="lay"?(activeBed?activeBed.lay.y+0.25:1.5)
     :(player.pose==="sit"?(activeBed?activeBed.sit.y+1.05:1.9)
-    :(player.floorY+(playerSwimming()?1.5:2.1))));
+    :(player.floorY+(playerSwimming()?1.5:2.1))),-1.85,uwBlend);
   const target=V3(player.pos.x,targetY,player.pos.z);
   if(player.pose==="lay"&&activeBed){ // look at her middle, not her feet
     target.x=activeBed.layCenter.x;target.z=activeBed.layCenter.z;
@@ -6833,7 +7632,7 @@ function updateCamera(dt){
   const o=locOf(currentLoc).origin;
   const camR=Math.hypot(px-o[0],pz-o[1]);
   if(camR>72){px=o[0]+(px-o[0])*72/camR;pz=o[1]+(pz-o[1])*72/camR;}
-  camera.position.set(px,Math.max(1.4,cy),pz);
+  camera.position.set(px,clamp(cy,lerp(1.4,-4.35,uwBlend),lerp(999,-0.65,uwBlend)),pz);
   camera.lookAt(target);
 }
 
@@ -6843,9 +7642,10 @@ function updateNearestAndHint(){
   const now=performance.now()/1000;
   let best=null,bd=1e9;
   animals.forEach(a=>{
-    if(!a.unlocked)return;
-    const d=a.pos.distanceTo(player.pos);
-    const reach=isSwimmerDef(a.def)?8.5:5.2;
+    if(!a.unlocked||!a.appeared)return;
+    if(a.def.under&&uwBlend<0.5)return; // reef friends greet her underwater
+    const d=Math.hypot(a.pos.x-player.pos.x,a.pos.z-player.pos.z);
+    const reach=a.def.visitR?Math.max(8.5,a.def.visitR+2.5):(isSwimmerDef(a.def)?8.5:5.2);
     if(d<reach&&d<bd){bd=d;best=a;}
   });
   if(cardDismissedFor&&cardDismissedFor.pos.distanceTo(player.pos)>9)cardDismissedFor=null;
@@ -6874,17 +7674,19 @@ function updateNearestAndHint(){
     hint=hangouts.find(h=>h.loc===currentLoc).emoji+" That's your "+
       hangouts.find(h=>h.loc===currentLoc).name+" — walk right in and hang out!";
   else if(skating)hint="⛸️ Ice skates on! Glide, glide — tap ⛸️ Jump and ✨ Trick!";
+  else if(underwater&&currentClam)hint="🦪 A clam! Tap 🦪 Open clam — maybe there's a pearl inside!";
   else if(currentAnimal)hint=currentAnimal.def.emoji+" Say hello to "+currentAnimal.def.name+"!";
+  else if(underwater)hint="🤿 Underwater in the coral reef! Sea fans, seahorses, urchins — and glowing clams 🦪 Tap 🌊 Surface! to come up";
   else if(playerSwimming())hint=currentLoc==="arctic"
     ?"🥶 Brrr! You're swimming in the ice hole with Nora the narwhal 🐬"
     :(currentLoc==="jungle"?"🏊 You're swimming in the pool with Rosa 🐬 and Snap 🐊!"
-    :(currentLoc==="farm"?"🏊 You're swimming in the farm pond with the duck! 🦆"
+    :(currentLoc==="farm"?"🏊 You're swimming in the farm pond with Pato, Perla and Limoncito the ducks! 🦆"
     :(currentLoc==="forest"?"🏊 You're swimming in the pond with the baby koi! 🐠"
-    :"🏊 You're swimming! The sea turtles 🐢, Splash 🐬 and Finley 🦈 will swim over to you")));
+    :"🏊 You're swimming in the ocean! Tap 🤿 Dive! to swim underwater in the coral reef 🪸")));
   else if(playerWading())hint=currentLoc==="jungle"
     ?"🐸 The swamp! Squelch through the long grass and lily pads"
     :"💦 Paddling in the shallows — walk deeper to swim! 🏊";
-  else if(currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,7))hint="🌊 Sea otters, jellyfish, stingrays & turtles! Walk into the ocean to swim with them 🦦";
+  else if(currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,7))hint="🌊 Walk into the ocean to swim — then tap 🤿 Dive! for the coral reef, pearl clams 🦪 and gentle giants 🐋";
   else if(currentLoc==="jungle"&&Math.hypot((player.pos.x-444)/21,(player.pos.z-12)/16)<1)hint="🐬 Rosa & Snap splash in the pool — walk right in and swim with them! The waterfall hides behind the trees 🌿";
   else if(currentLoc==="jungle"&&Math.hypot(player.pos.x-388,player.pos.z+26)<26)hint="🐸 The swamp! Verde the frog lives in the long grass and lily pads";
   else if(currentLoc==="arctic"&&inEllipse("arctic",ICE_RINK,player.pos.x,player.pos.z,6))hint="⛸️ The ice-skating rink! Step on the ice and your skates appear — Jump & Trick buttons too!";
@@ -6892,10 +7694,10 @@ function updateNearestAndHint(){
   else if(insideBarn(player.pos))hint="🌾 Inside the barn — hay beds and stalls! The doors stay open for the animals";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x-30,player.pos.z+449)<17)hint="🌾 The barn — doors wide open! Animals can walk in and out freely";
   else if(currentLoc==="farm"&&Math.abs(player.pos.x-1)<22&&Math.abs(player.pos.z+459)<14)hint="🏇 The big riding arena at the back! Spread-out jumps, weave poles and trot poles — ⭐ quests on the farmhouse screen";
-  else if(currentLoc==="farm"&&inLocWater("farm",player.pos.x,player.pos.z,6))hint="🏊 The farm pond! Walk in and swim with the duck 🦆";
+  else if(currentLoc==="farm"&&inLocWater("farm",player.pos.x,player.pos.z,6))hint="🏊 The duck pond! Pato, Perla and Limoncito paddle here — walk in and swim with them 🦆";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x-23,player.pos.z+420-12)<24)hint="🐴 The horse paddock! Walk up to a horse and tap 🐴 Ride to gallop!";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x+27,player.pos.z+420-19)<22)hint="🐣 Chickens and cute little pollitos! Pet a chick, they're so soft";
-  else if(currentLoc==="farm")hint="🚜 The Farm — big arena at the back 🏇, swim pond 🏊, open barn 🌾, cows, chickens and pollitos!";
+  else if(currentLoc==="farm")hint="🚜 The Farm — mini pigs 🐷, llamas, goats, farm dogs, ducks on the pond 🦆 and the big arena at the back 🏇";
   else if(currentLoc==="forest"&&inPond(player.pos.x,player.pos.z,4.5))hint="💦 The pond! Baby koi & sea turtles live here — walk in and swim with them 🏊";
   else if(currentLoc==="forest"&&Math.hypot(player.pos.x-HOUSE_POS.x,player.pos.z-HOUSE_POS.z)<19)hint="🏠 The cozy house — walk right in, your bedroom is inside!";
   else hint=locOf(currentLoc).emoji+" "+locOf(currentLoc).name+" — walk to an animal to say hello!";
@@ -6915,6 +7717,7 @@ function animate(){
   animals.forEach(a=>updateAnimal(a,dt,elapsed));
   updateParticles(dt);
   updateAmbience(dt,elapsed);
+  updateUnderwater(dt,elapsed);
   updateCamera(dt);
   updateCutaways(dt); // hide only the walls between camera and her
   updateQuests(dt,elapsed);
