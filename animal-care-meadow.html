@@ -311,7 +311,7 @@
       </button>
       <button class="locBtn" id="locBeach" data-loc="beach">
         <div class="locEmoji">🏖️🐬</div><div class="locName">The Beach</div>
-        <div class="locWho">Dolphins, sharks &amp; a two-floor bungalow!</div><span class="here">📍 You are here</span>
+        <div class="locWho">Sea turtles, dolphins &amp; a two-floor bungalow!</div><span class="here">📍 You are here</span>
       </button>
     </div>
     <button class="closeBtn" id="mapClose">Stay here 🌿</button>
@@ -400,7 +400,7 @@ const LOCATIONS={
     arrive:"❄️ Welcome to the Arctic! Brrr — snow foxes, polar bears, and a cozy cabin to warm up in!",
     skyDay:0xcfe6f2,skyRain:0x8aa8bc,skyWind:0xaac8dc,skySnow:0xdcecf4,skyNight:0x1c2a4a,fogNear:48,fogFar:132},
   beach:{id:"beach",name:"The Beach",emoji:"🏖️",origin:[0,420],spawn:[0,439],camYaw:0,
-    arrive:"🏖️ Welcome to the Beach! Swim with dolphins and sharks — and check out your two-floor bungalow! 🐬🦈",
+    arrive:"🏖️ Welcome to the Beach! Ten sea turtles live here — some sunbathing on the sand, some swimming! 🐢 And check out your two-floor bungalow!",
     skyDay:0x8fd8f2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x1e2c52,fogNear:58,fogFar:165}
 };
 let currentLoc="forest";
@@ -421,6 +421,8 @@ function inLocWater(locId,wx,wz,pad){
   });
 }
 function isSwimmerDef(def){return !!(def.pond||def.swim);}
+function animalInWater(a){return !!(a.swimArea&&inLocWater(a.def.loc,a.pos.x,a.pos.z,0));}
+function shoreSandY(a){return 0.24*(a.def.scale||1);} // shell rests on the sand, not in it
 const colliders=[]; // {x,z,r}
 const hangouts=[]; // enterable hang-out houses in jungle / arctic / beach
 /* ---- dollhouse cutaway ----
@@ -3056,7 +3058,19 @@ const DEFS=[
  {id:"coral",name:"Coral",species:"Crab",emoji:"🦀",kind:"crab",loc:"beach",scale:0.92,cfg:{body:0xff7a6a},pos:[-6,14],food:"🍓",foodName:"a sweet strawberry",pitch:1180,unlock:0,tag:"#ffab7a"},
  {id:"gulliver",name:"Gulliver",species:"Seagull",emoji:"🕊️",kind:"seagull",loc:"beach",cfg:{},pos:[10,20],food:"🍟",foodName:"a crispy fry",pitch:1240,unlock:22,tag:"#cfe6f2"},
  {id:"inky",name:"Inky",species:"Octopus",emoji:"🐙",kind:"octopus",loc:"beach",cfg:{body:0xff9ec6},swim:{x:-18,z:-18,rx:20,rz:11,y:0.02},food:"🍤",foodName:"a yummy shrimp",pitch:1020,unlock:58,tag:"#ffb7d5"},
- {id:"sunny",name:"Sunny",species:"Clownfish",emoji:"🐠",kind:"clownfish",loc:"beach",scale:0.95,cfg:{body:0xff8a3c},swim:{x:18,z:-20,rx:22,rz:12,y:0.02},food:"✨",foodName:"sparkly fish flakes",pitch:1380,unlock:96,tag:"#ffab4a"}
+ {id:"sunny",name:"Sunny",species:"Clownfish",emoji:"🐠",kind:"clownfish",loc:"beach",scale:0.95,cfg:{body:0xff8a3c},swim:{x:18,z:-20,rx:22,rz:12,y:0.02},food:"✨",foodName:"sparkly fish flakes",pitch:1380,unlock:96,tag:"#ffab4a"},
+ /* 🐢 ten sea turtles at the beach — six babies, two medium, two grown-ups,
+    half starting on the sand and half in the sea, all care-able */
+ {id:"pebble",name:"Pebble",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.52,shore:true,start:"sand",cfg:{shell:0x7a9e7e,shellTop:0x9cc49a,skin:0xd8ecd2,spot:0xfff3d6},pos:[-17,11],swim:{x:-15,z:-13,rx:9,rz:7,y:0.1},food:"🥬",foodName:"a seaweed snack",pitch:1150,unlock:0,tag:"#9cc49a"},
+ {id:"sandy",name:"Sandy",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.58,shore:true,start:"sea",cfg:{shell:0xb8a86a,shellTop:0xd8c98a,skin:0xf2e8c2,spot:0xfff8e0},pos:[-12,12.5],swim:{x:-11,z:-15,rx:10,rz:7.5,y:0.1},food:"🍓",foodName:"a tiny strawberry",pitch:1200,unlock:0,tag:"#d8c98a"},
+ {id:"tilly",name:"Tilly",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.64,shore:true,start:"sand",cfg:{shell:0x2e9e8a,shellTop:0x4cc9b0,skin:0xb8ecd8,spot:0xffffff,bow:true},pos:[-2,10],swim:{x:-2,z:-12,rx:10,rz:7,y:0.1},food:"🫐",foodName:"sweet blueberries",pitch:1250,unlock:0,tag:"#4cc9b0"},
+ {id:"sprout",name:"Sprout",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.7,shore:true,start:"sea",cfg:{shell:0x4cb97f,shellTop:0x7ede97,skin:0xc8f2d2,spot:0xfff3d6},pos:[3,12.5],swim:{x:3,z:-14,rx:11,rz:8,y:0.11},food:"🥬",foodName:"a seaweed snack",pitch:1100,unlock:0,tag:"#7ede97"},
+ {id:"lulu",name:"Lulu",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.76,shore:true,start:"sand",cfg:{shell:0xc9aef2,shellTop:0xe0ccf7,skin:0xf2e4ff,spot:0xffffff,bow:true},pos:[8,10],swim:{x:8,z:-13,rx:11,rz:8,y:0.11},food:"🍓",foodName:"a sweet strawberry",pitch:1180,unlock:0,tag:"#c9aef2"},
+ {id:"nori",name:"Nori",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.82,shore:true,start:"sea",cfg:{shell:0x2e7d5b,shellTop:0x4cb97f,skin:0xa9e8bc,spot:0xd8f2c2},pos:[13,12],swim:{x:12,z:-15,rx:12,rz:8,y:0.11},food:"🥬",foodName:"a seaweed salad",pitch:1050,unlock:0,tag:"#4cb97f"},
+ {id:"marina",name:"Marina",species:"Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.0,shore:true,start:"sea",cfg:{shell:0x2ea8a0,shellTop:0x5ccfc4,skin:0xb8ecd8,spot:0xffffff,bow:true},pos:[-7,11],swim:{x:-7,z:-16,rx:13,rz:9,y:0.12},food:"🍉",foodName:"juicy watermelon",pitch:880,unlock:0,tag:"#5ccfc4"},
+ {id:"azul",name:"Azul",species:"Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.18,shore:true,start:"sand",cfg:{shell:0x4a90c4,shellTop:0x7ec8f7,skin:0xcdeffd,spot:0xffffff},pos:[18,11],swim:{x:17,z:-16,rx:13,rz:9,y:0.12},food:"🫐",foodName:"sweet blueberries",pitch:820,unlock:0,tag:"#7ec8f7"},
+ {id:"shelly",name:"Shelly",species:"Grown-up Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.42,shore:true,start:"sand",cfg:{shell:0x5a8a4a,shellTop:0x7ab86a,skin:0xc2dcb0,spot:0xfff3d6},pos:[-22,12],swim:{x:-20,z:-17,rx:14,rz:10,y:0.13},food:"🥬",foodName:"a big seaweed salad",pitch:640,unlock:0,tag:"#7ab86a"},
+ {id:"honu",name:"Honu",species:"Grown-up Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.6,shore:true,start:"sea",cfg:{shell:0x1f7a6d,shellTop:0x35a88f,skin:0x9ad8c2,spot:0xd8f2e2},pos:[23,12.5],swim:{x:21,z:-18,rx:15,rz:10,y:0.14},food:"🍉",foodName:"a big watermelon slice",pitch:580,unlock:0,tag:"#35a88f"}
 ];
 const animals=[];
 DEFS.forEach((def,i)=>{
@@ -3070,7 +3084,12 @@ DEFS.forEach((def,i)=>{
   const swimArea=def.pond?{cx:POND.x,cz:POND.z,rx:POND.rx,rz:POND.rz,y:0.16}
     :(def.swim?{cx:origin[0]+def.swim.x,cz:origin[1]+def.swim.z,rx:def.swim.rx,rz:def.swim.rz,y:def.swim.y||0}:null);
   let startPos;
-  if(swimArea){
+  if(def.shore&&def.start==="sand"){
+    startPos=V3(origin[0]+def.pos[0],shoreSandY({def:def}),origin[1]+def.pos[1]);
+  }else if(def.shore&&swimArea){
+    // in the shallows near her own stretch of shore, easy to spot and reach
+    startPos=V3(swimArea.cx+def.pos[0]*0.12,swimArea.y,swimArea.cz+swimArea.rz*0.35);
+  }else if(swimArea){
     const a=i*1.7;
     startPos=V3(swimArea.cx+Math.cos(a)*swimArea.rx*0.55,swimArea.y,swimArea.cz+Math.sin(a)*swimArea.rz*0.55);
   }else startPos=V3(origin[0]+def.pos[0],0,origin[1]+def.pos[1]);
@@ -3081,23 +3100,26 @@ DEFS.forEach((def,i)=>{
   scene.add(g);
   const a={
     def:def,built:built,group:g,body:built.body,pos:g.position,swimArea:swimArea,label:label,
-    mode:swimArea?"pond":"wander",unlocked:def.unlock===0,
+    mode:def.shore?(def.start==="sand"?"sand":"pond"):(swimArea?"pond":"wander"),unlocked:def.unlock===0,
     target:startPos.clone(),wait:rand(0,2),
     speed:def.speed||(def.kind==="cow"||def.kind==="polarbear"?1.1:(def.kind==="bunny"||def.kind==="fox"?2.1:(def.kind==="hamster"||def.kind==="hedgehog"||def.kind==="crab"||def.kind==="penguin"?1.35:1.7))),
     phase:rand(0,6.28),yaw:rand(0,6.28),happy:0,blink:rand(1,4),earTwitch:rand(2,6),
     pondAngle:i*1.7,
     // gentle swimming: slow steering toward drifting targets, never twitchy
-    swimSpeed:def.kind==="dolphin"?1.55:(def.kind==="shark"?1.35:(def.kind==="clownfish"?0.95:
+    swimSpeed:def.kind==="dolphin"?1.55:(def.kind==="shark"?1.35:(def.kind==="turtle"?0.78:(def.kind==="clownfish"?0.95:
       (def.kind==="koi"||def.kind==="frog"||def.kind==="duck"||def.kind==="seal"?0.75:
-      (def.kind==="octopus"?0.65:0.55)))),
+      (def.kind==="octopus"?0.65:0.55))))),
     swimTarget:startPos.clone(),swimWait:rand(0.5,2.5),curSpeed:0,tailPhase:rand(0,6.28),
     faceTimer:0,leapTimer:rand(4,9),leapT:0,
-    bed:null,followTimer:0,cooldowns:{},sparkleTimer:rand(0.5,2),hopBoost:0,baseY:swimArea?swimArea.y:0
+    bed:null,followTimer:0,cooldowns:{},sparkleTimer:rand(0.5,2),hopBoost:0,
+    shoreTimer:def.shore?rand(35,90):0,shoreTarget:startPos.clone(),
+    baseY:(def.shore&&def.start==="sand")?shoreSandY({def:def}):(swimArea?swimArea.y:0)
   };
   // remember each flipper/ear's resting angle so animation adds to it
   // instead of snapping it to a new pose every frame
   if(built.flippers)built.flippers.forEach(f=>{f.userData.baseRotZ=f.rotation.z;});
   if(built.ears)built.ears.forEach(e=>{e.userData.baseRotX=e.rotation.x;});
+  if(def.shore&&def.start==="sand")a.yaw=rand(-0.7,0.7); // sunbathing, facing the beach
   g.traverse(o=>{o.userData.animal=a;if(o.isMesh)o.castShadow=true;});
   animals.push(a);
 });
@@ -3332,8 +3354,18 @@ function resetGame(){
     a.unlocked=a.def.unlock===0;
     a.group.visible=a.unlocked;
     a.bed=null;a.cooldowns={};a.happy=0;
-    a.mode=a.swimArea?"pond":"wander";a.wait=rand(0.5,2);
-    if(a.swimArea){a.baseY=a.swimArea.y;a.curSpeed=0;a.swimWait=rand(0.5,2);a.faceTimer=0;
+    a.mode=a.def.shore?(a.def.start==="sand"?"sand":"pond"):(a.swimArea?"pond":"wander");a.wait=rand(0.5,2);
+    a.shoreTimer=a.def.shore?rand(35,90):0;a.faceTimer=0;
+    if(a.def.shore&&a.def.start==="sand"){
+      const o=locOf(a.def.loc).origin;
+      a.baseY=shoreSandY(a);a.curSpeed=0;
+      a.pos.set(o[0]+a.def.pos[0],a.baseY,o[1]+a.def.pos[1]);
+      a.yaw=rand(-0.7,0.7);a.shoreTarget.copy(a.pos);
+    }else if(a.def.shore&&a.swimArea){
+      a.baseY=a.swimArea.y;a.curSpeed=0;a.swimWait=rand(0.5,2);
+      a.pos.set(a.swimArea.cx+a.def.pos[0]*0.12,a.swimArea.y,a.swimArea.cz+a.swimArea.rz*0.35);
+      a.swimTarget.copy(a.pos);a.shoreTarget.copy(a.pos);
+    }else if(a.swimArea){a.baseY=a.swimArea.y;a.curSpeed=0;a.swimWait=rand(0.5,2);a.faceTimer=0;
       a.pos.set(a.swimArea.cx+Math.cos(a.pondAngle)*a.swimArea.rx*0.55,a.swimArea.y,
         a.swimArea.cz+Math.sin(a.pondAngle)*a.swimArea.rz*0.55);
       a.swimTarget.copy(a.pos);
@@ -3436,9 +3468,10 @@ function turnToward(a,wantYaw,rate,dt){
 function doPet(a){
   if(!a)return;
   initAudio();facePlayer(a);a.happy=2.2;
-  a.hopBoost=Math.max(a.hopBoost,isSwimmerDef(a.def)?0.55:0.9);
-  burstHearts(a.pos,isSwimmerDef(a.def)?6:9);
-  if(isSwimmerDef(a.def)){sfxSplash();for(let i=0;i<5;i++)spawnParticle(TEX.drop,V3(a.pos.x+rand(-0.6,0.6),0.5,a.pos.z+rand(-0.6,0.6)),V3(rand(-0.6,0.6),rand(1.4,2.2),rand(-0.6,0.6)),0.7,0.45,-3.2);}
+  const wet=animalInWater(a);
+  a.hopBoost=Math.max(a.hopBoost,wet?0.55:0.9);
+  burstHearts(a.pos,wet?6:9);
+  if(wet){sfxSplash();for(let i=0;i<5;i++)spawnParticle(TEX.drop,V3(a.pos.x+rand(-0.6,0.6),0.5,a.pos.z+rand(-0.6,0.6)),V3(rand(-0.6,0.6),rand(1.4,2.2),rand(-0.6,0.6)),0.7,0.45,-3.2);}
   else sfxPop(a.def.pitch);
   if(careCooldown(a,"pet",4)){addCare(1);toast("💗 "+a.def.name+" loves pets! +1");}
   else toast("💗 "+a.def.name+" is so happy!");
@@ -3447,14 +3480,15 @@ let foodSprite=null,foodTimer=0,foodAnimal=null;
 function doFeed(a){
   if(!a)return;
   initAudio();facePlayer(a);a.happy=2.6;
-  a.hopBoost=Math.max(a.hopBoost,isSwimmerDef(a.def)?0.45:0.7);
+  const wet=animalInWater(a);
+  a.hopBoost=Math.max(a.hopBoost,wet?0.45:0.7);
   if(foodSprite)scene.remove(foodSprite);
   foodSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTexture(a.def.food),transparent:true,depthWrite:false}));
   const fx=a.pos.x+Math.sin(a.yaw)*1.15,fz=a.pos.z+Math.cos(a.yaw)*1.15;
-  foodSprite.position.set(fx,(isSwimmerDef(a.def)?0.85:0.95),fz);
+  foodSprite.position.set(fx,(wet?0.85:0.95),fz);
   foodSprite.scale.set(1.05,1.05,1);foodSprite.renderOrder=8;
   scene.add(foodSprite);foodTimer=1.5;foodAnimal=a;
-  if(isSwimmerDef(a.def))sfxSplash();else sfxMunch();
+  if(wet)sfxSplash();else sfxMunch();
   setTimeout(()=>{burstSparkles(a.pos,7);sfxPop(a.def.pitch*1.2);},650);
   if(careCooldown(a,"feed",9)){addCare(2);toast(a.def.food+" "+a.def.name+" ate "+a.def.foodName+"! +2");}
   else toast(a.def.food+" Nom nom nom, "+a.def.name+"!");
@@ -3465,7 +3499,9 @@ function doTuck(a){
   if(a.mode==="sleep"||a.mode==="padSleep"||a.mode==="sleepHere"){
     // wake up
     if(a.bed){a.bed.takenBy=null;a.bed=null;}
-    a.mode=a.swimArea?"pond":(a.def.loc==="forest"?"follow":"wander");
+    a.mode=a.def.shore?(animalInWater(a)?"pond":"sand")
+      :(a.swimArea?"pond":(a.def.loc==="forest"?"follow":"wander"));
+    if(a.def.shore)a.shoreTimer=rand(20,36);
     a.followTimer=0;a.happy=2;a.hopBoost=1;a.wait=0.5;
     burstSparkles(a.pos,10);sfxChime();
     toast("☀️ Good morning, "+a.def.name+"!");
@@ -3484,7 +3520,7 @@ function doTuck(a){
     // cozy nap right here: under the palms, in the snow, on warm sand, floating in the sea
     a.mode="sleepHere";a.happy=2;
     burstHearts(a.pos,8);sfxChime();
-    const napSpot=a.swimArea?"floating on the gentle waves 🌊"
+    const napSpot=animalInWater(a)?"floating on the gentle waves 🌊"
       :(a.def.loc==="jungle"?"under the big jungle leaves 🌴"
       :(a.def.loc==="arctic"?"curled up in the soft snow ❄️":"on the warm sand 🏖️"));
     if(careCooldown(a,"tuck",20)){addCare(3);toast("🌙 "+a.def.name+" is tucked in "+napSpot+". Sweet dreams! +3",3800);}
@@ -3529,6 +3565,9 @@ function refreshCard(force){
   else if(a.mode==="follow")mood="following you to the house 🏠";
   else if(a.mode==="toBed"||a.mode==="toPad")mood="getting cozy… 🛏️";
   else if(a.happy>0.4)mood="feeling loved 💗💗💗";
+  else if(a.mode==="sand")mood="sunbathing on the sand 🏖️";
+  else if(a.mode==="toSand")mood="crawling onto the sand 🐢";
+  else if(a.mode==="toSea")mood="paddling back to the sea 🌊";
   else mood=isSwimmerDef(d)?"splashing happily 💦":"ready for cuddles "+locOf(d.loc).emoji;
   $("animalSub").textContent=d.species+" · "+mood;
   $("btnFeed").innerHTML=d.food+" Feed<small>"+d.foodName+"</small>";
@@ -4033,6 +4072,36 @@ function updateAnimal(a,dt,t){
       refreshCard(true);
     }
   }
+  else if(a.mode==="toSand"||a.mode==="toSea"){
+    // a slow, determined crawl/paddle across the shoreline
+    const crawl=clamp(1.25-(a.def.scale||1)*0.3,0.7,1.1);
+    a.curSpeed=crawl;
+    const arrived=moveAnimalToward(a,a.shoreTarget,crawl,dt,0.45,1.0);
+    const wantY=animalInWater(a)?a.swimArea.y:shoreSandY(a);
+    a.baseY+=(wantY-a.baseY)*Math.min(1,dt*2.2);
+    if(arrived){
+      a.curSpeed=0;
+      if(a.mode==="toSand"){a.mode="sand";a.baseY=shoreSandY(a);a.shoreTimer=rand(18,34);}
+      else{a.mode="pond";a.baseY=a.swimArea.y;a.shoreTimer=rand(22,40);
+        a.swimWait=rand(1,3);pickSwimTarget(a);}
+    }
+  }
+  else if(a.mode==="sand"){
+    // sunbathing on her own patch of sand: still, reachable, face her if near
+    a.baseY=shoreSandY(a);a.curSpeed=0;
+    const distPlayer=Math.hypot(player.pos.x-a.pos.x,player.pos.z-a.pos.z);
+    if(a.faceTimer>0||(a.def.loc===currentLoc&&distPlayer<9))
+      turnToward(a,Math.atan2(player.pos.x-a.pos.x,player.pos.z-a.pos.z),1.6,dt);
+    a.shoreTimer-=dt;
+    if(a.shoreTimer<=0){
+      const seaCount=animals.filter(o=>o.def.shore&&animalInWater(o)).length;
+      if((a.def.loc===currentLoc&&distPlayer<11)||seaCount>=7)a.shoreTimer=6;
+      else{
+        a.mode="toSea";
+        a.shoreTarget.set(a.swimArea.cx,a.swimArea.y,a.swimArea.cz+a.swimArea.rz*0.45);
+      }
+    }
+  }
   else if(a.mode==="pond"&&a.swimArea){
     /* Gentle, natural swimming: slow steering toward a drifting target,
        long glides and pauses — and when she comes near, they swim over
@@ -4040,6 +4109,18 @@ function updateAnimal(a,dt,t){
     const w=a.swimArea;
     const distPlayer=Math.hypot(player.pos.x-a.pos.x,player.pos.z-a.pos.z);
     const nearHer=a.def.loc===currentLoc&&distPlayer<12;
+    if(a.def.shore){
+      a.shoreTimer-=dt;
+      if(a.shoreTimer<=0){
+        const sandCount=animals.filter(o=>o.def.shore&&!animalInWater(o)).length;
+        if(nearHer||sandCount>=7)a.shoreTimer=6; // stay and visit / keep the balance
+        else{
+          const o=locOf(a.def.loc).origin;
+          a.mode="toSand";
+          a.shoreTarget.set(o[0]+a.def.pos[0],shoreSandY(a),o[1]+a.def.pos[1]);
+        }
+      }
+    }
     let wantSpeed=0;
     if(a.faceTimer>0||nearHer){
       // come to her: aim for a spot just in front of her, kept in the water
@@ -4101,7 +4182,7 @@ function updateAnimal(a,dt,t){
     a.body.position.y=(a.mode==="sleep"?0.05:0)+breathe*0.4;
     if(Math.random()<dt*0.55)
       spawnParticle(TEX.zzz,V3(a.pos.x+0.4,a.pos.y+1.5,a.pos.z),V3(0.25,0.65,0),2.2,0.65,0.12);
-  }else if(a.swimArea){
+  }else if(animalInWater(a)){
     // water friends: slow bobbing and rolling with the little waves
     bobY+=Math.sin(t*1.25+a.phase)*0.055;
     a.body.rotation.z=Math.sin(t*0.9+a.phase)*0.035;
@@ -4129,7 +4210,7 @@ function updateAnimal(a,dt,t){
     a.body.rotation.z=0;
     if(a.movingNow){
       a.phase+=dt*hopSpeed;
-      const hopH=a.def.kind==="bunny"?0.34:0.16;
+      const hopH=a.def.kind==="bunny"?0.34:(a.def.kind==="turtle"?0.05:0.16); // turtles crawl, not hop
       bobY+=Math.abs(Math.sin(a.phase))*hopH;
       squash=1+Math.sin(a.phase*2)*0.05;
       a.body.rotation.x=Math.sin(a.phase)*0.05;
@@ -4153,11 +4234,11 @@ function updateAnimal(a,dt,t){
   a.body.scale.set(2-squash>1.12?1.06:1/Math.sqrt(squash),squash,1/Math.sqrt(squash));
   // tail wag / flipper paddle / ear twitch / blink — all slow and smooth.
   // Tail speed follows how fast they're actually moving.
-  const tailRate=a.swimArea?1.6+(a.curSpeed||0)*2.4+(a.happy>0?1.6:0)
+  const tailRate=animalInWater(a)?1.6+(a.curSpeed||0)*2.4+(a.happy>0?1.6:0)
                             :(a.happy>0?8:3.6);
   a.tailPhase+=dt*tailRate;
   if(a.built.tail)
-    a.built.tail.rotation.y=Math.sin(a.tailPhase)*(a.swimArea?0.34:(a.happy>0?0.55:0.28));
+    a.built.tail.rotation.y=Math.sin(a.tailPhase)*(animalInWater(a)?0.34:(a.happy>0?0.55:0.28));
   if(a.built.flippers)a.built.flippers.forEach((f,i)=>{
     f.rotation.z=(f.userData.baseRotZ||0)+Math.sin(a.tailPhase+i*Math.PI)*0.17;
   });
@@ -4494,9 +4575,9 @@ function updateNearestAndHint(){
     hint=hangouts.find(h=>h.loc===currentLoc).emoji+" That's your "+
       hangouts.find(h=>h.loc===currentLoc).name+" — walk right in and hang out!";
   else if(currentAnimal)hint=currentAnimal.def.emoji+" Say hello to "+currentAnimal.def.name+"!";
-  else if(playerSwimming())hint="🏊 You're swimming! Splash 🐬 and Finley 🦈 will swim over to you";
+  else if(playerSwimming())hint="🏊 You're swimming! The sea turtles 🐢, Splash 🐬 and Finley 🦈 will swim over to you";
   else if(playerWading())hint="🐸 The swamp! Squelch through the long grass and lily pads";
-  else if(currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,7))hint="🌊 Walk into the ocean to swim with dolphins & sharks!";
+  else if(currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,7))hint="🌊 Sea turtles on the sand and in the sea! Walk into the ocean to swim with them 🐢";
   else if(currentLoc==="jungle"&&Math.hypot((player.pos.x-444)/21,(player.pos.z-12)/16)<1)hint="🐊 Snap the crocodile's pool — he'll swim over to say hello!";
   else if(currentLoc==="jungle"&&Math.hypot(player.pos.x-388,player.pos.z+26)<26)hint="🐸 The swamp is this way — long grass, lily pads, squelchy mud!";
   else if(currentLoc==="arctic"&&inLocWater("arctic",player.pos.x,player.pos.z,5))hint="🧊 The frozen pond — Misty the seal slides here!";
