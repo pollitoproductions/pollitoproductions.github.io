@@ -423,6 +423,79 @@ function inLocWater(locId,wx,wz,pad){
 function isSwimmerDef(def){return !!(def.pond||def.swim);}
 const colliders=[]; // {x,z,r}
 const hangouts=[]; // enterable hang-out houses in jungle / arctic / beach
+/* ---- dollhouse cutaway ----
+   No milky transparent walls: while she's inside a building, only the
+   walls standing between the camera and her fade fully away (with their
+   windows, trim and door), the roof lifts off, and every other wall
+   stays solid so the room still feels like a room. Walk out and the
+   whole house is solid again. A building descriptor is
+   {group, isActive:()=>player is inside}; each registered piece hides
+   when a wall plane separates camera from player (planes are
+   [axis, localValue] pairs), or always while inside (mode:"roof"),
+   or when a custom condition says so (bungalow loft / stairs). */
+const cutaways=[];
+const cutawayWindowMats=[]; // cloned window glass, kept glowing at night
+function registerCutaway(building,objs,opts){
+  opts=opts||{};
+  const meshes=[],mats=[];
+  (Array.isArray(objs)?objs:[objs]).forEach(o=>{
+    if(!o)return;
+    o.traverse(m=>{
+      if(!m.isMesh)return;
+      meshes.push(m);
+      const cloneOne=orig=>{
+        const c=orig.clone();
+        c.transparent=false;c.opacity=1;c.depthWrite=true;
+        mats.push({mat:c,base:orig.opacity});
+        if(orig.userData&&orig.userData.cutWindow)cutawayWindowMats.push(c);
+        return c;
+      };
+      m.material=Array.isArray(m.material)?m.material.map(cloneOne):cloneOne(m.material);
+    });
+  });
+  cutaways.push({building:building,meshes:meshes,mats:mats,
+    planes:opts.planes||[],mode:opts.mode||"wall",condition:opts.condition||null,
+    opacity:1,applied:null});
+}
+function updateCutaways(dt){
+  const buildings=new Set(cutaways.map(i=>i.building));
+  buildings.forEach(b=>{
+    b.active=!!(b.isActive&&b.isActive());
+    if(b.active){
+      b.group.updateMatrixWorld(true);
+      b.camLocal=b.group.worldToLocal(camera.position.clone());
+      b.playerLocal=b.group.worldToLocal(V3(player.pos.x,player.floorY+1.2,player.pos.z));
+    }
+  });
+  for(const item of cutaways){
+    const b=item.building;
+    let hide=false;
+    if(b.active){
+      if(item.mode==="roof")hide=true;
+      else if(item.condition)hide=!!item.condition(b);
+      else hide=item.planes.some(p=>(b.camLocal[p[0]]-p[1])*(b.playerLocal[p[0]]-p[1])<0);
+    }
+    const target=hide?0:1;
+    item.opacity+=(target-item.opacity)*Math.min(1,dt*14);
+    if(Math.abs(target-item.opacity)<0.02)item.opacity=target;
+    if(item.opacity===item.applied)continue;
+    item.applied=item.opacity;
+    const vis=item.opacity>0.02;
+    item.meshes.forEach(m=>{
+      if(m.userData.cutCast===undefined)m.userData.cutCast=m.castShadow;
+      // only restore what the cutaway itself hid, so things that are
+      // meant to stay hidden (the tuck-in blanket) stay hidden
+      if(!vis&&m.visible){m.visible=false;m.userData.cutHidden=true;}
+      else if(vis&&m.userData.cutHidden){m.visible=true;m.userData.cutHidden=false;}
+      m.castShadow=m.userData.cutCast&&item.opacity>0.5;
+    });
+    item.mats.forEach(e=>{
+      e.mat.opacity=e.base*item.opacity;
+      e.mat.transparent=item.opacity<0.99||e.base<1;
+      e.mat.depthWrite=item.opacity>=0.99;
+    });
+  }
+}
 const swayThings=[]; // {obj,phase,amt,base}
 const treePositions=[];
 const wisteriaSpots=[]; // {x,y,z,s} hanging clusters, instanced later
@@ -711,10 +784,11 @@ const house=new THREE.Group();
 house.position.copy(HOUSE_POS);
 house.rotation.y=Math.atan2(-HOUSE_POS.x,-HOUSE_POS.z); // front (+Z local) faces meadow center
 scene.add(house);
-const wallMat=mat(0xfff1dc,{transparent:true});
-const partitionMat=mat(0xffe3ef,{transparent:true});
-const roofMat=mat(0xd97b9f,{transparent:true});
-const trimMat=mat(0xffffff,{transparent:true});
+const forestBuilding={group:house,isActive:()=>isInsideHouse(player.pos)};
+const wallMat=mat(0xfff1dc);
+const partitionMat=mat(0xffe3ef);
+const roofMat=mat(0xd97b9f);
+const trimMat=mat(0xffffff);
 function hbox(w,h,d,m,x,y,z){
   const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
   b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;house.add(b);return b;
@@ -729,46 +803,58 @@ houseRug(1.8,1.1,3.3,0xffc7dd);houseRug(1.8,1.1,2.3,0xfff0f7,0.34);
 houseRug(-6.05,-2.1,1.95,0xffb7d5);houseRug(-6.05,-2.1,1.3,0xfff0f7,0.34);
 const runner=houseRug(0,4.7,1.5,0xa8ddf7);runner.scale.set(1,1.7,1);
 // outer walls (front has a real door gap x in [-1.35,1.35])
-hbox(18,4.6,0.4,wallMat,0,2.6,-6.5);               // back
-hbox(0.4,4.6,13,wallMat,-9,2.6,0);                 // left
-hbox(0.4,4.6,13,wallMat,9,2.6,0);                  // right
-hbox(7.65,4.6,0.4,wallMat,-5.175,2.6,6.5);         // front left
-hbox(7.65,4.6,0.4,wallMat,5.175,2.6,6.5);          // front right
-hbox(2.7,1.2,0.4,wallMat,0,4.3,6.5);               // lintel over door
+// each wall is a cutaway piece: it vanishes only while it stands
+// between the camera and her, so she is never behind a see-through wall
+registerCutaway(forestBuilding,hbox(18,4.6,0.4,wallMat,0,2.6,-6.5),{planes:[["z",-6.5]]});               // back
+registerCutaway(forestBuilding,hbox(0.4,4.6,13,wallMat,-9,2.6,0),{planes:[["x",-9]]});                 // left
+registerCutaway(forestBuilding,hbox(0.4,4.6,13,wallMat,9,2.6,0),{planes:[["x",9]]});                   // right
+registerCutaway(forestBuilding,hbox(7.65,4.6,0.4,wallMat,-5.175,2.6,6.5),{planes:[["z",6.5]]});         // front left
+registerCutaway(forestBuilding,hbox(7.65,4.6,0.4,wallMat,5.175,2.6,6.5),{planes:[["z",6.5]]});          // front right
+registerCutaway(forestBuilding,hbox(2.7,1.2,0.4,wallMat,0,4.3,6.5),{planes:[["z",6.5]]});               // lintel over door
 // partition walls making her separate bedroom (doorway x in [-5.7,-3.7] at z=1)
-hbox(0.35,4.6,7.5,partitionMat,-3.2,2.6,-2.75);    // bedroom east wall, z -6.5..1
-hbox(3.3,4.6,0.35,partitionMat,-7.35,2.6,1);       // bedroom south wall, x -9..-5.7
-hbox(0.5,4.6,0.35,partitionMat,-3.45,2.6,1);       // stub x -3.7..-3.2
-hbox(2.0,1.15,0.35,partitionMat,-4.7,4.32,1);      // lintel over bedroom door
-// corner trims + door frames
-[[-9,-6.5],[9,-6.5],[-9,6.5],[9,6.5]].forEach(p=>hbox(0.55,4.8,0.55,trimMat,p[0],2.6,p[1]));
-hbox(0.34,3.6,0.55,trimMat,-1.5,2.1,6.5);hbox(0.34,3.6,0.55,trimMat,1.5,2.1,6.5);
-hbox(3.4,0.4,0.55,trimMat,0,3.85,6.5);
-hbox(0.3,3.5,0.5,trimMat,-5.85,2.05,1);hbox(0.3,3.5,0.5,trimMat,-3.55,2.05,1);
-hbox(2.6,0.36,0.5,trimMat,-4.7,3.85,1);
+registerCutaway(forestBuilding,hbox(0.35,4.6,7.5,partitionMat,-3.2,2.6,-2.75),{planes:[["x",-3.2]]});    // bedroom east wall, z -6.5..1
+registerCutaway(forestBuilding,hbox(3.3,4.6,0.35,partitionMat,-7.35,2.6,1),{planes:[["z",1]]});       // bedroom south wall, x -9..-5.7
+registerCutaway(forestBuilding,hbox(0.5,4.6,0.35,partitionMat,-3.45,2.6,1),{planes:[["z",1]]});       // stub x -3.7..-3.2
+registerCutaway(forestBuilding,hbox(2.0,1.15,0.35,partitionMat,-4.7,4.32,1),{planes:[["z",1]]});      // lintel over bedroom door
+// corner trims + door frames (go with whichever of their walls goes)
+[[-9,-6.5],[9,-6.5],[-9,6.5],[9,6.5]].forEach(p=>
+  registerCutaway(forestBuilding,hbox(0.55,4.8,0.55,trimMat,p[0],2.6,p[1]),{planes:[["x",p[0]],["z",p[1]]]}));
+registerCutaway(forestBuilding,[
+  hbox(0.34,3.6,0.55,trimMat,-1.5,2.1,6.5),hbox(0.34,3.6,0.55,trimMat,1.5,2.1,6.5),
+  hbox(3.4,0.4,0.55,trimMat,0,3.85,6.5)],{planes:[["z",6.5]]});
+registerCutaway(forestBuilding,[
+  hbox(0.3,3.5,0.5,trimMat,-5.85,2.05,1),hbox(0.3,3.5,0.5,trimMat,-3.55,2.05,1),
+  hbox(2.6,0.36,0.5,trimMat,-4.7,3.85,1)],{planes:[["z",1]]});
 // heart sign over her bedroom door (living-room side)
-hbox(1.7,0.85,0.14,mat(0xffffff),-4.7,4.35,1.28);
-ball(0.24,0xff6b9d,-4.7,4.32,1.42,1,1,0.45,house);
-ball(0.17,0xff6b9d,-4.92,4.5,1.42,1,1,0.45,house);
-ball(0.17,0xff6b9d,-4.48,4.5,1.42,1,1,0.45,house);
+registerCutaway(forestBuilding,[
+  hbox(1.7,0.85,0.14,mat(0xffffff),-4.7,4.35,1.28),
+  ball(0.24,0xff6b9d,-4.7,4.32,1.42,1,1,0.45,house),
+  ball(0.17,0xff6b9d,-4.92,4.5,1.42,1,1,0.45,house),
+  ball(0.17,0xff6b9d,-4.48,4.5,1.42,1,1,0.45,house)],{planes:[["z",1]]});
 // open doors (swung inward) + heart wreath + welcome mat
 const door=hbox(2.5,3.4,0.16,mat(0x7ec8f7),-2.35,2.0,5.85);door.rotation.y=1.15;
+registerCutaway(forestBuilding,door,{planes:[["z",6.5]]});
 const bedDoor=hbox(1.9,3.3,0.14,mat(0xffb7d5),-6.35,1.95,0.1);bedDoor.rotation.y=-0.95;
-ball(0.22,0xff6b9d,0,3.05,6.82,1,1,0.45,house);
-ball(0.16,0xff6b9d,-0.2,3.22,6.82,1,1,0.45,house);
-ball(0.16,0xff6b9d,0.2,3.22,6.82,1,1,0.45,house);
+registerCutaway(forestBuilding,bedDoor,{planes:[["z",1],["x",-3.2]]});
+registerCutaway(forestBuilding,[
+  ball(0.22,0xff6b9d,0,3.05,6.82,1,1,0.45,house),
+  ball(0.16,0xff6b9d,-0.2,3.22,6.82,1,1,0.45,house),
+  ball(0.16,0xff6b9d,0.2,3.22,6.82,1,1,0.45,house)],{planes:[["z",6.5]]});
 hbox(3.2,0.1,1.7,mat(0xffb7d5),0,0.36,7.6);
 // roof (pyramid) + chimney + weather vane heart
 const roof=new THREE.Mesh(new THREE.ConeGeometry(13.6,5.2,4),roofMat);
 roof.position.y=7.5;roof.rotation.y=Math.PI/4;roof.scale.set(1,1,0.75);
 roof.castShadow=true;house.add(roof);
-hbox(19.2,0.42,14.2,trimMat,0,4.95,0);
-const chimney=hbox(1.1,3.0,1.1,mat(0xe8a0a0),7.4,8.0,4.4);
-hbox(1.4,0.35,1.4,trimMat,7.4,9.6,4.4);
-ball(0.42,0xff6b9d,0,10.75,0,1,1,0.55,house);
-cyl(0.06,0.06,0.9,0xffffff,0,10.2,0,house,8);
+// the whole roof lifts off while she's inside — no see-through ceiling
+registerCutaway(forestBuilding,[roof,
+  hbox(19.2,0.42,14.2,trimMat,0,4.95,0),
+  hbox(1.1,3.0,1.1,mat(0xe8a0a0),7.4,8.0,4.4), // chimney
+  hbox(1.4,0.35,1.4,trimMat,7.4,9.6,4.4),
+  ball(0.42,0xff6b9d,0,10.75,0,1,1,0.55,house),
+  cyl(0.06,0.06,0.9,0xffffff,0,10.2,0,house,8)],{mode:"roof"});
 // windows (glow at night)
-const windowMat=mat(0xbfeaff,{emissive:0xffd98a,emissiveIntensity:0.12,transparent:true});
+const windowMat=mat(0xbfeaff,{emissive:0xffd98a,emissiveIntensity:0.12});
+windowMat.userData.cutWindow=true;
 function makeWindow(x,y,z,ry){
   const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;house.add(g);
   const frame=new THREE.Mesh(new THREE.BoxGeometry(1.9,1.9,0.16),trimMat);frame.castShadow=true;g.add(frame);
@@ -779,10 +865,11 @@ function makeWindow(x,y,z,ry){
   for(let i=0;i<4;i++)ball(0.17,[0xff9ec6,0xffe27a,0xff8fa8,0xc3a6f5][i],-0.66+i*0.44,-0.82,0.32,1,0.85,1,g);
   return g;
 }
-makeWindow(-5.8,2.9,6.55,0);makeWindow(5.8,2.9,6.55,0);
-makeWindow(-9.05,2.9,-3.8,-Math.PI/2);makeWindow(-9.05,2.9,3.8,-Math.PI/2);
-makeWindow(9.05,2.9,-3.8,Math.PI/2);makeWindow(9.05,2.9,1.2,Math.PI/2);
-makeWindow(-6.2,2.9,-6.55,Math.PI);makeWindow(2.8,2.9,-6.55,Math.PI);makeWindow(7,2.9,-6.55,Math.PI);
+// each window goes with the wall it sits in
+registerCutaway(forestBuilding,[makeWindow(-5.8,2.9,6.55,0),makeWindow(5.8,2.9,6.55,0)],{planes:[["z",6.5]]});
+registerCutaway(forestBuilding,[makeWindow(-9.05,2.9,-3.8,-Math.PI/2),makeWindow(-9.05,2.9,3.8,-Math.PI/2)],{planes:[["x",-9]]});
+registerCutaway(forestBuilding,[makeWindow(9.05,2.9,-3.8,Math.PI/2),makeWindow(9.05,2.9,1.2,Math.PI/2)],{planes:[["x",9]]});
+registerCutaway(forestBuilding,[makeWindow(-6.2,2.9,-6.55,Math.PI),makeWindow(2.8,2.9,-6.55,Math.PI),makeWindow(7,2.9,-6.55,Math.PI)],{planes:[["z",-6.5]]});
 // bushes by the door and walls
 makeBushLocal(-4.8,7.7,1.0);makeBushLocal(4.8,7.7,1.0);
 makeBushLocal(-9.9,3,0.9);makeBushLocal(9.9,3,0.9);makeBushLocal(-9.9,-4,0.9);makeBushLocal(9.9,-4,0.9);
@@ -878,18 +965,21 @@ let bedBlanket=null,dresserGroup=null,herBedGroup=null;
   const shade=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.52,14,1,true),
     mat(0xffd9ec,{emissive:0xffa8c8,emissiveIntensity:0.45,side:THREE.DoubleSide}));
   shade.position.y=1.5;lamp.add(shade);
-  // garland + picture in her room
+  // garland + picture in her room (they go with their walls)
+  const roomGarland=[];
   for(let i=0;i<=12;i++){
     const t=i/12;
-    ball(0.13,[0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],
-      lerp(-8.6,-3.8,t),4.15-Math.sin(t*Math.PI)*0.5,-6.22,1,1,1,house);
+    roomGarland.push(ball(0.13,[0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],
+      lerp(-8.6,-3.8,t),4.15-Math.sin(t*Math.PI)*0.5,-6.22,1,1,1,house));
   }
+  registerCutaway(forestBuilding,roomGarland,{planes:[["z",-6.5]]});
   const pic=new THREE.Group();pic.position.set(-3.42,2.9,-1.6);pic.rotation.y=-Math.PI/2;house.add(pic);
   box(1.4,1.4,0.1,0xffffff,0,0,0,pic);
   box(1.14,1.14,0.13,0xffc7dd,0,0,0,pic);
   ball(0.34,0xff6b9d,0,0.02,0.1,1,1,0.4,pic);
   ball(0.22,0xff6b9d,-0.24,0.28,0.1,1,1,0.4,pic);
   ball(0.22,0xff6b9d,0.24,0.28,0.1,1,1,0.4,pic);
+  registerCutaway(forestBuilding,pic,{planes:[["x",-3.2]]});
 })();
 /* ---- main room: fireplace + couch, tea table, shelf, lamp ---- */
 const fireGroup=new THREE.Group();fireGroup.position.set(8.55,0.3,5.15);fireGroup.rotation.y=-Math.PI/2;house.add(fireGroup);
@@ -936,17 +1026,20 @@ cyl(0.11,0.11,0.9,0x8a5a3b,0,0.42,0.42,fireGroup,8).rotation.z=Math.PI/2;
   const shade=new THREE.Mesh(new THREE.ConeGeometry(0.62,0.75,16,1,true),
     mat(0xffe3a8,{emissive:0xffc96b,emissiveIntensity:0.35,side:THREE.DoubleSide}));
   shade.position.y=1.95;lamp.add(shade);
-  // garland across the main back wall
+  // garland across the main back wall (goes with that wall)
+  const mainGarland=[];
   for(let i=0;i<=16;i++){
     const t2=i/16,x=lerp(-2.4,8.5,t2),y=4.15-Math.sin(t2*Math.PI)*0.55;
-    ball(0.14,bookCols[i%6],x,y,-6.22,1,1,1,house);
+    mainGarland.push(ball(0.14,bookCols[i%6],x,y,-6.22,1,1,1,house));
   }
-  // pictures
-  [[-8.78,2.9,3.8,Math.PI/2,0xffb7d5],[8.78,2.9,-1.2,-Math.PI/2,0xa8ddf7],[-2.98,2.9,-3.4,Math.PI/2,0xc9e8bc]].forEach(p=>{
+  registerCutaway(forestBuilding,mainGarland,{planes:[["z",-6.5]]});
+  // pictures (each goes with the wall it hangs on)
+  [[-8.78,2.9,3.8,Math.PI/2,0xffb7d5,["x",-9]],[8.78,2.9,-1.2,-Math.PI/2,0xa8ddf7,["x",9]],[-2.98,2.9,-3.4,Math.PI/2,0xc9e8bc,["x",-3.2]]].forEach(p=>{
     const g=new THREE.Group();g.position.set(p[0],p[1],p[2]);g.rotation.y=p[3];house.add(g);
     box(1.3,1.3,0.1,0xffffff,0,0,0,g);
     box(1.05,1.05,0.13,p[4],0,0,0,g);
     ball(0.3,0xffffff,0,0.05,0.1,1,1,0.4,g);
+    registerCutaway(forestBuilding,g,{planes:[p[5]]});
   });
 })();
 /* ---- wisteria: hanging purple clusters on trees, forest edge & house ---- */
@@ -1639,7 +1732,8 @@ function makePalm(g,x,z,s,lean,frondCol){
 /* ================= hang-out houses: a house in every location =================
    Jungle treehouse hut, arctic cozy cabin, and the beach's two-floor
    bungalow (stairs up to a loft bed). Walk in, hang out, sit or lay
-   on the bed — same as her forest bedroom. Roofs fade dollhouse-style. */
+   on the bed — same as her forest bedroom. Dollhouse cutaway inside:
+   the wall between camera and her vanishes, the rest stay solid. */
 function buildHangout(cfg){
   const o=locOf(cfg.loc).origin;
   const g=new THREE.Group();
@@ -1648,9 +1742,14 @@ function buildHangout(cfg){
   scene.add(g);
   const W=cfg.w,D=cfg.d,HW=W/2,HD=D/2;
   const wallH=cfg.twoFloor?8.8:4.4;
-  const wallMatH=mat(cfg.wall,{transparent:true});
-  const trimMatH=mat(cfg.trim,{transparent:true});
-  const roofMatH=mat(cfg.roof,{transparent:true});
+  const cutBuilding={group:g,isActive:()=>{
+    if(currentLoc!==cfg.loc)return false;
+    const l=g.worldToLocal(player.pos.clone());
+    return Math.abs(l.x)<HW-0.3&&Math.abs(l.z)<HD-0.3;
+  }};
+  const wallMatH=mat(cfg.wall);
+  const trimMatH=mat(cfg.trim);
+  const roofMatH=mat(cfg.roof);
   function hb(w,h,d,m,x,y,z){
     const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
     b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;g.add(b);return b;
@@ -1666,54 +1765,71 @@ function buildHangout(cfg){
       cyl(0.22,0.26,1.5,0x8a5a3b,p[0],-0.35,p[1],g,9));
     hb(W*0.72,0.3,2.6,mat(cfg.floor),0,0.16,HD+1.3); // porch deck
     for(let i=0;i<3;i++)hb(3.2,0.22,0.85,mat(0xc99a68),0,0.24-i*0.16,HD+2.9+i*0.72);
-    [-HW*0.72+0.3,HW*0.72-0.3].forEach(x=>
+    // porch posts + porch roof go with the front wall in the cutaway
+    const porchFront=[-HW*0.72+0.3,HW*0.72-0.3].map(x=>
       cyl(0.13,0.13,cfg.twoFloor?4.6:3.4,0x8a5a3b,x,cfg.twoFloor?2.5:2.0,HD+2.3,g,8));
-    if(!cfg.twoFloor)hb(W*0.78,0.22,3.1,roofMatH,0,3.78,HD+1.25); // porch roof (balcony covers the bungalow porch)
+    if(!cfg.twoFloor)porchFront.push(hb(W*0.78,0.22,3.1,roofMatH,0,3.78,HD+1.25)); // porch roof (balcony covers the bungalow porch)
+    registerCutaway(cutBuilding,porchFront,{planes:[["z",HD]]});
   }
   if(cfg.style==="arctic"){ // snowy mound base + icicles under the eaves
     ball(HW+1.6,0xffffff,0,-0.5,0,1,0.32,0.82,g);
+    const icicles=[];
     for(let i=0;i<9;i++){
       const ic=new THREE.Mesh(new THREE.ConeGeometry(0.13,rand(0.7,1.3),7),
         mat(0xcfeaf7,{transparent:true,opacity:0.92,roughness:0.25}));
       ic.position.set(-HW+0.8+i*(W-1.6)/8,wallH-0.35,HD+0.55);ic.rotation.x=Math.PI;g.add(ic);
+      icicles.push(ic);
     }
+    registerCutaway(cutBuilding,icicles,{planes:[["z",HD]]});
   }
-  /* ---- walls (front has a real door gap) ---- */
-  hb(W,wallH,0.4,wallMatH,0,wallH/2+0.3,-HD);                 // back
-  hb(0.4,wallH,D,wallMatH,-HW,wallH/2+0.3,0);                 // left
-  hb(0.4,wallH,D,wallMatH,HW,wallH/2+0.3,0);                  // right
-  hb(HW-1.35,wallH,0.4,wallMatH,-(1.35+(HW-1.35)/2),wallH/2+0.3,HD);
-  hb(HW-1.35,wallH,0.4,wallMatH,(1.35+(HW-1.35)/2),wallH/2+0.3,HD);
-  hb(2.7,wallH-3.4,0.4,wallMatH,0,3.7+(wallH-3.4)/2,HD);      // above the door
-  [[-HW,-HD],[HW,-HD],[-HW,HD],[HW,HD]].forEach(p=>hb(0.55,wallH+0.2,0.55,trimMatH,p[0],wallH/2+0.3,p[1]));
-  hb(0.34,3.6,0.55,trimMatH,-1.5,2.1,HD);hb(0.34,3.6,0.55,trimMatH,1.5,2.1,HD);
-  hb(3.4,0.4,0.55,trimMatH,0,3.85,HD);
-  if(cfg.twoFloor)hb(W+0.5,0.42,D+0.5,trimMatH,0,4.62,0);      // band between floors
+  /* ---- walls (front has a real door gap) ----
+     Cutaway pieces: a wall vanishes only while it stands between the
+     camera and her (both bungalow floors share these tall walls). */
+  registerCutaway(cutBuilding,hb(W,wallH,0.4,wallMatH,0,wallH/2+0.3,-HD),{planes:[["z",-HD]]});                 // back
+  registerCutaway(cutBuilding,hb(0.4,wallH,D,wallMatH,-HW,wallH/2+0.3,0),{planes:[["x",-HW]]});                 // left
+  registerCutaway(cutBuilding,hb(0.4,wallH,D,wallMatH,HW,wallH/2+0.3,0),{planes:[["x",HW]]});                   // right
+  registerCutaway(cutBuilding,[
+    hb(HW-1.35,wallH,0.4,wallMatH,-(1.35+(HW-1.35)/2),wallH/2+0.3,HD),
+    hb(HW-1.35,wallH,0.4,wallMatH,(1.35+(HW-1.35)/2),wallH/2+0.3,HD),
+    hb(2.7,wallH-3.4,0.4,wallMatH,0,3.7+(wallH-3.4)/2,HD)],{planes:[["z",HD]]});      // front + above the door
+  [[-HW,-HD],[HW,-HD],[-HW,HD],[HW,HD]].forEach(p=>
+    registerCutaway(cutBuilding,hb(0.55,wallH+0.2,0.55,trimMatH,p[0],wallH/2+0.3,p[1]),{planes:[["x",p[0]],["z",p[1]]]}));
+  registerCutaway(cutBuilding,[
+    hb(0.34,3.6,0.55,trimMatH,-1.5,2.1,HD),hb(0.34,3.6,0.55,trimMatH,1.5,2.1,HD),
+    hb(3.4,0.4,0.55,trimMatH,0,3.85,HD)],{planes:[["z",HD]]});
+  // band between floors is a solid plate: it lifts away with the roof
+  if(cfg.twoFloor)registerCutaway(cutBuilding,hb(W+0.5,0.42,D+0.5,trimMatH,0,4.62,0),{mode:"roof"});
   // open door, heart sign, welcome mat
   const door=hb(2.5,3.4,0.16,mat(cfg.accent),-2.35,2.0,HD-0.65);door.rotation.y=1.15;
-  ball(0.24,cfg.accent,0,4.25,HD+0.32,1,1,0.45,g);
-  ball(0.17,cfg.accent,-0.22,4.43,HD+0.32,1,1,0.45,g);
-  ball(0.17,cfg.accent,0.22,4.43,HD+0.32,1,1,0.45,g);
+  registerCutaway(cutBuilding,[door,
+    ball(0.24,cfg.accent,0,4.25,HD+0.32,1,1,0.45,g),
+    ball(0.17,cfg.accent,-0.22,4.43,HD+0.32,1,1,0.45,g),
+    ball(0.17,cfg.accent,0.22,4.43,HD+0.32,1,1,0.45,g)],{planes:[["z",HD]]});
   hb(3.2,0.1,1.7,mat(cfg.accent),0,0.4,HD+1.15);
   /* ---- roof ---- */
   const roofH=cfg.twoFloor?4.4:3.7;
   const roof=new THREE.Mesh(new THREE.ConeGeometry(W*0.8,roofH,4),roofMatH);
   roof.position.y=wallH+0.3+roofH/2;roof.rotation.y=Math.PI/4;roof.scale.set(1,1,D/W);
   roof.castShadow=true;g.add(roof);
-  hb(W+1.1,0.42,D+1.1,trimMatH,0,wallH+0.42,0);
-  ball(0.4,cfg.accent,0,wallH+0.3+roofH+0.25,0,1,1,0.55,g);   // heart on top
+  // the whole roof lifts off while she's inside — no see-through ceiling
+  const roofPieces=[roof,
+    hb(W+1.1,0.42,D+1.1,trimMatH,0,wallH+0.42,0),
+    ball(0.4,cfg.accent,0,wallH+0.3+roofH+0.25,0,1,1,0.55,g)];   // heart on top
   if(cfg.style==="arctic"){ // chimney with a snowy cap
-    hb(1.05,2.8,1.05,mat(0xe8a0a0),HW-2.2,wallH+1.7,-HD+2.4);
-    hb(1.35,0.4,1.35,mat(0xffffff),HW-2.2,wallH+3.2,-HD+2.4);
+    roofPieces.push(hb(1.05,2.8,1.05,mat(0xe8a0a0),HW-2.2,wallH+1.7,-HD+2.4));
+    roofPieces.push(hb(1.35,0.4,1.35,mat(0xffffff),HW-2.2,wallH+3.2,-HD+2.4));
   }
+  registerCutaway(cutBuilding,roofPieces,{mode:"roof"});
   if(cfg.style==="jungle"){ // bamboo poles + vines and orchids round the eaves
+    const frontDecor=[];
     for(let i=0;i<7;i++){
-      cyl(0.11,0.11,wallH,0xc9b06a,-HW+0.7+i*(W-1.4)/6,wallH/2+0.3,HD+0.28,g,8);
+      frontDecor.push(cyl(0.11,0.11,wallH,0xc9b06a,-HW+0.7+i*(W-1.4)/6,wallH/2+0.3,HD+0.28,g,8));
       const vx=-HW+1+i*(W-2)/6,len=rand(1.1,2.1);
-      cyl(0.04,0.04,len,0x2e7a52,vx,wallH+0.2-len/2,HD+0.75,g,5);
-      ball(0.2,0x35b06a,vx,wallH+0.1-len,HD+0.75,1,1.3,1,g);
-      ball(0.15,[0xff6b9d,0xffab4a,0xc9aef2][i%3],vx,wallH-len-0.05,HD+0.78,1,1,1,g);
+      frontDecor.push(cyl(0.04,0.04,len,0x2e7a52,vx,wallH+0.2-len/2,HD+0.75,g,5));
+      frontDecor.push(ball(0.2,0x35b06a,vx,wallH+0.1-len,HD+0.75,1,1.3,1,g));
+      frontDecor.push(ball(0.15,[0xff6b9d,0xffab4a,0xc9aef2][i%3],vx,wallH-len-0.05,HD+0.78,1,1,1,g));
     }
+    registerCutaway(cutBuilding,frontDecor,{planes:[["z",HD]]});
   }
   /* ---- windows (glow warm at night) ---- */
   function win(x,y,z,ry){
@@ -1732,36 +1848,55 @@ function buildHangout(cfg){
         sh.position.set(1.22*sd,0,0.05);wg.add(sh);
       });
     }
+    return wg;
   }
-  win(-HW+2.6,2.9,HD+0.05,0);win(HW-2.6,2.9,HD+0.05,0);
-  win(-HW-0.05,2.9,-2.4,-Math.PI/2);win(HW+0.05,2.9,-2.4,Math.PI/2);
-  win(-2.8,2.9,-HD-0.05,Math.PI);win(2.8,2.9,-HD-0.05,Math.PI);
+  // each window goes with the wall it sits in, on both floors
+  registerCutaway(cutBuilding,[win(-HW+2.6,2.9,HD+0.05,0),win(HW-2.6,2.9,HD+0.05,0)],{planes:[["z",HD]]});
+  registerCutaway(cutBuilding,win(-HW-0.05,2.9,-2.4,-Math.PI/2),{planes:[["x",-HW]]});
+  registerCutaway(cutBuilding,win(HW+0.05,2.9,-2.4,Math.PI/2),{planes:[["x",HW]]});
+  registerCutaway(cutBuilding,[win(-2.8,2.9,-HD-0.05,Math.PI),win(2.8,2.9,-HD-0.05,Math.PI)],{planes:[["z",-HD]]});
   if(cfg.twoFloor){ // upstairs windows + a flower balcony over the porch
-    win(-HW+2.6,7.0,HD+0.05,0);win(HW-2.6,7.0,HD+0.05,0);win(0,7.1,HD+0.05,0);
-    win(-HW-0.05,7.0,-2.4,-Math.PI/2);win(HW+0.05,7.0,-2.4,Math.PI/2);
-    win(0,7.1,-HD-0.05,Math.PI);
-    hb(W*0.72,0.26,2.2,mat(cfg.floor),0,4.72,HD+1.1); // balcony floor
-    for(let i=0;i<9;i++)cyl(0.05,0.05,0.95,0xffffff,-W*0.34+i*W*0.085,5.3,HD+2.1,g,6);
-    hb(W*0.72,0.13,0.13,mat(0xffffff),0,5.8,HD+2.1);
+    registerCutaway(cutBuilding,[win(-HW+2.6,7.0,HD+0.05,0),win(HW-2.6,7.0,HD+0.05,0),win(0,7.1,HD+0.05,0)],{planes:[["z",HD]]});
+    registerCutaway(cutBuilding,win(-HW-0.05,7.0,-2.4,-Math.PI/2),{planes:[["x",-HW]]});
+    registerCutaway(cutBuilding,win(HW+0.05,7.0,-2.4,Math.PI/2),{planes:[["x",HW]]});
+    registerCutaway(cutBuilding,win(0,7.1,-HD-0.05,Math.PI),{planes:[["z",-HD]]});
+    const balcony=[hb(W*0.72,0.26,2.2,mat(cfg.floor),0,4.72,HD+1.1)]; // balcony floor
+    for(let i=0;i<9;i++)balcony.push(cyl(0.05,0.05,0.95,0xffffff,-W*0.34+i*W*0.085,5.3,HD+2.1,g,6));
+    balcony.push(hb(W*0.72,0.13,0.13,mat(0xffffff),0,5.8,HD+2.1));
     for(let i=0;i<5;i++){ // flower boxes on the balcony rail
-      ball(0.24,[0xff6b9d,0xffab4a,0xffd66e,0xc9aef2,0xff8fa8][i],-W*0.28+i*W*0.14,5.95,HD+2.1,1,0.8,1,g);
-      ball(0.3,0x35b06a,-W*0.28+i*W*0.14,5.8,HD+2.05,1.2,0.6,0.8,g);
+      balcony.push(ball(0.24,[0xff6b9d,0xffab4a,0xffd66e,0xc9aef2,0xff8fa8][i],-W*0.28+i*W*0.14,5.95,HD+2.1,1,0.8,1,g));
+      balcony.push(ball(0.3,0x35b06a,-W*0.28+i*W*0.14,5.8,HD+2.05,1.2,0.6,0.8,g));
     }
+    registerCutaway(cutBuilding,balcony,{planes:[["z",HD]]});
   }
   /* ---- beach bungalow: loft floor, stairs, railing ---- */
   const floorH=4.3;
   if(cfg.twoFloor){
-    hb(W-2,0.3,HD-1,mat(cfg.floor),-1,floorH+0.15,-(HD+1)/2); // loft slab over the back half
-    // (slab spans x -8..6, z -6..-1 — the stair strip stays open)
+    // Downstairs with the camera up high, the loft floor would hide her
+    // under it — so it (and its rug) lifts away then, and only then.
+    // Upstairs it stays put under her feet.
+    const loftOverhead=b=>player.floorY<floorH-0.5&&camera.position.y>floorH+0.3&&b.playerLocal.z<-1;
+    registerCutaway(cutBuilding,[
+      hb(W-2,0.3,HD-1,mat(cfg.floor),-1,floorH+0.15,-(HD+1)/2), // loft slab over the back half
+      // (slab spans x -8..6, z -6..-1 — the stair strip stays open)
+      rug(-2.5,-3.6,2.2,0xa8ddf7,floorH+0.32),rug(-2.5,-3.6,1.45,0xfff0f7,floorH+0.34)
+    ],{condition:loftOverhead});
+    const stairs=[];
     for(let i=0;i<10;i++){ // stairs up the east wall, front to back
       const t=i/9;
-      hb(1.9,0.24,0.78,mat(i%2?0xd9a86c:0xc99a68),HW-1,0.55+t*(floorH-0.4),4.6-t*5.2);
+      stairs.push(hb(1.9,0.24,0.78,mat(i%2?0xd9a86c:0xc99a68),HW-1,0.55+t*(floorH-0.4),4.6-t*5.2));
     }
-    cyl(0.07,0.07,6.4,0xffffff,HW-2.05,2.9,1.9,g,8).rotation.x=0.72; // stair handrail
+    const handrail=cyl(0.07,0.07,6.4,0xffffff,HW-2.05,2.9,1.9,g,8);handrail.rotation.x=0.72; // stair handrail
+    stairs.push(handrail);
+    // stairs step aside only when they'd block a downstairs view from
+    // the east — never from under her feet while she's climbing
+    registerCutaway(cutBuilding,stairs,{condition:b=>
+      player.floorY<0.5&&b.camLocal.x>HW-2&&b.playerLocal.x<HW-2});
+    const railing=[];
     for(let i=0;i<11;i++) // loft railing overlooking the living room
-      cyl(0.05,0.05,0.95,0xffffff,-HW+0.6+i*(W-3.2)/10,floorH+0.78,-1,g,6);
-    hb(W-2.2,0.13,0.13,mat(0xffffff),-1,floorH+1.28,-1);
-    rug(-2.5,-3.6,2.2,0xa8ddf7,floorH+0.32);rug(-2.5,-3.6,1.45,0xfff0f7,floorH+0.34);
+      railing.push(cyl(0.05,0.05,0.95,0xffffff,-HW+0.6+i*(W-3.2)/10,floorH+0.78,-1,g,6));
+    railing.push(hb(W-2.2,0.13,0.13,mat(0xffffff),-1,floorH+1.28,-1));
+    registerCutaway(cutBuilding,railing,{planes:[["z",-1]]});
   }
   /* ---- cozy interior: rug, couch, table, lamp, shelf, string lights ---- */
   rug(0.4,2.2,2.9,cfg.rug);rug(0.4,2.2,1.95,0xfff7fb,0.39);
@@ -1790,13 +1925,16 @@ function buildHangout(cfg){
   const bookCols=[0xff8fa8,0x7ec8f7,0xffd66e,0x8fe3a0,0xc3a6f5,0xffb86b];
   for(let r=0;r<3;r++)for(let i=0;i<6;i++)
     box(0.25,0.6,0.3,bookCols[(r*6+i)%6],-0.8+i*0.33,0.58+r*0.82,0.08,shelf);
+  const stringLights=[];
   for(let i=0;i<=12;i++){ // string lights across the front room
     const t=i/12;
-    ball(0.13,[0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],
-      lerp(-HW+1,HW-1,t),3.95-Math.sin(t*Math.PI)*0.5,HD-1.6,1,1,1,g)
-      .material=mat([0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],
+    const bulb=ball(0.13,[0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],
+      lerp(-HW+1,HW-1,t),3.95-Math.sin(t*Math.PI)*0.5,HD-1.6,1,1,1,g);
+    bulb.material=mat([0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],
         {emissive:[0xff9ec6,0xc9aef2,0xffe27a,0xa8ddf7][i%4],emissiveIntensity:0.55});
+    stringLights.push(bulb);
   }
+  registerCutaway(cutBuilding,stringLights,{planes:[["z",HD]]});
   // a plant by the door + picture on the wall
   const plantPos=cfg.twoFloor?[-HW+2.3,HD-1.0]:[HW-1.0,HD-1.0];
   const plant=new THREE.Group();plant.position.set(plantPos[0],0.35,plantPos[1]);g.add(plant);
@@ -1807,10 +1945,12 @@ function buildHangout(cfg){
     leaf.rotation.y=-a;leaf.rotation.z=Math.cos(a)*0.45;
   }
   const picY=cfg.twoFloor?2.7:2.9, picZ=cfg.twoFloor?-0.78:-HD+0.32;
-  hb(1.9,1.5,0.14,mat(0xffffff),-2.6,picY,picZ);
-  ball(0.42,cfg.accent,-2.6,picY,picZ+0.12,1,1,0.4,g);
-  ball(0.3,cfg.accent,-2.95,picY+0.32,picZ+0.12,1,1,0.4,g);
-  ball(0.3,cfg.accent,-2.25,picY+0.32,picZ+0.12,1,1,0.4,g);
+  registerCutaway(cutBuilding,[
+    hb(1.9,1.5,0.14,mat(0xffffff),-2.6,picY,picZ),
+    ball(0.42,cfg.accent,-2.6,picY,picZ+0.12,1,1,0.4,g),
+    ball(0.3,cfg.accent,-2.95,picY+0.32,picZ+0.12,1,1,0.4,g),
+    ball(0.3,cfg.accent,-2.25,picY+0.32,picZ+0.12,1,1,0.4,g)
+  ],{planes:[["z",cfg.twoFloor?-1:-HD]]});
   if(cfg.style==="arctic"){ // little fireplace to warm up by
     const fp=new THREE.Group();fp.position.set(HW-0.75,0.35,-2.6);fp.rotation.y=-Math.PI/2;g.add(fp);
     box(2.2,2.4,0.7,0xd8c4b8,0,1.2,0,fp);
@@ -1868,6 +2008,10 @@ function buildHangout(cfg){
   [-1,1].forEach(sd=>{ball(0.09,0xffc7dd,0.13*sd,1.12,0,0.8,2.4,0.5,bun);
     ball(0.045,0x3a2a3f,0.1*sd,0.76,0.28,1,1.25,0.5,bun).castShadow=false;});
   ball(0.05,0xff6b9d,0,0.66,0.3,1.15,0.8,0.6,bun);
+  // the loft bed lifts away with the loft floor when she's downstairs
+  // and the camera is up high, so it never floats over her
+  if(cfg.twoFloor)registerCutaway(cutBuilding,bedG,{condition:b=>
+    player.floorY<floorH-0.5&&camera.position.y>floorH+0.3&&b.playerLocal.z<-1});
   g.traverse(obj=>{if(obj.isMesh)obj.castShadow=true;});
   g.updateMatrixWorld(true);
   /* ---- collision: walls as segments, furniture as circles ---- */
@@ -1899,7 +2043,7 @@ function buildHangout(cfg){
   const h={
     loc:cfg.loc,group:g,w:W,d:D,name:cfg.name,emoji:cfg.emoji,
     cx:o[0]+cfg.x,cz:o[1]+cfg.z,ry:cfg.ry,twoFloor:!!cfg.twoFloor,floorH:floorH,
-    wallSegs:wallSegsH,fadeMats:[wallMatH,trimMatH,roofMatH],roofMesh:roof,
+    wallSegs:wallSegsH,cutBuilding:cutBuilding,
     doorWorld:localWorld(0,HD+3.4),
     bed:{
       group:bedG,blanket:tuckBlanket,hangout:null,
@@ -4105,6 +4249,7 @@ function updateAmbience(dt,t){
     fireflies.geometry.attributes.position.needsUpdate=true;
   }
   windowMat.emissiveIntensity=0.12+night*1.5;
+  cutawayWindowMats.forEach(m=>{m.emissiveIntensity=windowMat.emissiveIntensity;});
   const inside=isInsideHouse(player.pos);
   const inHangout=isInsideHangout(player.pos);
   if(inHangout){
@@ -4114,14 +4259,7 @@ function updateAmbience(dt,t){
     houseLight.position.copy(houseLocalToWorld(0,3.4,0));
     houseLight.intensity=inside?1.15:(0.25+night*0.75);
   }
-  hangouts.forEach(h=>{ // dollhouse fade for the hut / cabin / bungalow
-    const hIn=inHangout===h;
-    const rT=hIn?0.07:1,wT=hIn?0.32:1;
-    h.fadeMats[2].opacity+=(rT-h.fadeMats[2].opacity)*Math.min(1,dt*5);
-    h.fadeMats[0].opacity+=(wT-h.fadeMats[0].opacity)*Math.min(1,dt*5);
-    h.fadeMats[1].opacity=h.fadeMats[0].opacity;
-    h.roofMesh.castShadow=!hIn;
-  });
+  // (walls/roofs: dollhouse cutaway runs in updateCutaways, after the camera moves)
   // colourful jungle birds circling through the canopy
   const birdsOut=currentLoc==="jungle"&&day>0.35&&w!=="rainy";
   jungleBirds.forEach(b=>{
@@ -4139,13 +4277,6 @@ function updateAmbience(dt,t){
     f.scale.set(1,1+Math.sin(t*11+i*1.7)*0.24,1);
     f.rotation.y=t*2+i;
   });
-  // dollhouse fade when inside
-  const roofTarget=inside?0.07:1,wallTarget=inside?0.32:1;
-  roofMat.opacity+=(roofTarget-roofMat.opacity)*Math.min(1,dt*5);
-  wallMat.opacity+=(wallTarget-wallMat.opacity)*Math.min(1,dt*5);
-  partitionMat.opacity=wallMat.opacity;
-  trimMat.opacity=wallMat.opacity;
-  roof.castShadow=!inside;
   // ground tint by weather
   const gTarget=w==="snowy"?0xcfe0d8:(w==="rainy"?0x1d4534:0x24543e);
   groundMat.color.lerp(tmpColor2.setHex(gTarget),Math.min(1,dt*1.6));
@@ -4389,6 +4520,7 @@ function animate(){
   updateParticles(dt);
   updateAmbience(dt,elapsed);
   updateCamera(dt);
+  updateCutaways(dt); // hide only the walls between camera and her
   updateNearestAndHint();
   updateMusic(dt);
   if(foodSprite){
