@@ -64,7 +64,7 @@
   #weatherPop button.on{background:linear-gradient(135deg,#ffd66e,#ffab7a);color:#fff;box-shadow:0 4px 12px rgba(255,170,90,.5)}
   /* ---------- hint / toast / banner ---------- */
   #hint{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:8px 18px;font-weight:900;font-size:15px;z-index:19;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
-  #toast{position:fixed;top:calc(264px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-10px);padding:11px 22px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:18px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw}
+  #toast{position:fixed;top:calc(208px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-10px);padding:11px 22px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:18px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw}
   body.card-open #hint{opacity:0}
   #weatherPop.open~#hint{opacity:0} /* choices cover the hint line while open */
   @media (max-height:520px){body.card-open #weatherBtn{opacity:0;pointer-events:none}}
@@ -76,20 +76,22 @@
   #unlockBanner p{margin:0;font-weight:900;color:#8a6d92;font-size:16px}
   /* ---------- animal card ---------- */
   /* interaction box lives up top, so the animal stays in view below it */
-  #animalCard{display:none;position:fixed;top:calc(122px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-170%);visibility:hidden;pointer-events:none;z-index:25;background:rgba(255,255,255,.94);border:3.5px solid #ffd3e8;border-radius:28px;box-shadow:0 14px 36px rgba(160,90,150,.32);padding:10px 16px 12px;width:min(430px,calc(100vw - 32px));min-width:290px;text-align:center;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s .4s}
+  #animalCard{display:none;position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-170%);visibility:hidden;pointer-events:none;z-index:25;background:rgba(255,255,255,.94);border:3px solid #ffd3e8;border-radius:22px;box-shadow:0 12px 30px rgba(160,90,150,.3);padding:7px 12px 9px;width:min(352px,calc(100vw - 24px));min-width:270px;text-align:center;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s .4s}
+  /* full screen: the option box stays small and snug under the buttons */
+  html:fullscreen #animalCard,html:-webkit-full-screen #animalCard{top:calc(66px + env(safe-area-inset-top,0px));width:min(340px,calc(100vw - 24px))}
   #animalCard.open{display:block}
   #animalCard.show{transform:translate(-50%,0);visibility:visible;pointer-events:auto;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s 0s}
-  #animalName{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-size:24px;font-weight:800;line-height:1.05;color:#6b4a75}
-  #animalSub{font-size:13.5px;font-weight:900;color:#b08bb8;margin:2px 0 8px}
-  #cardBtns{display:flex;gap:8px;justify-content:center}
-  .careBtn{flex:1;padding:10px 4px;border-radius:18px;font-size:16.5px;font-weight:800;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.14);transition:transform .12s;min-height:52px;line-height:1.15}
+  #animalName{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.05;color:#6b4a75}
+  #animalSub{font-size:12px;font-weight:900;color:#b08bb8;margin:1px 0 6px}
+  #cardBtns{display:flex;gap:6px;justify-content:center}
+  .careBtn{flex:1;padding:7px 3px;border-radius:15px;font-size:15px;font-weight:800;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.14);transition:transform .12s;min-height:45px;line-height:1.12}
   .careBtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.14)}
-  .careBtn small{display:block;font-size:11.5px;font-weight:900;opacity:.92}
+  .careBtn small{display:block;font-size:10.5px;font-weight:900;opacity:.92}
   #btnPet{background:linear-gradient(160deg,#ff8fb8,#f75d97)}
   #btnFeed{background:linear-gradient(160deg,#ffb86b,#ff8a5c)}
   #btnTuck{background:linear-gradient(160deg,#a78bfa,#7c6cf0)}
   #btnRide{display:none;background:linear-gradient(160deg,#7ed491,#3fae6a)}
-  #cardClose{position:absolute;top:-14px;right:-10px;width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#ff8fb8,#f75d97);color:#fff;font-size:22px;font-weight:900;line-height:1;border:3px solid #fff;box-shadow:0 6px 16px rgba(160,60,110,.4);z-index:2}
+  #cardClose{position:absolute;top:-12px;right:-8px;width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#ff8fb8,#f75d97);color:#fff;font-size:22px;font-weight:900;line-height:1;border:3px solid #fff;box-shadow:0 6px 16px rgba(160,60,110,.4);z-index:2}
   #cardClose:active{transform:scale(.9)}
   #saveNote{font-size:11px;font-weight:900;color:#7d9b8a;margin-top:4px;min-height:13px}
   .ghostBtn{margin-top:12px;font-size:17px;font-weight:800;color:#7c6cf0;background:#fff;border:3px solid #d9ccf7;padding:12px 30px;border-radius:999px;min-height:52px}
@@ -101,7 +103,7 @@
   #joyBase{position:fixed;left:18px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.32);border:3px solid rgba(255,255,255,.75);z-index:22;touch-action:none;box-shadow:0 8px 24px rgba(90,70,130,.25)}
   #joyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffc7dd);border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 6px 16px rgba(180,90,140,.4);font-size:24px;display:flex;align-items:center;justify-content:center;pointer-events:none}
   #lookHint{position:fixed;right:16px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:9px 15px;font-size:13px;font-weight:900;color:#8a6d92;z-index:18;text-align:center;line-height:1.35;pointer-events:none}
-  #outfitBtn,#bedBtn,#actBtn,#questBtn,#jumpBtn,#speedBtn,#diveBtn{position:fixed;right:16px;z-index:23;padding:13px 20px;border-radius:999px;font-size:17px;font-weight:800;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.16),0 12px 26px rgba(140,80,150,.35);min-height:56px;transition:transform .12s}
+  #outfitBtn,#bedBtn,#actBtn,#questBtn,#jumpBtn,#speedBtn,#diveBtn,#skateJumpBtn,#skateTrickBtn{position:fixed;right:16px;z-index:23;padding:13px 20px;border-radius:999px;font-size:17px;font-weight:800;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.16),0 12px 26px rgba(140,80,150,.35);min-height:56px;transition:transform .12s}
   #outfitBtn{bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#c3a6f5,#9b7ed9)}
   #bedBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ff9ec6,#f75d97);display:none}
   #actBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ffb86b,#ff8a5c);display:none}
@@ -109,7 +111,9 @@
   #jumpBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#7ed491,#3fae6a);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
   #speedBtn{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#6fd3f2,#4a90d9);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
   #diveBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#2ec4d8,#2a7fae);display:none;font-size:19px;padding:15px 24px}
-  #outfitBtn:active,#bedBtn:active,#actBtn:active,#questBtn:active,#jumpBtn:active,#speedBtn:active,#diveBtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+  #skateJumpBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#7ec8f7,#4a90d9);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+  #skateTrickBtn{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#c3a6f5,#9b7ed9);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+  #outfitBtn:active,#bedBtn:active,#actBtn:active,#questBtn:active,#jumpBtn:active,#speedBtn:active,#diveBtn:active,#skateJumpBtn:active,#skateTrickBtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
   /* ---------- side-quest screen ---------- */
   #questOverlay{display:none;z-index:57}
   .questRow{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #f6e3f2;border-radius:22px;padding:12px 16px;margin-top:10px;text-align:left}
@@ -189,15 +193,15 @@
     #topBtns{gap:5px}
     .roundBtn{width:41px;height:41px;font-size:20px}
     #btnFullscreen svg{width:21px;height:21px}
-    #animalCard{width:calc(100vw - 24px);min-width:0;top:calc(160px + env(safe-area-inset-top,0px))}
-    #toast{top:calc(300px + env(safe-area-inset-top,0px));font-size:15.5px}
+    #animalCard{width:min(340px,calc(100vw - 20px));min-width:0;top:calc(112px + env(safe-area-inset-top,0px))}
+    #toast{top:calc(248px + env(safe-area-inset-top,0px));font-size:15.5px}
     #lookHint{display:none}
     #wardrobe{align-items:flex-end;padding:10px}
     #wardrobe .panel{max-width:100%;max-height:78dvh;padding:14px 16px 16px}
     #wardrobe h1{font-size:25px}
     #outfitBtn{padding:12px 17px;font-size:16px}
     #bedBtn,#actBtn,#questBtn{padding:12px 17px;font-size:16px}
-    #jumpBtn,#speedBtn,#diveBtn{padding:14px 21px;font-size:18px}
+    #jumpBtn,#speedBtn,#diveBtn,#skateJumpBtn,#skateTrickBtn{padding:14px 21px;font-size:18px}
     #joyBase{width:112px;height:112px}
     .panel{padding:16px 18px 18px;border-radius:28px}
     .panel p{font-size:14.5px;margin:8px 0;line-height:1.38}
@@ -212,15 +216,16 @@
   }
   /* short / landscape screens: one slim row up top, animal clear below */
   @media (max-height:520px){
-    #animalCard{top:calc(100px + env(safe-area-inset-top,0px));width:min(680px,calc(100vw - 20px));min-width:0;
-      grid-template-columns:minmax(140px,auto) 1fr;grid-template-areas:"name btns" "sub btns";
-      align-items:center;column-gap:14px;text-align:left;padding:9px 14px 10px;border-radius:24px}
+    #animalCard{top:calc(66px + env(safe-area-inset-top,0px));width:min(540px,calc(100vw - 20px));min-width:0;
+      grid-template-columns:minmax(120px,auto) 1fr;grid-template-areas:"name btns" "sub btns";
+      align-items:center;column-gap:12px;text-align:left;padding:7px 12px 8px;border-radius:20px}
+    html:fullscreen #animalCard,html:-webkit-full-screen #animalCard{width:min(520px,calc(100vw - 20px))}
     #animalCard.open{display:grid}
-    #animalName{grid-area:name;font-size:21px;white-space:nowrap}
+    #animalName{grid-area:name;font-size:19px;white-space:nowrap}
     #animalSub{grid-area:sub;margin:1px 0 0;font-size:12.5px}
     #cardBtns{grid-area:btns}
-    .careBtn{min-height:48px;padding:8px 4px;font-size:15.5px}
-    #toast{top:calc(184px + env(safe-area-inset-top,0px));font-size:15px;padding:8px 18px}
+    .careBtn{min-height:44px;padding:6px 3px;font-size:14.5px}
+    #toast{top:calc(148px + env(safe-area-inset-top,0px));font-size:15px;padding:8px 18px}
     #lookHint{display:none}
   }
 </style>
@@ -275,6 +280,8 @@
 <button id="jumpBtn">⬆️ Jump!</button>
 <button id="speedBtn">💨 Trot</button>
 <button id="diveBtn">🤿 Dive!</button>
+<button id="skateJumpBtn">⛸️ Jump!</button>
+<button id="skateTrickBtn">✨ Trick!</button>
 <button id="outfitBtn">👕 Outfit</button>
 <div id="lookHint" class="pill">👀 Drag to look around<br>⌨️ WASD / arrows to walk</div>
 
@@ -317,17 +324,16 @@
   <div class="panel">
     <div class="introFaces" style="font-size:52px;line-height:1.15">🐰🐹🐮🦉</div>
     <h1>Animal Care<br><span class="g">Meadow</span> <span class="b">🌈</span></h1>
-    <p>Pet and feed your friends, tuck them in, and splash with the baby koi. <b>Tap yourself</b> to change clothes — sweater, hoodie, shirt, shorts, jeans, pants — and put a <b>bow in your hair</b>, on or off! 🎀</p>
-    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 Jungle</b>, <b>❄️ Arctic</b>, <b>🏖️ Beach</b> and the <b>🚜 Farm</b> — ride horses in the <b>arena</b> 🏇, barn doors stay open 🌾, and every place has a <b>two-floor house</b> with a kitchen and a <b>⭐ quest screen</b>!</p>
-    <p>Care earns <b style="color:#e7548c">Care Hearts 💗</b> to unlock new friends… maybe even <b>Clover, the legendary pink cow</b>! ✨</p>
+    <p>Pet and feed your friends and tuck them in. <b>Tap yourself</b> to change clothes and put a <b>bow in your hair</b>! 🎀</p>
+    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 Jungle</b> treehouse, <b>❄️ Arctic</b> ice rink ⛸️, <b>🏖️ Beach</b>, and the <b>🚜 Farm</b> with its big back arena 🏇. <b>Swim in the water everywhere</b> 🏊 — every place has a two-floor house with a kitchen and <b>⭐ quests</b>!</p>
+    <p>Care earns <b style="color:#e7548c">Care Hearts 💗</b> to unlock friends… maybe even <b>Clover, the legendary pink cow</b>! ✨</p>
     <div class="chips">
-      <span class="chip">🕹️ Joystick / WASD — walk &amp; swim</span>
+      <span class="chip">🕹️ Joystick / WASD — walk, swim &amp; skate</span>
       <span class="chip">👆 Tap yourself — dress up 🎀</span>
       <span class="chip">🗺️ Map — travel the world</span>
-      <span class="chip">🏠 Two-floor houses + ⭐ side quests</span>
-      <span class="chip">🐴 Ride, jump &amp; gallop in the arena!</span>
-      <span class="chip">🐣 Pollitos on the farm</span>
-      <span class="chip">🛏️ Sit &amp; lay on your bed</span>
+      <span class="chip">🌴 Treehouse · ⛸️ Ice rink · 🏇 Big arena</span>
+      <span class="chip">🏠 Two-floor houses + ⭐ quests</span>
+      <span class="chip">🐣 Pollitos · 🛏️ Sit &amp; lay on your bed</span>
     </div>
     <button id="playBtn">▶️ &nbsp;Play!</button>
     <div><button class="ghostBtn" id="newGameBtn" style="display:none">🌱 Start a new game</button></div>
@@ -364,11 +370,11 @@
       </button>
       <button class="locBtn" id="locJungle" data-loc="jungle">
         <div class="locEmoji">🌴🐯</div><div class="locName">The Jungle</div>
-        <div class="locWho">Pink river dolphin, leopards, frogs &amp; a treehouse hut</div><span class="here">📍 You are here</span>
+        <div class="locWho">Pink river dolphin, leopards, frogs &amp; a real treehouse 🌴</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locArctic" data-loc="arctic">
         <div class="locEmoji">❄️🐻‍❄️</div><div class="locName">The Arctic</div>
-        <div class="locWho">Narwhal, arctic wolf, reindeer &amp; a cozy cabin</div><span class="here">📍 You are here</span>
+        <div class="locWho">Narwhal, arctic wolf, reindeer, cozy cabin &amp; ice rink ⛸️</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locBeach" data-loc="beach">
         <div class="locEmoji">🏖️🐬</div><div class="locName">The Beach</div>
@@ -376,7 +382,7 @@
       </button>
       <button class="locBtn" id="locFarm" data-loc="farm">
         <div class="locEmoji">🚜🐴</div><div class="locName">The Farm</div>
-        <div class="locWho">Ride the horses! Chickens, cows &amp; pollitos 🐣</div><span class="here">📍 You are here</span>
+        <div class="locWho">Ride the horses! Big arena, pond, chickens &amp; pollitos 🐣</div><span class="here">📍 You are here</span>
       </button>
     </div>
     <button class="closeBtn" id="mapClose">Stay here 🌿</button>
@@ -469,16 +475,16 @@ const LOCATIONS={
     arrive:"🌲 Welcome home to the Mystical Forest! Bruno the brown bear, Nuez the squirrel and Alba the deer live here!",
     skyDay:0x9fc9d8,skyRain:0x5f7a90,skyWind:0x7599ad,skySnow:0xb9cdd6,skyNight:0x232348,fogNear:52,fogFar:138},
   jungle:{id:"jungle",name:"The Jungle",emoji:"🌴",origin:[420,0],spawn:[420,26],camYaw:0.35,
-    arrive:"🌴 Welcome to the tropical Jungle! Rosa the pink river dolphin splashes in the pool, leopards and frogs play here, and Selva the forest elephant is waiting!",
+    arrive:"🌴 Welcome to the tropical Jungle! Rosa the pink river dolphin splashes in the pool — you can swim with her! — and your real treehouse waits in the big tree!",
     skyDay:0x8fe3c8,skyRain:0x4f7a6a,skyWind:0x7ab8a0,skySnow:0xb9d8cc,skyNight:0x14281f,fogNear:40,fogFar:115},
   arctic:{id:"arctic",name:"The Arctic",emoji:"❄️",origin:[-420,0],spawn:[-420,24],camYaw:0.35,
-    arrive:"❄️ Welcome to the Arctic! Nora the narwhal swims in the ice hole, Nieve the arctic wolf and Copito the reindeer are here — and a cozy cabin to warm up in!",
+    arrive:"❄️ Welcome to the Arctic! Nora the narwhal swims in the ice hole, and there's a big ice-skating rink ⛸️ — step on the ice and your skates appear!",
     skyDay:0xcfe6f2,skyRain:0x8aa8bc,skyWind:0xaac8dc,skySnow:0xdcecf4,skyNight:0x1c2a4a,fogNear:48,fogFar:132},
   beach:{id:"beach",name:"The Beach",emoji:"🏖️",origin:[0,420],spawn:[0,439],camYaw:0,
     arrive:"🏖️ Welcome to the Beach! Sea otters, jellyfish and ten sea turtles! 🐢 Collect shells 🐚, dive 🤿, and check the ⭐ quests in your bungalow!",
     skyDay:0x8fd8f2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x1e2c52,fogNear:58,fogFar:165},
   farm:{id:"farm",name:"The Farm",emoji:"🚜",origin:[0,-420],spawn:[0,-394],camYaw:0.35,
-    arrive:"🚜 Welcome to the Farm! Ride the horses in the arena 🏇 (⬆️ Jump, 💨 Speed!), the barn doors stand open 🌾, and there are pollitos 🐣!",
+    arrive:"🚜 Welcome to the Farm! The big riding arena is at the back 🏇, there's a pond to swim in, the barn doors stand open 🌾, and there are pollitos 🐣!",
     skyDay:0xa8ddf2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x232348,fogNear:56,fogFar:150}
 };
 let currentLoc="forest";
@@ -491,8 +497,18 @@ const LOC_WATER={
   jungle:[{x:24,z:12,rx:15,rz:10},{x:-32,z:-26,rx:16,rz:11,swamp:true}],
   arctic:[{x:-22,z:14,rx:16,rz:10.5}],
   beach:[{x:0,z:-30,rx:60,rz:35}],
-  farm:[]
+  farm:[{x:-2,z:-7,rx:8,rz:5.5}]
 };
+/* ⛸️ arctic ice: the big skating rink + the frozen pond (the open
+   hole in the pond is water — Nora's swimming spot, not for skating) */
+const ICE_RINK={x:25,z:12,rx:19,rz:12.5};
+const ICE_POND={x:-22,z:14,rx:16,rz:10.5};
+const ICE_HOLE={x:-28,z:10,rx:8.6,rz:5.7};
+function inEllipse(locId,e,wx,wz,pad){
+  const o=locOf(locId).origin;
+  const dx=(wx-o[0]-e.x)/(e.rx+(pad||0)),dz=(wz-o[1]-e.z)/(e.rz+(pad||0));
+  return dx*dx+dz*dz<1;
+}
 function inLocWater(locId,wx,wz,pad){
   const o=locOf(locId).origin,lx=wx-o[0],lz=wz-o[1];
   return (LOC_WATER[locId]||[]).some(w=>{
@@ -1316,16 +1332,20 @@ function collideWorld(pos,r,isPlayer,locId){
   const lx=pos.x-o[0],lz=pos.z-o[1];
   const dCenter=Math.hypot(lx,lz);
   if(dCenter>WORLD_R){pos.x=o[0]+lx*WORLD_R/dCenter;pos.z=o[1]+lz*WORLD_R/dCenter;}
-  // forest pond & jungle crocodile pool: keep feet on the bank.
-  // (The jungle swamp is shallow — you can wade right in! The beach
-  //  ocean is for swimming, the arctic pond is frozen solid!)
-  if(loc==="forest"||loc==="jungle"){
-    const w=LOC_WATER[loc][0];
-    const cx=o[0]+w.x,cz=o[1]+w.z;
-    const dx=(pos.x-cx)/w.rx,dz=(pos.z-cz)/w.rz;
-    if(dx*dx+dz*dz<0.92){
-      const d=Math.hypot(dx,dz)||0.001,s=1.0/d;
-      pos.x=cx+dx*s*w.rx;pos.z=cz+dz*s*w.rz;
+  // 🏊 she can go in the water in EVERY place — pond, pool, ocean,
+  // farm pond, even the arctic ice hole. Land animals keep to the
+  // bank, and a horse she's riding won't swim either.
+  if(!isPlayer||riding){
+    const banks=[];
+    if(loc==="forest"||loc==="jungle"||loc==="farm")banks.push(LOC_WATER[loc][0]);
+    if(loc==="arctic")banks.push(ICE_HOLE); // frozen pond is fine to cross, the hole is not
+    for(const w of banks){
+      const cx=o[0]+w.x,cz=o[1]+w.z;
+      const dx=(pos.x-cx)/w.rx,dz=(pos.z-cz)/w.rz;
+      if(dx*dx+dz*dz<0.92){
+        const d=Math.hypot(dx,dz)||0.001,s=1.0/d;
+        pos.x=cx+dx*s*w.rx;pos.z=cz+dz*s*w.rz;
+      }
     }
   }
   // Furniture circles only block the floor they sit on (c.floorY,
@@ -1365,14 +1385,40 @@ function collideWorld(pos,r,isPlayer,locId){
     }
   }
 }
+/* 🏊 swimming water in every location (deep enough to swim, not
+   just paddle at the edge): forest pond, jungle pool, arctic ice
+   hole, beach ocean, farm pond */
 function playerSwimming(){
-  return currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,-1.5);
+  if(riding||player.pose!=="stand")return false;
+  const x=player.pos.x,z=player.pos.z;
+  if(currentLoc==="beach")return inLocWater("beach",x,z,-1.5);
+  if(currentLoc==="arctic")return inEllipse("arctic",ICE_HOLE,x,z,-0.7);
+  if(currentLoc==="forest"||currentLoc==="farm")return inLocWater(currentLoc,x,z,-1.1);
+  if(currentLoc==="jungle")return inEllipse("jungle",LOC_WATER.jungle[0],x,z,-1.1);
+  return false;
 }
-function playerWading(){ // squelching through the jungle swamp
-  const o=locOf("jungle").origin,w=LOC_WATER.jungle[1];
-  if(currentLoc!=="jungle")return false;
-  const dx=(player.pos.x-o[0]-w.x)/w.rx,dz=(player.pos.z-o[1]-w.z)/w.rz;
-  return dx*dx+dz*dz<0.95;
+function playerWading(){ // shallow edges + squelching through the jungle swamp
+  if(riding||player.pose!=="stand"||playerSwimming())return false;
+  const x=player.pos.x,z=player.pos.z;
+  if(currentLoc==="jungle"){
+    const o=locOf("jungle").origin,w=LOC_WATER.jungle[1];
+    const dx=(x-o[0]-w.x)/w.rx,dz=(z-o[1]-w.z)/w.rz;
+    if(dx*dx+dz*dz<0.95)return true; // the swamp
+    return inEllipse("jungle",LOC_WATER.jungle[0],x,z,0.3);
+  }
+  if(currentLoc==="forest"||currentLoc==="farm"||currentLoc==="beach")
+    return inLocWater(currentLoc,x,z,0.3);
+  return false;
+}
+/* ⛸️ on the ice = the skating rink, or the frozen pond (not the hole) */
+let skating=false;            // skates are on her feet right now
+let skateJumpY=0,skateJumpVy=0;
+let trickT=0,trickDur=0,trickKind=0,trickCount=0,skateHeartAt=0;
+function playerOnIce(){
+  if(currentLoc!=="arctic"||riding||player.pose!=="stand")return false;
+  const x=player.pos.x,z=player.pos.z;
+  if(inEllipse("arctic",ICE_RINK,x,z,-0.3))return true;
+  return inEllipse("arctic",ICE_POND,x,z,-0.3)&&!inEllipse("arctic",ICE_HOLE,x,z,0.7);
 }
 function isInsideHouse(pos){
   const l=worldToHouseLocal(pos);
@@ -1523,6 +1569,25 @@ function makePalm(g,x,z,s,lean,frondCol){
   }
   for(let i=0;i<7;i++)ball(rand(0.4,0.8),0xffffff,39.4+rand(-0.8,0.8),0.3,12+rand(-2.2,2.2),1,0.55,1,g); // foam
   locCollider("jungle",43,12,4.6);
+  /* 🌿 the waterfall hides behind trees, vines and mist — you peek
+     through the leaves and there it is, tumbling into the pool */
+  for(let i=0;i<9;i++){ // vines curtain the front of the cliff
+    const vz=7.2+i*1.2,len=rand(3.2,5.6);
+    cyl(0.045,0.045,len,0x2e7a52,39.6,8.6-len/2,vz,g,5);
+    ball(0.34,0x35b06a,39.6,8.5-len,vz,1,1.35,1,g);
+    ball(0.26,0x2f9e5f,39.45,8.9-len*0.55,vz+0.3,1.2,0.8,1,g);
+    if(i%3===0)ball(0.17,0xff9ec6,39.5,8.3-len,vz,1,1,1,g); // orchid in the curtain
+  }
+  [[38.6,7.6],[38.8,16.4],[39.8,10],[39.8,14]].forEach(bp=>{ // leafy bushes at its feet
+    ball(1.05,0x1e7a4a,bp[0],0.62,bp[1],1.15,0.78,1,g);
+    ball(0.75,0x35b06a,bp[0]-0.55,0.95,bp[1]+0.4,1,0.8,1,g);
+    ball(0.2,0xff6b9d,bp[0]-0.7,1.25,bp[1]-0.2,1,0.8,1,g);
+  });
+  for(let i=0;i<6;i++){ // soft mist drifting where the falls land
+    const mist=ball(rand(0.9,1.5),0xffffff,38.6+rand(-0.7,0.7),rand(0.7,1.7),12+rand(-2.4,2.4),1.25,0.55,1,g);
+    mist.material=mat(0xffffff,{transparent:true,opacity:0.4,roughness:1});
+    mist.castShadow=false;
+  }
   // broad jungle trees with hanging vines
   function jungleTree(x,z,s){
     const t=new THREE.Group();t.position.set(x,0,z);t.scale.setScalar(s);g.add(t);
@@ -1545,11 +1610,33 @@ function makePalm(g,x,z,s,lean,frondCol){
     locCollider("jungle",x,z,0.95*s);
   }
   [[-20,-18,1.25],[-38,4,1.4],[-12,34,1.2],[14,-34,1.35],[38,-22,1.25],[-30,-34,1.15],
-   [2,44,1.3],[46,34,1.2],[-46,-20,1.35],[30,44,1.15],[-44,28,1.2],[52,-4,1.3]].forEach(t=>jungleTree(t[0],t[1],t[2]));
+   [2,44,1.3],[46,34,1.2],[-46,-20,1.35],[30,44,1.15],[-44,28,1.2],[52,-4,1.3],
+   // 🌴 lots more trees — now it really feels like a jungle!
+   [-52,-34,1.4],[-54,14,1.3],[-36,48,1.35],[-4,54,1.25],[44,48,1.3],[56,30,1.35],
+   [58,-18,1.3],[40,-40,1.35],[8,-50,1.3],[-22,-48,1.25],[-48,-44,1.2],[34,58,1.2],
+   [-58,38,1.3],[58,52,1.25],[-10,-14,1.15],[24,54,1.15],[-52,52,1.2],[-2,6,1.05],
+   // two big trees stand guard either side of the hidden waterfall
+   [36,0,1.2],[37,24,1.25],[49,1,1.35],[50,23,1.3]].forEach(t=>jungleTree(t[0],t[1],t[2]));
   [[-16,16,1.05,0.16],[8,20,0.95,-0.2],[-28,-2,1.1,0.22],[16,-14,1,-0.14],[-6,-30,1.08,0.18],
-   [40,26,0.95,-0.24],[-40,40,1,0.14],[52,18,1.05,-0.18]].forEach(p=>{
+   [40,26,0.95,-0.24],[-40,40,1,0.14],[52,18,1.05,-0.18],
+   [-44,36,1.05,0.2],[12,52,1,-0.16],[-58,-6,1.1,0.18],[24,-48,1.05,-0.2],
+   [54,44,1,0.16],[-14,-54,1.05,0.14],[48,-34,1.1,-0.18],[-24,52,0.95,0.22],
+   [39,5,0.95,-0.3],[39,19,0.95,0.3]].forEach(p=>{ // last two lean over the falls
     makePalm(g,p[0],p[1],p[2],p[3]);locCollider("jungle",p[0],p[1],0.8);
   });
+  // leafy undergrowth bushes tucked between the trees
+  for(let i=0;i<26;i++){
+    const a=rand(0,Math.PI*2),r=rand(14,58),x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(inLocWater("jungle",420+x,z,2))continue;
+    if(Math.hypot(x-19,z-39)<12||Math.hypot(x,z-26)<6)continue;
+    const b=new THREE.Group();b.position.set(x,0,z);b.scale.setScalar(rand(0.85,1.5));g.add(b);
+    ball(0.95,0x1e7a4a,0,0.6,0,1.15,0.78,1,b);
+    ball(0.7,0x2f9e5f,0.65,0.48,0.3,1,0.78,1,b);
+    ball(0.62,0x35b06a,-0.6,0.52,-0.2,1,0.78,1,b);
+    for(let k=0;k<4;k++)ball(0.16,[0xff6b9d,0xffab4a,0xffd66e,0xc9aef2][(i+k)%4],
+      rand(-0.8,0.8),rand(0.8,1.2),rand(-0.6,0.6),1,0.75,1,b);
+    swayThings.push({obj:b,phase:rand(0,6.28),amt:0.013,base:0});
+  }
   // giant leaves, orchids, rocks
   for(let i=0;i<26;i++){
     const a=srand()*Math.PI*2,r=9+srand()*50,x=Math.cos(a)*r,z=Math.sin(a)*r;
@@ -1737,9 +1824,9 @@ function makePalm(g,x,z,s,lean,frondCol){
   });
   // dense jungle ring all around
   const trunks=[],canopies=[];
-  for(let i=0;i<120;i++){
-    const ring=i<66?rand(68,74):rand(80,90);
-    const a=i/120*Math.PI*4+rand(-0.04,0.04),h=rand(13,22);
+  for(let i=0;i<168;i++){
+    const ring=i<96?rand(66,74):rand(79,90);
+    const a=i/168*Math.PI*4+rand(-0.04,0.04),h=rand(13,23);
     const x=Math.cos(a)*ring,z=Math.sin(a)*ring;
     trunks.push({x:x,z:z,h:h*0.6,r:0.5+h*0.03});
     canopies.push({x:x,y:h*0.82,z:z,r:h*0.3});
@@ -1777,6 +1864,90 @@ function makePalm(g,x,z,s,lean,frondCol){
     const a=i/10*Math.PI*2+rand(-0.15,0.15);
     ball(rand(0.5,1),0xffffff,-28+Math.cos(a)*9.4,0.22,10+Math.sin(a)*6.4,1,0.5,0.85,g);
   }
+  /* ---- ⛸️ THE ICE-SKATING ARENA: a big smooth rink with a painted
+     heart, snowbank edges, bunting flags and a skate sign.
+     Step on the ice and her shoes turn into ice skates! ---- */
+  (function buildRink(){
+    const RX=ICE_RINK.x,RZ=ICE_RINK.z;
+    ellipseDisc(g,RX,RZ,ICE_RINK.rx+1.6,ICE_RINK.rz+1.6,0xffffff,0.04); // snowy rim
+    const ice=ellipseDisc(g,RX,RZ,ICE_RINK.rx,ICE_RINK.rz,0xbfe6fa,0.11,
+      {transparent:true,opacity:0.96,roughness:0.14,emissive:0x6fb8e8,emissiveIntensity:0.18});
+    ice.receiveShadow=true;
+    ellipseDisc(g,RX-4,RZ-2,ICE_RINK.rx*0.62,ICE_RINK.rz*0.6,0xd8f2fd,0.125,
+      {transparent:true,opacity:0.55,roughness:0.12}); // glassy shine
+    // painted centre circle + heart, and a soft pink ring round the edge
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(5,0.14,6,44),mat(0xff8fb8));
+    ring.rotation.x=Math.PI/2;ring.position.set(RX,0.15,RZ);g.add(ring);
+    const ring2=new THREE.Mesh(new THREE.TorusGeometry(1,0.012,6,64),mat(0xffc7dd));
+    ring2.rotation.x=Math.PI/2;ring2.scale.set(ICE_RINK.rx-1.6,ICE_RINK.rz-1.6,1);
+    ring2.position.set(RX,0.145,RZ);g.add(ring2);
+    ball(0.85,0xff6b9d,RX,0.16,RZ+0.25,1,0.16,1,g);
+    ball(0.62,0xff6b9d,RX-0.68,0.16,RZ-0.42,1,0.16,1,g);
+    ball(0.62,0xff6b9d,RX+0.68,0.16,RZ-0.42,1,0.16,1,g);
+    const tip=new THREE.Mesh(new THREE.ConeGeometry(0.78,1.5,4),mat(0xff6b9d));
+    tip.rotation.x=Math.PI/2;tip.rotation.y=Math.PI/4;tip.scale.y=1;
+    tip.position.set(RX,0.16,RZ+1.15);tip.scale.set(1,1,0.16);g.add(tip);
+    for(let i=0;i<10;i++){ // sparkly skate scratches
+      const scratch=box(rand(2.5,5),0.025,0.11,0xffffff,
+        RX+rand(-13,13),0.14,RZ+rand(-8,8),g);
+      scratch.rotation.y=rand(0,3.14);
+      scratch.material=mat(0xffffff,{transparent:true,opacity:0.65});
+    }
+    // low snowbank all round, with a wide entrance gap at the south
+    for(let i=0;i<44;i++){
+      const a=i/44*Math.PI*2;
+      const ex=Math.cos(a),ez=Math.sin(a);
+      if(ez>0.86&&Math.abs(ex)<0.42)continue; // entrance
+      const bx=RX+ex*(ICE_RINK.rx+0.9),bz=RZ+ez*(ICE_RINK.rz+0.9);
+      ball(rand(0.85,1.25),0xffffff,bx,0.32,bz,1.25,0.55,1,g);
+    }
+    // bunting poles with pastel flags round the rink
+    const flagCols=[0xff8fb8,0x7ec8f7,0xffd66e,0xc9aef2,0x8fe3a0];
+    for(let i=0;i<8;i++){
+      const a=i/8*Math.PI*2+0.39;
+      const px=RX+Math.cos(a)*(ICE_RINK.rx+2.6),pz=RZ+Math.sin(a)*(ICE_RINK.rz+2.6);
+      cyl(0.09,0.11,4.6,0xffffff,px,2.3,pz,g,8);
+      ball(0.2,flagCols[i%5],px,4.75,pz,1,1,1,g);
+      for(let k=0;k<3;k++){
+        const flag=box(0.85,0.55,0.06,flagCols[(i+k)%5],px+0.5+k*0.02,4.25-k*0.62,pz,g);
+        flag.rotation.y=-a+Math.PI/2;
+        swayThings.push({obj:flag,phase:i+k*0.7,amt:0.1,base:flag.rotation.y});
+      }
+      locCollider("arctic",px,pz,0.45);
+    }
+    // benches + a little skate rack by the entrance
+    [[RX-8.5,RZ+ICE_RINK.rz+3.4],[RX+8.5,RZ+ICE_RINK.rz+3.4]].forEach(bp=>{
+      box(4.2,0.28,1.25,0xc99a68,bp[0],0.95,bp[1],g);
+      box(4.2,0.9,0.24,0xb98a5a,bp[0],1.55,bp[1]+0.55,g);
+      [-1.7,1.7].forEach(off=>box(0.32,0.85,1.05,0x8a5a3b,bp[0]+off,0.45,bp[1],g));
+      ball(0.5,0xffffff,bp[0]-1.2,1.18,bp[1],1.3,0.4,0.9,g); // snow on the bench
+      locCollider("arctic",bp[0],bp[1],1.5);
+    });
+    const rack=new THREE.Group();rack.position.set(RX+5.6,0,RZ+ICE_RINK.rz+3.2);
+    rack.rotation.y=-0.25;g.add(rack);
+    box(2.6,0.22,0.9,0x8a5a3b,0,0.55,0,rack);
+    box(2.6,0.22,0.9,0x8a5a3b,0,1.35,0,rack);
+    [-1.2,1.2].forEach(off=>box(0.22,1.7,0.8,0x6b4a35,off,0.85,0,rack));
+    [[-0.75,0xff8fb8],[0,0x7ec8f7],[0.75,0xc9aef2]].forEach(sk=>{ // spare skates waiting
+      box(0.34,0.5,0.85,sk[1],sk[0],0.92,0,rack);
+      box(0.08,0.1,1.05,0xd8e2ec,sk[0],0.62,0,rack);
+      box(0.34,0.5,0.85,sk[1],sk[0]+0.42,1.72,0,rack);
+      box(0.08,0.1,1.05,0xd8e2ec,sk[0]+0.42,1.42,0,rack);
+    });
+    // skate sign at the entrance
+    const sign=new THREE.Group();sign.position.set(RX-5.8,0,RZ+ICE_RINK.rz+3.4);
+    sign.rotation.y=0.3;g.add(sign);
+    cyl(0.11,0.13,2.5,0x8a5a3b,0,1.25,0,sign,8);
+    box(3.1,1.5,0.16,0xffffff,0,2.7,0,sign);
+    box(0.42,0.62,0.1,0xff6b9d,-0.75,2.85,0.14,sign);      // pink skate boot
+    box(0.1,0.12,1.15,0x9fc9d8,-0.75,2.42,0.14,sign);     // its blade
+    ball(0.34,0xffd66e,0.65,2.95,0.14,1,1,0.45,sign);     // star
+    ball(0.24,0x7ec8f7,0.65,2.38,0.14,1.4,0.55,0.45,sign);
+    locCollider("arctic",RX-5.8,RZ+ICE_RINK.rz+3.4,0.6);
+    // a snowy path from where she arrives to the rink entrance
+    ellipseDisc(g,12,25.5,13,2.4,0xeaf6fd,0.045);
+    ellipseDisc(g,RX,RZ+ICE_RINK.rz+2.2,4.6,2.6,0xeaf6fd,0.05);
+  })();
   // cozy igloo
   const igloo=new THREE.Group();igloo.position.set(27,0,-19);igloo.rotation.y=-0.7;g.add(igloo);
   const dome=ball(4.6,0xf7fcff,0,0.4,0,1,0.78,1,igloo);dome.castShadow=true;
@@ -1819,7 +1990,7 @@ function makePalm(g,x,z,s,lean,frondCol){
     swayThings.push({obj:t,phase:rand(0,6.28),amt:0.01,base:0});
     locCollider("arctic",x,z,0.85*s);
   }
-  [[-14,-24,1.2],[16,30,1.1],[-40,-8,1.35],[38,14,1.25],[-6,-40,1.3],[46,-28,1.15],
+  [[-14,-24,1.2],[16,30,1.1],[-40,-8,1.35],[49,27,1.25],[-6,-40,1.3],[46,-28,1.15],
    [-46,32,1.2],[8,-18,0.95],[-34,40,1.1],[52,36,1.3],[30,44,1.05],[-52,-30,1.25]].forEach(t=>snowPine(t[0],t[1],t[2]));
   // icebergs, snow mounds, ice crystals
   [[-48,-44,5],[44,48,4.4],[-56,8,3.8],[56,-8,4.8],[0,-56,5.4]].forEach(b=>{
@@ -1830,14 +2001,15 @@ function makePalm(g,x,z,s,lean,frondCol){
     locCollider("arctic",b[0],b[1],b[2]*0.85);
   });
   const nearCabin=(x,z)=>Math.hypot(x+30,z+30)<12; // keep the cabin interior snow-free
+  const onRink=(x,z)=>inEllipse("arctic",ICE_RINK,-420+x,z,2.5);
   for(let i=0;i<30;i++){
     const a=srand()*Math.PI*2,r=9+srand()*52,x=Math.cos(a)*r,z=Math.sin(a)*r;
-    if(inLocWater("arctic",-420+x,z,1)||nearCabin(x,z))continue;
+    if(inLocWater("arctic",-420+x,z,1)||nearCabin(x,z)||onRink(x,z))continue;
     ball(rand(0.8,2),0xffffff,x,0.12,z,1,0.38,1,g);
   }
   for(let i=0;i<12;i++){
     const a=srand()*Math.PI*2,r=14+srand()*44,x=Math.cos(a)*r,z=Math.sin(a)*r;
-    if(nearCabin(x,z))continue;
+    if(nearCabin(x,z)||onRink(x,z))continue;
     for(let k=0;k<3;k++){
       const cry=new THREE.Mesh(new THREE.ConeGeometry(0.32,rand(1.2,2.2),6),
         mat(0x9fe3ff,{transparent:true,opacity:0.88,emissive:0x4aa8d8,emissiveIntensity:0.4,roughness:0.2}));
@@ -1845,7 +2017,7 @@ function makePalm(g,x,z,s,lean,frondCol){
       cry.rotation.z=rand(-0.3,0.3);g.add(cry);
     }
   }
-  grassTufts(g,70,[0xffffff,0xe2f0f8,0xcfe6f2],(x,z)=>inLocWater("arctic",-420+x,z,0.5)||Math.hypot(x+30,z+30)<12);
+  grassTufts(g,70,[0xffffff,0xe2f0f8,0xcfe6f2],(x,z)=>inLocWater("arctic",-420+x,z,0.5)||Math.hypot(x+30,z+30)<12||inEllipse("arctic",ICE_RINK,-420+x,z,1.5));
   // ring of snowy mountains
   const peaks=[];
   for(let i=0;i<96;i++){
@@ -2014,7 +2186,7 @@ function makePalm(g,x,z,s,lean,frondCol){
       stone.receiveShadow=true;
     }
   }
-  dirtPath(0,27,0,2);dirtPath(0,2,-19,-15);dirtPath(0,2,22,-17);dirtPath(0,10,-24,14);
+  dirtPath(0,27,0,2);dirtPath(0,2,-14,-2);dirtPath(-14,-2,-20,-16);dirtPath(0,2,7,-1);dirtPath(7,-1,13,-9);dirtPath(13,-9,24,-19);dirtPath(0,10,-24,14);dirtPath(-8,-6,-9,-18);dirtPath(-9,-18,1,-26);
   // low white fences (decorative — everyone can wander through the gates)
   function fenceRun(x1,z1,x2,z2){
     const d=Math.hypot(x2-x1,z2-z1),n=Math.max(1,Math.round(d/3.4));
@@ -2127,16 +2299,35 @@ function makePalm(g,x,z,s,lean,frondCol){
     const w=barn.localToWorld(V3(cc[0],0,cc[1]));
     colliders.push({x:w.x,z:w.z,r:1.25});
   });
-  /* ---- 🏇 the riding arena: jumps & obstacles to train and practice ---- */
+  /* ---- 🏇 the riding arena: at the BACK of the farm now, bigger,
+     jumps spread far apart with lots of room to run between them,
+     and trickier jumps to train on ---- */
   (function buildArena(){
-    const AX=0,AZ=-14; // arena centre (farm local)
-    ellipseDisc(g,AX,AZ,17.5,11,0xe8d3a8,0.045);            // sandy ring
-    ellipseDisc(g,AX,AZ,15.8,9.4,0xf2e3c2,0.055);
-    // white fence all round, with wide gates east, west and south
-    fenceRun(AX-16,AZ-9.5,AX+16,AZ-9.5);
-    fenceRun(AX-16,AZ+9.5,AX-3.2,AZ+9.5);fenceRun(AX+3.2,AZ+9.5,AX+16,AZ+9.5);
-    fenceRun(AX-16,AZ-9.5,AX-16,AZ-3.2);fenceRun(AX-16,AZ+3.2,AX-16,AZ+9.5);
-    fenceRun(AX+16,AZ-9.5,AX+16,AZ-3.2);fenceRun(AX+16,AZ+3.2,AX+16,AZ+9.5);
+    const AX=1,AZ=-39; // arena centre (farm local) — the back field
+    ellipseDisc(g,AX,AZ,21.5,13,0xe8d3a8,0.045);            // sandy ring
+    ellipseDisc(g,AX,AZ,19.8,11.6,0xf2e3c2,0.055);
+    ellipseDisc(g,AX,AZ,12,6.5,0xe8d3a8,0.06);              // worn middle
+    // white fence all round, wide gates south (main), east and west
+    fenceRun(AX-19,AZ-11,AX+19,AZ-11);
+    fenceRun(AX-19,AZ+11,AX-3,AZ+11);fenceRun(AX+3,AZ+11,AX+19,AZ+11);
+    fenceRun(AX-19,AZ-11,AX-19,AZ-3);fenceRun(AX-19,AZ+3,AX-19,AZ+11);
+    fenceRun(AX+19,AZ-11,AX+19,AZ-3);fenceRun(AX+19,AZ+3,AX+19,AZ+11);
+    function standards(j,c1,h,half){
+      [-half,half].forEach(off=>{
+        cyl(0.11,0.13,h,0xffffff,off,h/2,0,j,9);
+        ball(0.2,c1,off,h+0.1,0,1,1,1,j);
+        box(0.85,0.16,0.85,0xffffff,off,0.08,0,j);
+      });
+    }
+    function poles(j,c1,c2,ys,half,zOff){
+      ys.forEach((y,row)=>{
+        const n=Math.max(3,Math.round(half*2/0.74));
+        for(let i=0;i<n;i++){
+          const seg=cyl(0.13,0.13,0.74,(i+row)%2?c1:c2,-half+0.37+i*0.74,y,zOff||0,j,10);
+          seg.rotation.z=Math.PI/2;seg.castShadow=true;
+        }
+      });
+    }
     function jump(x,z,ry,name,c1,c2,kind){
       const j=new THREE.Group();j.position.set(x,0,z);j.rotation.y=ry;g.add(j);
       if(kind==="hay"){ // hay-bale jump
@@ -2152,18 +2343,37 @@ function makePalm(g,x,z,s,lean,frondCol){
         [-1.9,1.9].forEach(off=>box(0.5,0.75,0.9,0x6b4a35,off,0.37,0,j));
         for(let i=0;i<5;i++)ball(0.19,[0xff8fb8,0xffffff,0xffd66e,0xc9aef2,0xffab7a][i],
           -1.7+i*0.85,1.28,0.15,1,0.8,1,j);
+      }else if(kind==="oxer"){ // challenging: a wide double jump, two pole sets
+        standards(j,c1,1.95,2.15);
+        poles(j,c1,c2,[1.35,0.85],2.15,-0.62);
+        poles(j,c2,c1,[1.5,1.0],2.15,0.62);
+        box(3.8,0.34,1.7,0x7ec8f7,0,0.17,0,j); // blue filler under the spread
+        for(let i=0;i<6;i++)ball(0.18,0xffffff,-1.6+i*0.64,0.44,0.6,1,0.75,1,j);
+      }else if(kind==="brush"){ // challenging: a leafy brush hedge to fly over
+        box(4.3,0.95,0.95,0x2e7a48,0,0.48,0,j);
+        for(let i=0;i<9;i++)ball(rand(0.34,0.5),i%2?0x35b06a:0x2f9e5f,
+          -1.9+i*0.48,1.0,rand(-0.3,0.3),1,0.8,1,j);
+        for(let i=0;i<7;i++)ball(0.16,[0xff6b9d,0xffd66e,0xffab4a][i%3],
+          -1.7+i*0.57,1.22,0.34,1,0.8,1,j);
+        standards(j,0xffab4a,1.7,2.35);
+        poles(j,0xffab4a,0xffffff,[1.42],2.35,0);
+      }else if(kind==="water"){ // challenging: poles over a sparkly water tray
+        box(4.4,0.22,2.3,0x6fd3f2,0,0.11,0,j);
+        box(4.7,0.3,0.28,0xffffff,0,0.15,1.18,j);
+        box(4.7,0.3,0.28,0xffffff,0,0.15,-1.18,j);
+        for(let i=0;i<5;i++)ball(0.2,0xffffff,-1.7+i*0.85,0.28,rand(-0.7,0.7),1.2,0.4,0.8,j);
+        standards(j,c1,1.8,2.15);
+        poles(j,c1,c2,[1.3,0.8],2.15,0);
+      }else if(kind==="skinny"){ // challenging: a narrow skinny jump — aim carefully!
+        standards(j,c1,1.8,1.05);
+        poles(j,c1,c2,[1.28,0.78],1.05,0);
+        [-1.7,1.7].forEach(off=>{ // little flower pots either side
+          cyl(0.34,0.26,0.5,0xe88a6a,off,0.25,0,j,10);
+          ball(0.3,0xff8fb8,off,0.68,0,1,0.8,1,j);
+        });
       }else{ // striped poles on standards
-        [-2.15,2.15].forEach(off=>{
-          cyl(0.11,0.13,1.75,0xffffff,off,0.87,0,j,9);
-          ball(0.2,c1,off,1.85,0,1,1,1,j);
-          box(0.85,0.16,0.85,0xffffff,off,0.08,0,j);
-        });
-        [1.22,0.72].forEach((y,row)=>{
-          for(let i=0;i<6;i++){
-            const seg=cyl(0.13,0.13,0.74,(i+row)%2?c1:c2,-1.85+i*0.74,y,0,j,10);
-            seg.rotation.z=Math.PI/2;seg.castShadow=true;
-          }
-        });
+        standards(j,c1,1.75,2.15);
+        poles(j,c1,c2,[1.22,0.72],2.15,0);
         if(kind==="flowers"){ // flower boxes under the poles
           box(3.6,0.42,0.6,0xc99a68,0,0.21,0,j);
           for(let i=0;i<7;i++)ball(0.21,[0xff6b9d,0xffab4a,0xffd66e,0xc9aef2][i%4],
@@ -2173,33 +2383,49 @@ function makePalm(g,x,z,s,lean,frondCol){
       const o=locOf("farm").origin;
       arenaJumps.push({x:o[0]+x,z:o[1]+z,name:name,id:"jump"+arenaJumps.length,last:0});
     }
-    jump(AX-11,AZ-3.2,0.4,"the flower jump",0xff8fb8,0xffffff,"flowers");
-    jump(AX-4,AZ+4.6,-0.3,"the pink jump",0xff6b9d,0xffffff,"poles");
-    jump(AX+4.5,AZ-4.6,0.2,"the hay-bale jump",0,0,"hay");
-    jump(AX+11.5,AZ+3,-0.5,"the log jump",0,0,"log");
-    jump(AX+0.5,AZ-0.2,1.15,"the rainbow jump",0x7ec8f7,0xffd66e,"poles");
-    // barrels + cones to weave around
-    [[AX-7.5,AZ+0.5],[AX+7.5,AZ-1],[AX-1,AZ+7.6]].forEach(bp=>{
+    // three calm rows, every jump far from the next — room to run!
+    jump(AX-14,AZ-7,0.25,"the flower jump",0xff8fb8,0xffffff,"flowers");
+    jump(AX,AZ-7.5,0,"the wide oxer",0xff6b9d,0xffffff,"oxer");
+    jump(AX+13,AZ-7,-0.25,"the hay-bale jump",0,0,"hay");
+    jump(AX-8,AZ+0.5,0.15,"the brush hedge",0,0,"brush");
+    jump(AX+8,AZ+0.5,-0.15,"the water-tray jump",0x2ec4d8,0xffffff,"water");
+    jump(AX-14,AZ+7.5,1.2,"the rainbow jump",0x7ec8f7,0xffd66e,"poles");
+    jump(AX+1,AZ+8,0,"the skinny jump",0xc9aef2,0xffffff,"skinny");
+    jump(AX+14,AZ+7.5,-1.1,"the log jump",0,0,"log");
+    // weave poles down the west lane — slalom practice
+    for(let i=0;i<5;i++){
+      const px=AX-17.2,pz=AZ-5+i*2.6;
+      cyl(0.09,0.11,1.7,i%2?0x7ec8f7:0xff8fb8,px,0.85,pz,g,9);
+      ball(0.17,0xffd66e,px,1.82,pz,1,1,1,g);
+      locCollider("farm",px,pz,0.3);
+    }
+    // trot poles flat on the ground down the east lane
+    for(let i=0;i<4;i++){
+      const pole=cyl(0.13,0.13,3.6,i%2?0xffffff:0xffab7a,AX+17.2,0.14,AZ-4.5+i*3,g,10);
+      pole.rotation.z=Math.PI/2;pole.castShadow=true;
+    }
+    // barrels + cones to weave around, tucked into the corners
+    [[AX-16.5,AZ+9],[AX+16.5,AZ-9],[AX+16.8,AZ+9.2]].forEach(bp=>{
       cyl(0.72,0.78,1.35,0xc96a5a,bp[0],0.67,bp[1],g,14);
       cyl(0.74,0.74,0.16,0xffffff,bp[0],1.05,bp[1],g,14);
       ball(0.34,0xff9ec6,bp[0],1.55,bp[1],1,0.75,1,g);
       ball(0.22,0x63b06a,bp[0]+0.3,1.42,bp[1]+0.15,1.2,0.6,0.8,g);
       locCollider("farm",bp[0],bp[1],0.95);
     });
-    [[AX-13,AZ+6],[AX+13,AZ-6.5],[AX+9,AZ+7],[AX-9,AZ-7]].forEach(cp=>{
+    [[AX-16,AZ-9.3],[AX+11,AZ+9.5],[AX-11,AZ+9.5]].forEach(cp=>{
       const cone=new THREE.Mesh(new THREE.ConeGeometry(0.5,1.05,12),mat(0xff9a3c));
       cone.position.set(cp[0],0.52,cp[1]);cone.castShadow=true;g.add(cone);
       cyl(0.34,0.42,0.22,0xffffff,cp[0],0.55,cp[1],g,12);
     });
-    // arena sign by the east gate
-    const sign=new THREE.Group();sign.position.set(AX+17.6,0,AZ+3.6);sign.rotation.y=-0.9;g.add(sign);
+    // arena sign by the south gate, where the path arrives
+    const sign=new THREE.Group();sign.position.set(AX+6.5,0,AZ+13.4);sign.rotation.y=0.25;g.add(sign);
     cyl(0.11,0.13,2.4,0x8a5a3b,0,1.2,0,sign,8);
     box(3.0,1.35,0.16,0xffffff,0,2.5,0,sign);
     ball(0.42,0xffd66e,-0.85,2.62,0.14,1,1,0.45,sign); // star
     ball(0.3,0xb98a5a,0.55,2.45,0.14,1.35,0.85,0.45,sign); // horse-ish
     ball(0.22,0xb98a5a,1.05,2.78,0.14,0.8,1.1,0.45,sign);
     box(1.7,0.18,0.08,0xff8fb8,0.1,1.98,0.14,sign);
-    locCollider("farm",AX+17.6,AZ+3.6,0.6);
+    locCollider("farm",AX+6.5,AZ+13.4,0.6);
   })();
   // chicken coop on stilts with a ramp
   const coop=new THREE.Group();coop.position.set(-33,0,18);coop.rotation.y=0.5;g.add(coop);
@@ -2257,7 +2483,7 @@ function makePalm(g,x,z,s,lean,frondCol){
     swayThings.push({obj:top,phase:rand(0,6.28),amt:0.028,base:0});
     locCollider("farm",x,z,0.9*s);
   }
-  [[-14,34,1.15],[16,38,1.05],[-46,-16,1.25],[48,8,1.15],[-8,-44,1.2],[38,-44,1.1],[-50,26,1.05]]
+  [[-14,34,1.15],[16,38,1.05],[-46,-16,1.25],[48,8,1.15],[-15,-55,1.2],[38,-44,1.1],[-50,26,1.05],[24,-24,1.05]]
     .forEach(t=>farmTree(t[0],t[1],t[2]));
   // sunflowers nodding along the fences and garden
   function sunflower(x,z,s){
@@ -2274,12 +2500,12 @@ function makePalm(g,x,z,s,lean,frondCol){
   }
   for(let i=0;i<9;i++)sunflower(-40+i*3.2,4.2,rand(0.85,1.2));
   for(let i=0;i<7;i++)sunflower(8+i*5.2,28.2,rand(0.85,1.15));
-  sunflower(-17,-13,1.25);sunflower(-34,-15,1.1);sunflower(20,-14,1.2);
-  // vegetable garden: soil rows, pumpkins, cabbages, carrot tops
+  sunflower(-17,-13,1.25);sunflower(-36,-1,1.1);sunflower(-4.5,-24.5,1.2);sunflower(12,-24.5,1.1);
+  // vegetable garden beside the farmhouse: soil rows, pumpkins, cabbages, carrot tops
   for(let r=0;r<4;r++){
-    box(15,0.32,1.7,0x8a6a4a,-4,0.16,-31-r*3.1,g);
+    box(15,0.32,1.7,0x8a6a4a,-28,0.16,-2.5-r*3.1,g);
     for(let i=0;i<6;i++){
-      const x=-10.5+i*2.6,z=-31-r*3.1;
+      const x=-34.5+i*2.6,z=-2.5-r*3.1;
       if(r%3===0)ball(0.55,0xff9a3c,x,0.5,z,1,0.82,1,g);            // pumpkins
       else if(r%3===1)ball(0.5,0x7ede97,x,0.48,z,1,0.78,1,g);       // cabbages
       else{                                                          // carrot tops
@@ -2291,6 +2517,40 @@ function makePalm(g,x,z,s,lean,frondCol){
       }
     }
   }
+  /* ---- 🏊 the farm pond: swim, splash and paddle with the duck ---- */
+  (function buildFarmPond(){
+    ellipseDisc(g,-2,-7,9.6,7.1,0xe8d3a8,0.04);                 // sandy shore
+    ellipseDisc(g,-2,-7,8,5.5,0x4fc4e8,0.12,
+      {transparent:true,opacity:0.86,roughness:0.22,emissive:0x2a8ab8,emissiveIntensity:0.2});
+    ellipseDisc(g,-3.5,-8,5,3.2,0x7ed8f2,0.135,{transparent:true,opacity:0.5,roughness:0.2});
+    [[-5,-9],[1.5,-5],[-1,-10]].forEach((pt,i)=>{
+      const pad=cyl(0.95,0.95,0.09,0x4cb97f,pt[0],0.18,pt[1],g,16);pad.scale.z=0.88;
+      if(i===0)ball(0.28,0xffb7d5,pt[0]+0.3,0.38,pt[1],1,0.75,1,g);
+    });
+    for(let i=0;i<18;i++){ // reeds round the shore
+      const a=i/18*Math.PI*2+rand(-0.08,0.08);
+      const x=-2+Math.cos(a)*rand(8.4,9.3),z=-7+Math.sin(a)*rand(5.9,6.7);
+      const blade=cyl(0.035,0.065,rand(1.5,2.3),0x3f8a52,x,0.85,z,g,5);
+      blade.rotation.z=rand(-0.15,0.15);
+      if(i%4===0)cyl(0.1,0.1,0.5,0xa9744f,x,1.6,z,g,7); // cattail
+    }
+    // little wooden dock on the west shore
+    const dock=new THREE.Group();dock.position.set(-8.6,0,-7);dock.rotation.y=Math.PI/2-0.35;g.add(dock);
+    for(let i=0;i<5;i++)box(1.7,0.14,0.78,0xc99a68,0,0.42,-1.6+i*0.82,dock);
+    [[-0.7,-1.7],[0.7,-1.7],[-0.7,1.7],[0.7,1.7]].forEach(pt=>
+      cyl(0.11,0.11,0.85,0xa9744f,pt[0],0.2,pt[1],dock,8));
+    // a cheerful rubber duck bobbing on the pond
+    const duck=new THREE.Group();duck.position.set(2.8,0.22,-8.6);duck.rotation.y=0.7;g.add(duck);
+    ball(0.52,0xffd66e,0,0.12,0,1,0.82,1.2,duck);
+    ball(0.34,0xffd66e,0,0.55,0.42,1,0.95,0.95,duck);
+    const beak=new THREE.Mesh(new THREE.ConeGeometry(0.17,0.4,8),mat(0xff9a3c));
+    beak.position.set(0,0.5,0.82);beak.rotation.x=Math.PI/2;duck.add(beak);
+    [-1,1].forEach(sd=>ball(0.055,0x3a2a3f,0.16*sd,0.66,0.68,1,1,0.6,duck).castShadow=false);
+    ball(0.3,0xffe27a,0,0.34,-0.55,0.8,0.7,0.9,duck); // tail
+    swayThings.push({obj:duck,phase:1.4,amt:0.06,base:0});
+    [[-10.5,-10.5],[6.8,-3.2]].forEach(rk=>
+      ball(0.85,0xb9c4cc,rk[0],0.3,rk[1],1,0.62,0.9,g).castShadow=true);
+  })();
   // windmill turning slowly over the wheat
   const mill=new THREE.Group();mill.position.set(47,0,31);mill.rotation.y=Math.atan2(-47,-31);g.add(mill);
   [[-1.7,-1.7],[1.7,-1.7],[-1.7,1.7],[1.7,1.7]].forEach(pp=>{
@@ -2324,12 +2584,15 @@ function makePalm(g,x,z,s,lean,frondCol){
   for(let i=0;i<52;i++){
     const a=srand()*Math.PI*2,r=7+srand()*52,x=Math.cos(a)*r,z=Math.sin(a)*r;
     if(Math.abs(x)<3.4&&z>0)continue;
+    if(x>-20&&x<22&&z>-52&&z<-26)continue; // not in the arena sand
+    if(inLocWater("farm",x,-420+z,1.5))continue; // nor in the pond
     cyl(0.03,0.045,0.8,0x3f8a52,x,0.4,z,g,5);
     ball(0.23,[0xff8fb8,0xffd66e,0xffffff,0xc9aef2,0xffab7a][i%5],x,0.92,z,1,0.72,1,g);
     ball(0.1,0xfff7ec,x,1.04,z,1,0.8,1,g);
   }
   grassTufts(g,520,[0x6fc47e,0x86c46e,0x5fae62,0x9ad884],
-    (x,z)=>(Math.abs(x)<3.2&&z>-2)||(x>4&&x<42&&z>-6&&z<28&&Math.random()<0.55));
+    (x,z)=>(Math.abs(x)<3.2&&z>-2)||(x>4&&x<42&&z>-6&&z<28&&Math.random()<0.55)
+      ||(x>-20&&x<22&&z>-52&&z<-26)||inLocWater("farm",x,-420+z,1));
   // ring of round green hills + trees sealing the farm in
   const trunks=[],canopies=[];
   for(let i=0;i<110;i++){
@@ -2379,9 +2642,31 @@ function buildHangout(cfg){
   }
   /* ---- floor / deck ---- */
   hb(W+0.6,0.35,D+0.6,mat(cfg.floor),0,0.18,0);
-  if(cfg.style==="jungle"||cfg.style==="beach"||cfg.style==="farm"){ // raised on stilts, porch + steps
-    [[-HW+0.4,-HD+0.4],[HW-0.4,-HD+0.4],[-HW+0.4,HD+1.6],[HW-0.4,HD+1.6],[0,HD+1.6]].forEach(p=>
-      cyl(0.22,0.26,1.5,0x8a5a3b,p[0],-0.35,p[1],g,9));
+  if(cfg.style==="jungle"){ // 🌴 treehouse platform deck wrapped round the big tree
+    const deck=cyl(HW+3.1,HW+3.4,0.3,0xb98a5a,0,-0.08,0.6,g,26);
+    deck.receiveShadow=true;
+    [HW+2.2,HW+1.2].forEach(rr=>{ // plank rings on the deck
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(rr,0.07,6,40),mat(0x8a5a3b));
+      ring.rotation.x=Math.PI/2;ring.position.set(0,0.08,0.6);g.add(ring);
+    });
+    for(let i=0;i<12;i++){ // chunky support posts under the deck edge
+      const a=i/12*Math.PI*2;
+      cyl(0.2,0.26,1.6,0x6b4a35,Math.cos(a)*(HW+2.6),-0.6,0.6+Math.sin(a)*(HW+2.6),g,8);
+    }
+    const railPosts=[];
+    for(let i=0;i<16;i++){ // rope railing round the deck (gap at the front steps)
+      const a=i/16*Math.PI*2;
+      const px=Math.cos(a)*(HW+2.85),pz=0.6+Math.sin(a)*(HW+2.85);
+      if(pz>HD+1.8&&Math.abs(px)<2.6)continue;
+      railPosts.push(cyl(0.09,0.11,1.15,0x8a5a3b,px,0.62,pz,g,7));
+      railPosts.push(ball(0.13,0xffd66e,px,1.26,pz,1,1,1,g));
+    }
+    registerCutaway(cutBuilding,railPosts,{planes:[["z",HD]]});
+  }
+  if(cfg.style==="jungle"||cfg.style==="beach"||cfg.style==="farm"){ // porch + steps (stilts at beach/farm)
+    if(cfg.style!=="jungle")
+      [[-HW+0.4,-HD+0.4],[HW-0.4,-HD+0.4],[-HW+0.4,HD+1.6],[HW-0.4,HD+1.6],[0,HD+1.6]].forEach(p=>
+        cyl(0.22,0.26,1.5,0x8a5a3b,p[0],-0.35,p[1],g,9));
     hb(W*0.72,0.3,2.6,mat(cfg.floor),0,0.16,HD+1.3); // porch deck
     for(let i=0;i<3;i++)hb(3.2,0.22,0.85,mat(0xc99a68),0,0.24-i*0.16,HD+2.9+i*0.72);
     // porch posts + porch roof go with the front wall in the cutaway
@@ -2457,6 +2742,112 @@ function buildHangout(cfg){
     roofPieces.push(vane);
   }
   registerCutaway(cutBuilding,roofPieces,{mode:"roof"});
+  if(cfg.style==="jungle"){
+    /* 🌴🌴 A REAL TREEHOUSE: the house nestles into a giant tree —
+       huge trunk at the back corner, branches and a leafy canopy
+       over the roof, a rope bridge to a lookout platform, a swing,
+       and a rope ladder up to the balcony. Every house is different:
+       treehouse here, snowy cabin, beach bungalow, farmhouse. */
+    g.updateMatrixWorld(true);
+    const trunkPieces=[],canopyPieces=[],sidePieces=[];
+    const TX=-HW-2.1,TZ=-HD-1.5; // giant trunk just behind the back-left corner
+    trunkPieces.push(cyl(1.45,2.05,21,0x6b4a35,TX,10.5,TZ,g,14));
+    trunkPieces.push(cyl(1.7,2.3,3.2,0x7a5238,TX,1.4,TZ,g,14)); // flared base
+    for(let i=0;i<6;i++){ // knobbly roots spreading over the deck edge
+      const a=i/6*Math.PI*2+0.4;
+      const root=cyl(0.22,0.42,3.4,0x6b4a35,TX+Math.cos(a)*1.9,0.5,TZ+Math.sin(a)*1.9,g,8);
+      root.rotation.z=Math.cos(a)*1.15;root.rotation.x=-Math.sin(a)*1.15;
+      trunkPieces.push(root);
+    }
+    for(let i=0;i<5;i++){ // bark ridges + orchids on the trunk
+      const a=rand(0,Math.PI*2);
+      trunkPieces.push(cyl(0.09,0.13,rand(4,7),0x54382a,
+        TX+Math.cos(a)*1.72,rand(3,8),TZ+Math.sin(a)*1.72,g,6));
+      trunkPieces.push(ball(0.2,[0xff6b9d,0xffab4a,0xc9aef2][i%3],
+        TX+Math.cos(a+0.8)*1.85,rand(2.5,6),TZ+Math.sin(a+0.8)*1.85,1,0.85,1,g));
+    }
+    // branches reaching over the roof
+    [[-3.5,15.5,-3.5,0.9,0.5],[0.5,16.8,-4.5,0.35,0.2],[-6,16.5,1.5,1.15,-0.4],
+     [3.5,15.8,2.5,-0.5,0.75]].forEach(br=>{
+      const branch=cyl(0.32,0.55,7.5,0x6b4a35,br[0],br[1],br[2],g,10);
+      branch.rotation.z=br[3];branch.rotation.x=br[4];
+      canopyPieces.push(branch);
+    });
+    // big leafy canopy shading the whole treehouse
+    const greens=[0x1e7a4a,0x2f9e5f,0x35b06a,0x277a48];
+    [[-4,18.6,-3,4.6],[1.5,19.4,-2,4.2],[-8.5,17.8,0.5,3.8],[4.5,18.2,2.5,3.6],
+     [-1.5,20.6,1,3.9],[-6.5,19.8,-5.5,3.4],[6,17.4,-3.5,3.1],[0,17.6,5,3.3]].forEach((c,i)=>{
+      const blob=ball(c[3],greens[i%4],c[0],c[1],c[2],1,0.72,1,g);
+      blob.castShadow=true;canopyPieces.push(blob);
+    });
+    for(let i=0;i<10;i++){ // vines + orchids dangling from the canopy
+      const vx=rand(-8,6),vz=rand(-5.5,5.5),len=rand(1.6,3.2);
+      canopyPieces.push(cyl(0.04,0.04,len,0x2e7a52,vx,16.4-len/2,vz,g,5));
+      canopyPieces.push(ball(0.3,0x35b06a,vx,16.3-len,vz,1,1.35,1,g));
+      if(i%3===0)canopyPieces.push(ball(0.17,0xff9ec6,vx,16.1-len,vz,1,1,1,g));
+    }
+    // leafy thatch fringe round the roof eaves
+    for(let i=0;i<14;i++){
+      const a=i/14*Math.PI*2;
+      canopyPieces.push(ball(0.85,greens[i%4],
+        Math.cos(a)*(HW+0.7),wallH+0.55,Math.sin(a)*(HD+0.7),1.25,0.5,1,g));
+    }
+    registerCutaway(cutBuilding,trunkPieces,{planes:[["x",-HW],["z",-HD]]});
+    registerCutaway(cutBuilding,canopyPieces,{mode:"roof"}); // lifts away inside, like the roof
+    const trunkW=g.localToWorld(V3(TX,0,TZ));
+    colliders.push({x:trunkW.x,z:trunkW.z,r:2.1});
+    /* second tree on the east side: lookout platform, rope bridge, swing */
+    const SX=HW+5.2,SZ=-1;
+    sidePieces.push(cyl(0.95,1.35,15,0x6b4a35,SX,7.5,SZ,g,12));
+    for(let i=0;i<5;i++){
+      const a=i/5*Math.PI*2;
+      const root=cyl(0.16,0.32,2.6,0x6b4a35,SX+Math.cos(a)*1.3,0.4,SZ+Math.sin(a)*1.3,g,8);
+      root.rotation.z=Math.cos(a)*1.15;root.rotation.x=-Math.sin(a)*1.15;
+      sidePieces.push(root);
+    }
+    [[SX,14.6,SZ,3.1],[SX-2.2,13.7,SZ+1.4,2.3],[SX+2,13.9,SZ-1.2,2.4]].forEach((c,i)=>{
+      const blob=ball(c[3],greens[(i+1)%4],c[0],c[1],c[2],1,0.75,1,g);
+      blob.castShadow=true;sidePieces.push(blob);
+    });
+    const plat=cyl(2.9,3.1,0.28,0xb98a5a,SX,4.55,SZ,g,20); // lookout platform
+    plat.castShadow=true;sidePieces.push(plat);
+    for(let i=0;i<9;i++){ // platform rope rail
+      const a=i/9*Math.PI*2;
+      if(Math.cos(a)<-0.75)continue; // gap where the bridge lands
+      sidePieces.push(cyl(0.07,0.09,1.0,0x8a5a3b,SX+Math.cos(a)*2.75,5.2,SZ+Math.sin(a)*2.75,g,7));
+    }
+    for(let i=0;i<6;i++){ // rope bridge planks from the house to the platform
+      const t=i/5,bx=lerp(HW+0.2,SX-2.6,t);
+      const plank=box(0.62,0.14,1.7,0xc99a68,bx,4.62-Math.sin(t*Math.PI)*0.35,SZ,g);
+      plank.rotation.z=Math.cos(t*Math.PI)*0.16;sidePieces.push(plank);
+    }
+    [-0.8,0.8].forEach(off=>{ // bridge ropes
+      const rope=cyl(0.045,0.045,SX-HW-2.2,0xfff3d6,(HW+SX-2.4)/2,5.55,SZ+off,g,6);
+      rope.rotation.z=Math.PI/2;sidePieces.push(rope);
+      for(let i=0;i<5;i++)sidePieces.push(cyl(0.035,0.035,0.85,0xfff3d6,
+        lerp(HW+0.4,SX-2.8,i/4),5.12,SZ+off,g,5));
+    });
+    // swing hanging from a branch by the platform
+    const swing=new THREE.Group();swing.position.set(SX+0.4,7.6,SZ+2.9);g.add(swing);
+    const swingBranch=cyl(0.2,0.32,4.6,0x6b4a35,SX-0.6,7.9,SZ+1.6,g,9);
+    swingBranch.rotation.x=1.05;sidePieces.push(swingBranch);
+    [-0.55,0.55].forEach(off=>cyl(0.035,0.035,4.4,0xfff3d6,off,-2.2,0,swing,5));
+    box(1.7,0.16,0.62,0xc99a68,0,-4.45,0,swing);
+    ball(0.24,0xff8fb8,0,-4.2,0,1.3,0.55,0.9,swing); // cushion
+    sidePieces.push(swing);
+    swayThings.push({obj:swing,phase:0.8,amt:0.09,base:0});
+    registerCutaway(cutBuilding,sidePieces,{planes:[["x",HW]]});
+    const sideW=g.localToWorld(V3(SX,0,SZ));
+    colliders.push({x:sideW.x,z:sideW.z,r:1.45});
+    /* rope ladder from the balcony down to the deck, left of the door */
+    const ladder=[];
+    [-0.42,0.42].forEach(off=>
+      ladder.push(cyl(0.04,0.04,4.5,0xfff3d6,-4.3+off,2.5,HD+2.25,g,5)));
+    for(let i=0;i<8;i++)
+      ladder.push(cyl(0.055,0.055,0.95,0xc99a68,-4.3,0.55+i*0.56,HD+2.25,g,7));
+    ladder.slice(2).forEach(rung=>{rung.rotation.z=Math.PI/2;});
+    registerCutaway(cutBuilding,ladder,{planes:[["z",HD]]});
+  }
   if(cfg.style==="jungle"){ // bamboo poles + vines and orchids round the eaves
     const frontDecor=[];
     for(let i=0;i<7;i++){
@@ -2612,6 +3003,28 @@ function buildHangout(cfg){
       rope.rotation.z=x>0?0.85:-0.85;
     });
     ball(0.34,0xffffff,-1.15,1.32,0,1.25,0.5,0.85,ham); // pillow
+  }
+  if(cfg.style==="beach"){ // a surfboard leaning by the bungalow porch
+    const boardPieces=[];
+    const board=ball(0.62,0x2ec4d8,3.6,2.1,HD+1.15,0.85,2.9,0.22,g);
+    board.rotation.z=0.18;boardPieces.push(board);
+    const stripe=ball(0.62,0xff8fb8,3.42,2.1,HD+1.3,0.34,2.9,0.22,g);
+    stripe.rotation.z=0.18;boardPieces.push(stripe);
+    const stripe2=ball(0.62,0xffffff,3.78,2.1,HD+1.3,0.2,2.9,0.22,g);
+    stripe2.rotation.z=0.18;boardPieces.push(stripe2);
+    registerCutaway(cutBuilding,boardPieces,{planes:[["z",HD]]});
+  }
+  if(cfg.style==="arctic"){ // a neat woodpile by the cabin wall
+    const pile=[];
+    [[0,0.35,0],[0.1,0.35,0.75],[-0.05,0.35,-0.75],[0.05,0.95,0.38],[0,0.95,-0.38],[0.02,1.5,0]]
+      .forEach(lg=>{
+        const log=cyl(0.34,0.34,2.6,0x8a5a3b,HW+1.05+lg[0],lg[1],1.8+lg[2],g,10);
+        log.rotation.x=Math.PI/2;pile.push(log);
+        const end=cyl(0.3,0.3,0.1,0xe8c98a,HW+1.05+lg[0],lg[1],1.8+lg[2]+1.32,g,10);
+        end.rotation.x=Math.PI/2;pile.push(end);
+      });
+    pile.push(ball(1.15,0xffffff,HW+1.05,1.95,1.8,1,0.4,1.5,g)); // snow on top
+    registerCutaway(cutBuilding,pile,{planes:[["x",HW]]});
   }
   if(cfg.style==="farm"){ // sunflowers in pots on the porch + an apple basket inside
     const porchDecor=[];
@@ -2794,7 +3207,7 @@ function buildHangout(cfg){
   return h;
 }
 buildHangout({loc:"jungle",x:19,z:39,ry:Math.atan2(-19,-39),w:13,d:10,twoFloor:true,style:"jungle",
-  name:"Treehouse Hut",emoji:"🌴",wall:0xe8c98a,trim:0xffffff,roof:0x9a7a44,floor:0xc99a68,
+  name:"Treehouse",emoji:"🌴",wall:0xd9b078,trim:0x8a5a3b,roof:0x7a9a4a,floor:0xc99a68,
   accent:0xff6b9d,blanket:0x63cf9a,rug:0xa9e8bc,bed:[-4.1,-2.9]});
 buildHangout({loc:"arctic",x:-30,z:-30,ry:Math.atan2(30,30),w:13,d:10,twoFloor:true,style:"arctic",
   name:"Cozy Cabin",emoji:"❄️",wall:0xf2e3d0,trim:0xffffff,roof:0xb85c6e,floor:0xd9a86c,
@@ -2814,7 +3227,7 @@ buildHangout({loc:"farm",x:-26,z:-24,ry:Math.atan2(26,24),w:14,d:11,twoFloor:tru
 const player={pos:V3(0,0,16),yaw:Math.PI,speed:7.2,walkPhase:0,moving:false,pose:"stand",floorY:0,onLoft:false,diveT:0};
 const outfit={top:"tee",topColor:0x4a90d9,bottom:"sweats",bottomColor:0x9aa3ad,hair:0x111114,shoes:0xff8fb8,bow:true,bowColor:0xff6b9d};
 const playerG=new THREE.Group();scene.add(playerG);
-let armL,armR,legL,legR,playerBody;
+let armL,armR,legL,legR,playerBody,skateL,skateR;
 function shadeHex(hex,f){return new THREE.Color(hex).multiplyScalar(f).getHex();}
 function buildPlayer(){
   while(playerG.children.length){
@@ -2944,6 +3357,18 @@ function buildPlayer(){
     }
     ball(0.18,0xffffff,0,-0.9,0.1,1,0.6,1.5,g); // sneaker
     ball(0.18,outfit.shoes,0,-0.93,0.24,0.95,0.45,0.8,g); // sneaker toe
+    /* ⛸️ ice skate that appears over the sneaker on the ice:
+       pink boot, white laces, shiny silver blade */
+    const skate=new THREE.Group();g.add(skate);
+    ball(0.21,0xff8fb8,0,-0.82,0.12,1.05,0.85,1.65,skate);       // boot
+    ball(0.17,0xff6b9d,0,-0.66,0.02,1,0.9,1.1,skate);           // ankle cuff
+    ball(0.13,0xffffff,0,-0.78,0.34,0.9,0.55,0.7,skate);        // toe cap
+    for(let i=0;i<3;i++)ball(0.045,0xffffff,0,-0.68-i*0.09,0.3-i*0.02,1.6,0.6,0.6,skate); // laces
+    box(0.07,0.16,0.72,0xd8e2ec,0,-1.02,0.12,skate);             // blade posts
+    const blade=box(0.045,0.07,1.05,0xeaf4fa,0,-1.13,0.14,skate); // the blade
+    blade.material=mat(0xeaf4fa,{roughness:0.25,metalness:0.55});
+    skate.visible=skating;
+    if(side<0)skateL=skate;else skateR=skate;
     return g;
   }
   legL=leg(-1);legR=leg(1);
@@ -4175,7 +4600,7 @@ const DEFS=[
  {id:"miel",name:"Miel",species:"Chick (Pollito)",emoji:"🐣",kind:"chick",loc:"farm",scale:0.56,cfg:{body:0xffdf8a,wing:0xffd66e,chick:true},pos:[-18,21],food:"🌽",foodName:"tiny corn bits",pitch:1440,unlock:0,tag:"#ffdf8a",speed:1.8},
  {id:"margarita",name:"Margarita",species:"Cow",emoji:"🐮",kind:"cow",loc:"farm",scale:1.08,cfg:{body:0xffffff,spot:0x6b4a35,tuft:0x6b4a35,collar:0xff6b9d,spots:[[-0.82,1.25,-0.3,0.42],[0.85,0.95,0.25,0.36],[-0.8,0.8,0.45,0.3],[0.8,1.35,-0.7,0.34]]},pos:[-12,-4],food:"🍎",foodName:"a shiny apple",pitch:440,unlock:0,tag:"#ff8fb8",speed:1.1},
  {id:"vainilla",name:"Vainilla",species:"Cow",emoji:"🐮",kind:"cow",loc:"farm",scale:1.02,cfg:{body:0xfff4e0,spot:0xd9a86c,tuft:0xd9a86c,collar:0x63b06a,spots:[[0.82,1.2,-0.4,0.4],[-0.85,1.0,0.2,0.34],[0.8,0.78,0.5,0.3],[-0.8,1.38,-0.72,0.32]]},pos:[-4,12],food:"🥕",foodName:"a crunchy carrot",pitch:480,unlock:0,tag:"#e8d3a8",speed:1.1},
- {id:"chocolate",name:"Chocolate",species:"Cow",emoji:"🐮",kind:"cow",loc:"farm",scale:1.1,cfg:{body:0x8a5a3b,spot:0xffffff,tuft:0x5b3826,muzzle:0xffc7dd,collar:0xffd66e,spots:[[-0.82,1.28,-0.25,0.4],[0.85,0.92,0.3,0.35],[-0.8,0.82,0.48,0.29]]},pos:[2,-14],food:"🌽",foodName:"sweet corn",pitch:420,unlock:0,tag:"#c99a68",speed:1.1},
+ {id:"chocolate",name:"Chocolate",species:"Cow",emoji:"🐮",kind:"cow",loc:"farm",scale:1.1,cfg:{body:0x8a5a3b,spot:0xffffff,tuft:0x5b3826,muzzle:0xffc7dd,collar:0xffd66e,spots:[[-0.82,1.28,-0.25,0.4],[0.85,0.92,0.3,0.35],[-0.8,0.82,0.48,0.29]]},pos:[10,-10],food:"🌽",foodName:"sweet corn",pitch:420,unlock:0,tag:"#c99a68",speed:1.1},
  {id:"estrella",name:"Estrella",species:"Horse",emoji:"🐴",kind:"horse",loc:"farm",scale:1.12,rideable:true,cfg:{body:0xb98a5a,mane:0x6b4230,blanket:0xff8fb8,muzzle:0xffe3c2},pos:[18,10],food:"🍎",foodName:"a shiny apple",pitch:640,unlock:0,tag:"#ff8fb8",speed:1.6},
  {id:"canela",name:"Canela",species:"Horse",emoji:"🐴",kind:"horse",loc:"farm",scale:1.08,rideable:true,cfg:{body:0x9a5a3b,mane:0x3a2a24,blanket:0x63b06a,muzzle:0xd9a86c,patch:0xffffff},pos:[29,16],food:"🥕",foodName:"a crunchy carrot",pitch:600,unlock:0,tag:"#63b06a",speed:1.6},
  {id:"trueno",name:"Trueno",species:"Horse",emoji:"🐴",kind:"horse",loc:"farm",scale:1.14,rideable:true,cfg:{body:0xf2ece2,mane:0xc9aef2,blanket:0xa78bfa,muzzle:0xffc7dd,patch:0xd8c6f7,sock:0xffc7dd},pos:[13,19],food:"🍏",foodName:"a crisp green apple",pitch:680,unlock:0,tag:"#c9aef2",speed:1.6}
@@ -4328,28 +4753,28 @@ let audioCtx=null,masterGain=null,musicOn=true,musicTimer=0,noteIdx=0,ambientTim
    farm = banjo trot with clip-clop beats.
    Melodies are semitone steps from the track root (null = rest). */
 const MUSIC={
-  forest:{step:0.30,type:"sine",vol:0.062,noteDur:0.85,shine:0.4,root:523.25, // C5 music box, gentle 3/4 sway
+  forest:{step:0.265,type:"sine",vol:0.066,noteDur:0.78,shine:0.4,root:523.25, // C5 music box, gentle 3/4 sway
     notes:[0,null,4,7,4,null, 2,null,4,0,null,null,
            0,null,4,7,9,7, 4,2,0,null,null,null,
            5,null,9,7,4,null, 2,null,4,2,null,null,
            0,null,4,2,0,null, -5,null,0,null,null,null],
-    bassAt:{0:-24,12:-19,24:-17,36:-24},perc:"k.....k.....k.....k.....k.....k.....k.....k....."},
-  jungle:{step:0.235,type:"triangle",vol:0.075,noteDur:0.42,shine:0.12,root:293.66, // D4 marimba, syncopated bounce
+    bassAt:{0:-24,12:-19,24:-17,36:-24},perc:"k..s..k..s..k..s..k..s..k..s..k..s..k..s..k..s.."},
+  jungle:{step:0.205,type:"triangle",vol:0.08,noteDur:0.38,shine:0.12,root:293.66, // D4 marimba, syncopated bounce
     notes:[0,null,7,null,9,null,7,4, 2,null,4,null,7,null,null,null,
            0,null,7,null,12,null,9,7, 4,null,2,null,0,null,null,null,
            5,null,9,null,12,null,9,5, 7,null,9,null,7,4,2,null,
            0,null,7,null,9,7,4,2, 0,null,null,null,7,null,9,null],
     bassAt:{0:-12,8:-5,16:-12,24:-7,32:-10,40:-5,48:-12,56:-7},
     perc:"k..s..k.s..s..k.k..s..k.s..s..k.k..s..k.s..s..k.k..s..k.s..s..k."},
-  arctic:{step:0.37,type:"sine",vol:0.055,noteDur:1.25,shine:0.5,root:440, // A4 bells over a soft pad, still sparkly-calm
+  arctic:{step:0.325,type:"sine",vol:0.059,noteDur:1.1,shine:0.5,root:440, // A4 bells over a soft pad, still sparkly-calm
     notes:[12,null,null,7,null,9,null,null, 12,null,16,null,14,null,null,null,
            9,null,null,7,null,4,null,null, 7,null,null,null,0,null,null,null,
            12,null,null,16,null,14,12,null, 9,null,7,null,9,null,null,null,
            7,null,null,4,null,2,null,null, 0,null,null,null,null,null,null,null],
     bassAt:{0:-24,16:-17,32:-20,48:-24},
     padAt:{0:[0,7,12],16:[-4,3,7],32:[-2,5,9],48:[0,7,12]},
-    perc:"................h...............h...............h..............."},
-  beach:{step:0.26,type:"triangle",vol:0.068,noteDur:0.5,shine:0.18,root:392, // G4 ukulele: strummed chords + sunny tune
+    perc:"....h.......h.......h.......h.......h.......h.......h.......h..."},
+  beach:{step:0.225,type:"triangle",vol:0.073,noteDur:0.45,shine:0.18,root:392, // G4 ukulele: strummed chords + sunny tune
     notes:[7,null,12,null,14,12,7,null, 9,null,12,null,7,null,null,null,
            5,null,9,null,12,9,5,null, 7,null,9,null,12,null,null,null,
            7,null,12,null,16,14,12,null, 14,null,12,9,7,null,null,null,
@@ -4357,7 +4782,7 @@ const MUSIC={
     bassAt:{0:-12,8:-7,16:-10,24:-5,32:-12,40:-7,48:-10,56:-12},
     strumAt:{0:[0,4,7],8:[5,9,12],16:[-2,2,5],24:[0,4,7],32:[0,4,7],40:[5,9,12],48:[-2,2,5],56:[0,4,7]},
     perc:"..s...s...s...s...s...s...s...s...s...s...s...s...s...s...s...s."},
-  farm:{step:0.24,type:"triangle",vol:0.072,noteDur:0.36,shine:0.3,root:392, // G4 banjo trot, clip-clop underneath
+  farm:{step:0.21,type:"triangle",vol:0.077,noteDur:0.33,shine:0.3,root:392, // G4 banjo trot, clip-clop underneath
     notes:[0,4,7,4, 9,7,4,2, 0,4,7,9, 7,4,2,null,
            0,4,7,4, 12,9,7,4, 5,7,9,7, 4,2,0,null,
            0,4,7,12, 9,7,4,7, 5,4,2,4, 0,null,2,null,
@@ -4719,8 +5144,40 @@ function bindRideButton(id,fn){
 }
 bindRideButton("jumpBtn",horseJump);
 bindRideButton("speedBtn",horseSpeed);
+/* ---- ⛸️ ice skating: auto skates, Jump + Trick buttons on the ice ---- */
+function skateHeart(msg){
+  const now=performance.now()/1000;
+  if(now-skateHeartAt>30){skateHeartAt=now;addCare(1);toast(msg+" +1 💗",3000);}
+  else toast(msg,2200);
+}
+function skateJump(){
+  if(!playerOnIce()||skateJumpY>0.02)return;
+  initAudio();
+  skateJumpVy=8.6;skateJumpY=0.02;
+  sfxPop(660);
+  burstSparkles(V3(player.pos.x,0.3,player.pos.z),9,1.1);
+  skateHeart("⛸️ Lovely jump!");
+}
+const TRICKS=[
+  {name:"🌀 Twirl spin!",dur:0.8},
+  {name:"🦢 Arabesque glide!",dur:1.35},
+  {name:"⭐ Star jump!",dur:0.85}];
+function skateTrick(){
+  if(!playerOnIce()||trickT>0)return;
+  initAudio();
+  trickKind=trickCount%TRICKS.length;trickCount++;
+  trickDur=TRICKS[trickKind].dur;trickT=trickDur;
+  if(trickKind===2&&skateJumpY<=0.02){skateJumpVy=8.2;skateJumpY=0.02;} // star jump leaves the ice
+  [784,988,1175,1568].forEach((f,i)=>tone(f,0.4,"sine",0.09,i*0.08));
+  burstSparkles(V3(player.pos.x,1.4,player.pos.z),16,1.5);
+  burstHearts(V3(player.pos.x,1.8,player.pos.z),5);
+  skateHeart("✨ "+TRICKS[trickKind].name);
+}
+bindRideButton("skateJumpBtn",skateJump);
+bindRideButton("skateTrickBtn",skateTrick);
 addEventListener("keydown",e=>{
   if(e.key===" "&&riding){e.preventDefault();horseJump();}
+  else if(e.key===" "&&playerOnIce()){e.preventDefault();skateJump();}
 });
 function mountHorse(a){
   if(!a||riding===a)return;
@@ -5085,13 +5542,13 @@ const QUESTS={
     {id:"jungleSwamp",emoji:"🐸",name:"Wade in the swamp",sub:"Squelch through the long grass and lily pads",goal:1}],
   arctic:[
     {id:"arcticPet",emoji:"💗",name:"Pet 3 arctic animals",sub:"Three different snowy friends",goal:3,distinct:true},
-    {id:"arcticIce",emoji:"🐬",name:"Find the ice hole",sub:"Nora the narwhal swims there",goal:1}],
+    {id:"arcticIce",emoji:"⛸️",name:"Find the ice hole & skating rink",sub:"Nora swims in the hole — skate on the big rink!",goal:1}],
   beach:[
     {id:"beachShells",emoji:"🐚",name:"Collect 5 shells",sub:"Pretty shells are scattered on the sand",goal:5},
     {id:"beachDive",emoji:"🤿",name:"Dive underwater 3 times",sub:"Swim in the ocean and tap 🤿 Dive!",goal:3}],
   farm:[
     {id:"farmJumps",emoji:"🏇",name:"Jump 3 arena jumps",sub:"Ride a horse and tap ⬆️ Jump over the jumps",goal:3},
-    {id:"farmCourse",emoji:"🏆",name:"Finish the arena course",sub:"Clear 4 different jumps in the riding arena",goal:4,distinct:true}]
+    {id:"farmCourse",emoji:"🏆",name:"Finish the arena course",sub:"Clear 4 different jumps in the big arena at the back",goal:4,distinct:true}]
 };
 let questState={}; // id -> {n, done, seen:[]}
 function questDef(id){
@@ -5181,6 +5638,26 @@ function updateHouseButtons(){
   const inside=insideAnyHouse(player.pos);
   $("questBtn").style.display=(state.playing&&inside&&!riding)?"block":"none";
   $("diveBtn").style.display=(state.playing&&playerSwimming()&&!riding)?"block":"none";
+  /* ⛸️ the moment she steps on the ice her shoes become ice skates,
+     and the second she steps off her shoes come back — with the
+     Jump + Trick buttons appearing only while she's on the ice */
+  const onIce=state.playing&&playerOnIce();
+  if(onIce!==skating){
+    skating=onIce;
+    if(skateL)skateL.visible=skating;
+    if(skateR)skateR.visible=skating;
+    initAudio();
+    if(skating){
+      sfxChime();
+      burstSparkles(V3(player.pos.x,0.35,player.pos.z),14,1.2);
+      toast("⛸️ Ice skates on! Glide with the joystick — tap ⛸️ Jump and ✨ Trick!",3600);
+    }else{
+      sfxPop(520);
+      toast("👟 Shoes back on!",2000);
+    }
+  }
+  $("skateJumpBtn").style.display=onIce?"block":"none";
+  $("skateTrickBtn").style.display=onIce?"block":"none";
   currentSpot=null;
   if(state.playing&&!riding&&player.pose==="stand"){
     let bd=1e9;
@@ -5220,7 +5697,8 @@ $("diveBtn").addEventListener("click",()=>{
   for(let i=0;i<8;i++)spawnParticle(TEX.drop,
     V3(player.pos.x+rand(-0.7,0.7),0.5,player.pos.z+rand(-0.7,0.7)),
     V3(rand(-0.8,0.8),rand(1.4,2.4),rand(-0.8,0.8)),0.7,0.45,-3.2);
-  questProgress("beachDive",1);
+  if(currentLoc==="beach")questProgress("beachDive",1);
+  else toast("🤿 Splash! Underwater!",2000);
 });
 /* quest tracking that happens just by exploring */
 function updateQuests(dt,t){
@@ -5247,7 +5725,7 @@ function updateQuests(dt,t){
     questProgress("jungleWaterfall",1);
   else if(currentLoc==="jungle"&&playerWading())
     questProgress("jungleSwamp",1);
-  else if(currentLoc==="arctic"&&inLocWater("arctic",player.pos.x,player.pos.z,4.5))
+  else if(currentLoc==="arctic"&&(inLocWater("arctic",player.pos.x,player.pos.z,4.5)||playerOnIce()))
     questProgress("arcticIce",1);
 }
 
@@ -5293,6 +5771,11 @@ function travelTo(id,quiet){
   currentAnimal=null;selectedAnimal=null;cardDismissedFor=null;
   noteIdx=0;musicTimer=0.25;ambientTimer=3.5; // the new place's music starts fresh
   player.floorY=0;player.onLoft=false;player.diveT=0;activeBed=null;
+  skating=false;skateJumpY=0;skateJumpVy=0;trickT=0;
+  if(skateL)skateL.visible=false;
+  if(skateR)skateR.visible=false;
+  $("skateJumpBtn").style.display="none";
+  $("skateTrickBtn").style.display="none";
   updateRideButtons();
   refreshCard(true);refreshMapButtons();closeMap();
   hintText="";
@@ -5344,6 +5827,7 @@ $("btnMusic").addEventListener("click",()=>{
   $("btnMusic").textContent=musicOn?"🎵":"🔇";
   toast(musicOn?"🎵 Music on":"🔇 Music off");
 });
+
 /* ================= full screen ================= */
 const fsExpandIcon='<svg viewBox="0 0 24 24" fill="none" stroke="#e7548c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 const fsShrinkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="#e7548c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
@@ -5527,8 +6011,10 @@ function pickWanderTarget(a){
       z=o[1]+a.def.pos[1]+Math.sin(ha)*hr;
       if(Math.hypot(x-o[0],z-o[1])>56)continue;
     }
-    // land friends stay out of the water (the frozen arctic pond is fine to cross!)
+    // land friends stay out of the water (the frozen arctic pond and
+    // skating rink are fine to cross — the ice hole is not!)
     if(a.def.loc!=="arctic"&&inLocWater(a.def.loc,x,z,2.5))continue;
+    if(a.def.loc==="arctic"&&inEllipse("arctic",ICE_HOLE,x,z,2))continue;
     if(a.def.loc==="forest"&&nearHouse(x,z,-1))continue;
     if(hangouts.some(h=>h.loc===a.def.loc&&Math.hypot(x-h.cx,z-h.cz)<11.5))continue;
     // nobody's stroll ends right at her feet
@@ -6171,7 +6657,7 @@ function updatePlayer(dt,t){
     const rx=Math.cos(cam.yaw),rz=-Math.sin(cam.yaw);
     const mx=rx*ix+fx*(-iy),mz=rz*ix+fz*(-iy);
     const ml=Math.hypot(mx,mz)||1;
-    const sp=(riding?RIDE_SPEEDS[rideSpeedIdx].v:player.speed)*Math.min(1,mag)*(playerSwimming()?0.58:(playerWading()?0.55:1));
+    const sp=(riding?RIDE_SPEEDS[rideSpeedIdx].v:player.speed)*Math.min(1,mag)*(playerSwimming()?0.58:(playerWading()?0.55:(playerOnIce()?1.42:1)));
     player.pos.x+=mx/ml*sp*dt;
     player.pos.z+=mz/ml*sp*dt;
     const wantYaw=Math.atan2(mx,mz);
@@ -6179,7 +6665,7 @@ function updatePlayer(dt,t){
     while(dy>Math.PI)dy-=Math.PI*2;
     while(dy<-Math.PI)dy+=Math.PI*2;
     player.yaw+=clamp(dy,-11*dt,11*dt);
-    player.walkPhase+=dt*(riding?7+RIDE_SPEEDS[rideSpeedIdx].v*0.45:(playerSwimming()?7.5:(playerWading()?6.5:10.5)));
+    player.walkPhase+=dt*(riding?7+RIDE_SPEEDS[rideSpeedIdx].v*0.45:(playerSwimming()?7.5:(playerWading()?6.5:(playerOnIce()?8:10.5))));
   }
   collideWorld(player.pos,riding?1.05:0.55,true);
   // upstairs? (stairs ramp + loft floor, in every house)
@@ -6253,6 +6739,64 @@ function updatePlayer(dt,t){
     playerBody.scale.y=1;
     return;
   }
+  /* ⛸️ skating: long gliding strides, arms out for balance,
+     jumps tuck up, tricks spin / arabesque / star */
+  if(skateJumpY>0){
+    skateJumpVy-=21*dt;skateJumpY+=skateJumpVy*dt;
+    if(skateJumpY<=0){
+      skateJumpY=0;skateJumpVy=0;
+      burstSparkles(V3(player.pos.x,0.25,player.pos.z),7,1);
+      sfxPop(380);
+    }
+  }
+  if(trickT>0)trickT=Math.max(0,trickT-dt);
+  if(skating||skateJumpY>0||trickT>0){
+    if(player.moving&&skateJumpY<=0&&Math.random()<dt*9) // ice sparkle trail
+      spawnParticle(TEX.sparkle,V3(player.pos.x+rand(-0.5,0.5),0.22,player.pos.z+rand(-0.5,0.5)),
+        V3(rand(-0.4,0.4),rand(0.5,1.1),rand(-0.4,0.4)),0.55,0.4,-1.2);
+    const glide=player.moving?Math.sin(player.walkPhase):Math.sin(t*1.8)*0.14;
+    let spin=0,lean=player.moving?0.13:0.05;
+    armL.rotation.z=0.72;armR.rotation.z=-0.72;      // arms out like a skater
+    armL.rotation.x=glide*0.35;armR.rotation.x=-glide*0.35;
+    legL.rotation.x=-glide*0.62;legR.rotation.x=glide*0.62;
+    legL.rotation.z=0.1;legR.rotation.z=-0.1;
+    if(skateJumpY>0){ // tucked jump, arms reaching up
+      legL.rotation.x=-0.55;legR.rotation.x=0.35;
+      armL.rotation.z=2.5;armR.rotation.z=-2.5;
+      armL.rotation.x=0;armR.rotation.x=0;
+      lean=0.06;
+    }
+    if(trickT>0){
+      const k=1-trickT/trickDur; // 0..1 through the trick
+      if(trickKind===0){ // twirl spin
+        spin=k*k*(3-2*k)*Math.PI*2;
+        armL.rotation.z=1.5;armR.rotation.z=-1.5;
+        legL.rotation.x=-0.25;legR.rotation.x=0.55;legR.rotation.z=-0.35;
+      }else if(trickKind===1){ // arabesque: one leg high behind, arms wide
+        const lift=Math.sin(Math.min(1,k*1.15)*Math.PI);
+        legR.rotation.x=1.25*lift;legL.rotation.x=-0.12*lift;
+        armL.rotation.z=1.35;armR.rotation.z=-0.5;
+        armL.rotation.x=-0.7*lift;armR.rotation.x=0.7*lift;
+        lean=0.34*lift;
+      }else{ // star jump: arms and legs wide in the air
+        const star=Math.sin(k*Math.PI);
+        armL.rotation.z=0.72+1.7*star;armR.rotation.z=-(0.72+1.7*star);
+        legL.rotation.z=0.1+0.55*star;legR.rotation.z=-(0.1+0.55*star);
+        legL.rotation.x=-0.2*star;legR.rotation.x=-0.2*star;
+        spin=k*Math.PI*2;
+      }
+      if(Math.random()<dt*16)
+        spawnParticle(TEX.sparkle,V3(player.pos.x+rand(-0.8,0.8),rand(0.4,2.2),player.pos.z+rand(-0.8,0.8)),
+          V3(rand(-0.5,0.5),rand(0.4,1.2),rand(-0.5,0.5)),0.6,0.45,-1);
+    }
+    const bob=0.27+skateJumpY+(player.moving?Math.abs(Math.cos(player.walkPhase))*0.05:Math.sin(t*2)*0.02);
+    playerG.position.set(player.pos.x,bob,player.pos.z);
+    playerG.rotation.y=player.yaw+spin;
+    playerBody.rotation.x=lean;
+    playerBody.rotation.z=player.moving?Math.sin(player.walkPhase)*0.07:Math.sin(t*1.8)*0.03;
+    playerBody.scale.y=1;
+    return;
+  }
   armL.rotation.z=0;armR.rotation.z=0;playerBody.rotation.x=0;
   const wading=playerWading();
   if(wading&&player.moving&&Math.random()<dt*8) // squelch splash splash
@@ -6273,7 +6817,7 @@ function updateCamera(dt){
   const inside=insideAnyHouse(player.pos)||insideBarn(player.pos);
   const wantDist=inside?Math.min(cam.targetDist,11.5):cam.targetDist;
   cam.dist+=(wantDist-cam.dist)*Math.min(1,dt*4);
-  const liftFactor=innerHeight<=520?0.30:(innerWidth<innerHeight?0.20:0.15);
+  const liftFactor=innerHeight<=520?0.22:(innerWidth<innerHeight?0.16:0.12);
   cardLift+=((cardShown?cam.dist*liftFactor:0)-cardLift)*Math.min(1,dt*4);
   const targetY=cardLift+(player.pose==="lay"?(activeBed?activeBed.lay.y+0.25:1.5)
     :(player.pose==="sit"?(activeBed?activeBed.sit.y+1.05:1.9)
@@ -6311,7 +6855,7 @@ function updateNearestAndHint(){
   else if(currentAnimal&&Math.random()<0.06)refreshCard();
   let hint;
   const follower=animals.find(a=>a.mode==="follow");
-  if(riding)hint="🐴 Riding "+riding.def.name+"! ⬆️ Jump · "+RIDE_SPEEDS[rideSpeedIdx].label+" · arena jumps are by the barn 🏇";
+  if(riding)hint="🐴 Riding "+riding.def.name+"! ⬆️ Jump · "+RIDE_SPEEDS[rideSpeedIdx].label+" · the big arena is at the back 🏇";
   else if(player.pose==="lay")hint="😴 Laying in your bed — tap ☀️ Get up when you're ready";
   else if(player.pose==="sit")hint="🛏️ Sitting on your bed — tap 😴 Lay down, or walk to get up";
   else if(follower&&currentLoc==="forest"&&!isInsideHouse(player.pos))hint="🏠 Walk into the cozy house with "+follower.def.name+"!";
@@ -6329,20 +6873,30 @@ function updateNearestAndHint(){
   else if(hangouts.some(h=>h.loc===currentLoc&&Math.hypot(player.pos.x-h.cx,player.pos.z-h.cz)<26))
     hint=hangouts.find(h=>h.loc===currentLoc).emoji+" That's your "+
       hangouts.find(h=>h.loc===currentLoc).name+" — walk right in and hang out!";
+  else if(skating)hint="⛸️ Ice skates on! Glide, glide — tap ⛸️ Jump and ✨ Trick!";
   else if(currentAnimal)hint=currentAnimal.def.emoji+" Say hello to "+currentAnimal.def.name+"!";
-  else if(playerSwimming())hint="🏊 You're swimming! The sea turtles 🐢, Splash 🐬 and Finley 🦈 will swim over to you";
-  else if(playerWading())hint="🐸 The swamp! Squelch through the long grass and lily pads";
+  else if(playerSwimming())hint=currentLoc==="arctic"
+    ?"🥶 Brrr! You're swimming in the ice hole with Nora the narwhal 🐬"
+    :(currentLoc==="jungle"?"🏊 You're swimming in the pool with Rosa 🐬 and Snap 🐊!"
+    :(currentLoc==="farm"?"🏊 You're swimming in the farm pond with the duck! 🦆"
+    :(currentLoc==="forest"?"🏊 You're swimming in the pond with the baby koi! 🐠"
+    :"🏊 You're swimming! The sea turtles 🐢, Splash 🐬 and Finley 🦈 will swim over to you")));
+  else if(playerWading())hint=currentLoc==="jungle"
+    ?"🐸 The swamp! Squelch through the long grass and lily pads"
+    :"💦 Paddling in the shallows — walk deeper to swim! 🏊";
   else if(currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,7))hint="🌊 Sea otters, jellyfish, stingrays & turtles! Walk into the ocean to swim with them 🦦";
-  else if(currentLoc==="jungle"&&Math.hypot((player.pos.x-444)/21,(player.pos.z-12)/16)<1)hint="🐬 Rosa the pink river dolphin & Snap the crocodile splash here — they'll swim over!";
+  else if(currentLoc==="jungle"&&Math.hypot((player.pos.x-444)/21,(player.pos.z-12)/16)<1)hint="🐬 Rosa & Snap splash in the pool — walk right in and swim with them! The waterfall hides behind the trees 🌿";
   else if(currentLoc==="jungle"&&Math.hypot(player.pos.x-388,player.pos.z+26)<26)hint="🐸 The swamp! Verde the frog lives in the long grass and lily pads";
-  else if(currentLoc==="arctic"&&inLocWater("arctic",player.pos.x,player.pos.z,5))hint="🐬 Nora the narwhal swims in the ice hole — and Misty the seal slides here!";
+  else if(currentLoc==="arctic"&&inEllipse("arctic",ICE_RINK,player.pos.x,player.pos.z,6))hint="⛸️ The ice-skating rink! Step on the ice and your skates appear — Jump & Trick buttons too!";
+  else if(currentLoc==="arctic"&&inLocWater("arctic",player.pos.x,player.pos.z,5))hint="🐬 Nora the narwhal swims in the ice hole — skate on the frozen pond, or swim in the hole!";
   else if(insideBarn(player.pos))hint="🌾 Inside the barn — hay beds and stalls! The doors stay open for the animals";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x-30,player.pos.z+449)<17)hint="🌾 The barn — doors wide open! Animals can walk in and out freely";
-  else if(currentLoc==="farm"&&Math.abs(player.pos.x)<19&&Math.abs(player.pos.z+434)<13)hint="🏇 The riding arena! Ride in and jump the jumps — ⭐ quests on the farmhouse screen";
+  else if(currentLoc==="farm"&&Math.abs(player.pos.x-1)<22&&Math.abs(player.pos.z+459)<14)hint="🏇 The big riding arena at the back! Spread-out jumps, weave poles and trot poles — ⭐ quests on the farmhouse screen";
+  else if(currentLoc==="farm"&&inLocWater("farm",player.pos.x,player.pos.z,6))hint="🏊 The farm pond! Walk in and swim with the duck 🦆";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x-23,player.pos.z+420-12)<24)hint="🐴 The horse paddock! Walk up to a horse and tap 🐴 Ride to gallop!";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x+27,player.pos.z+420-19)<22)hint="🐣 Chickens and cute little pollitos! Pet a chick, they're so soft";
-  else if(currentLoc==="farm")hint="🚜 The Farm — riding arena 🏇, open barn 🌾, cows, chickens and pollitos!";
-  else if(currentLoc==="forest"&&inPond(player.pos.x,player.pos.z,4.5))hint="💦 The pond! Baby koi & sea turtles live here";
+  else if(currentLoc==="farm")hint="🚜 The Farm — big arena at the back 🏇, swim pond 🏊, open barn 🌾, cows, chickens and pollitos!";
+  else if(currentLoc==="forest"&&inPond(player.pos.x,player.pos.z,4.5))hint="💦 The pond! Baby koi & sea turtles live here — walk in and swim with them 🏊";
   else if(currentLoc==="forest"&&Math.hypot(player.pos.x-HOUSE_POS.x,player.pos.z-HOUSE_POS.z)<19)hint="🏠 The cozy house — walk right in, your bedroom is inside!";
   else hint=locOf(currentLoc).emoji+" "+locOf(currentLoc).name+" — walk to an animal to say hello!";
   if(hint!==hintText){hintText=hint;$("hint").textContent=hint;}
