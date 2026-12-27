@@ -43,15 +43,20 @@
   /* ---------- top HUD ---------- */
   #hudTop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:20}
   #hudTop>*{pointer-events:auto}
-  #heartsBox{padding:8px 16px 10px;min-width:168px}
-  #heartsBox .big{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1;color:#e7548c}
-  #heartsBox .next{font-size:12.5px;font-weight:800;color:#8a6d92;margin-top:3px}
-  #progressWrap{height:10px;background:#f3dff0;border-radius:99px;margin-top:6px;overflow:hidden}
+  #heartsBox{padding:5px 11px 6px;min-width:126px}
+  #heartsBox .big{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-size:15.5px;font-weight:800;line-height:1;color:#e7548c;white-space:nowrap}
+  #heartsBox .next{font-size:10.5px;font-weight:800;color:#8a6d92;margin-top:2px;white-space:nowrap}
+  #progressWrap{height:6px;background:#f3dff0;border-radius:99px;margin-top:4px;overflow:hidden}
   #progressBar{height:100%;width:0%;background:linear-gradient(90deg,#ff9ec6,#ffb86b);border-radius:99px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
   #topBtns{display:flex;gap:8px}
   .roundBtn{width:54px;height:54px;border-radius:50%;font-size:25px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 6px 18px rgba(120,80,140,.25);transition:transform .15s}
   .roundBtn:active{transform:scale(.9)}
   #btnFullscreen{display:flex;align-items:center;justify-content:center}
+  .albumWrap{position:relative;display:inline-flex}
+  #albumBadge{position:absolute;top:-13px;right:-11px;z-index:3;width:34px;height:34px;border-radius:50%;background:#ff4f8a;border:3px solid #fff;color:#fff;font-size:25px;font-weight:900;line-height:28px;text-align:center;box-shadow:0 5px 14px rgba(200,60,120,.45);display:none;pointer-events:none;animation:albumBadgePulse 1.7s ease-in-out infinite}
+  #albumBadge.show{display:block}
+  @keyframes albumBadgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+  @media (prefers-reduced-motion:reduce){#albumBadge{animation:none}}
   #btnFullscreen svg{width:25px;height:25px;display:block}
   /* ---------- weather: one small cloud under the music/day-night
      buttons, right-aligned with them; choices pop up on tap ---------- */
@@ -63,37 +68,37 @@
   #weatherPop button{border-radius:999px;padding:9px 14px;font-size:15.5px;font-weight:800;background:transparent;color:#8a6d92;transition:all .2s;min-height:44px;white-space:nowrap}
   #weatherPop button.on{background:linear-gradient(135deg,#ffd66e,#ffab7a);color:#fff;box-shadow:0 4px 12px rgba(255,170,90,.5)}
   /* ---------- hint / toast / banner ---------- */
-  #hint{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:8px 18px;font-weight:900;font-size:15px;z-index:19;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
-  #toast{position:fixed;top:calc(208px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-10px);padding:11px 22px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:18px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw}
+  #hint{position:fixed;top:calc(72px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:6px 13px;font-weight:900;font-size:13.5px;z-index:19;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+  #toast{position:fixed;top:calc(196px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-10px);padding:8px 16px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:15.5px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw}
   body.card-open #hint{opacity:0}
   #weatherPop.open~#hint{opacity:0} /* choices cover the hint line while open */
   @media (max-height:520px){body.card-open #weatherBtn{opacity:0;pointer-events:none}}
   #toast.show{opacity:1;transform:translate(-50%,0)}
-  #unlockBanner{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%) scale(.6);z-index:40;text-align:center;padding:26px 38px;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,238,248,.96));border:4px solid #ffd3e8;box-shadow:0 18px 50px rgba(200,100,170,.4);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.34,1.8,.64,1)}
+  #unlockBanner{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%) scale(.6);z-index:40;text-align:center;padding:15px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,238,248,.96));border:4px solid #ffd3e8;box-shadow:0 18px 50px rgba(200,100,170,.4);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.34,1.8,.64,1)}
   #unlockBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  #unlockBanner .star{font-size:44px}
-  #unlockBanner h2{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;margin:2px 0;font-size:30px;color:#e7548c}
-  #unlockBanner p{margin:0;font-weight:900;color:#8a6d92;font-size:16px}
+  #unlockBanner .star{font-size:30px}
+  #unlockBanner h2{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;margin:2px 0;font-size:23px;color:#e7548c}
+  #unlockBanner p{margin:0;font-weight:900;color:#8a6d92;font-size:13.5px}
   /* ---------- animal card ---------- */
   /* interaction box lives up top, so the animal stays in view below it */
-  #animalCard{display:none;position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-170%);visibility:hidden;pointer-events:none;z-index:25;background:rgba(255,255,255,.94);border:3px solid #ffd3e8;border-radius:22px;box-shadow:0 12px 30px rgba(160,90,150,.3);padding:7px 12px 9px;width:min(352px,calc(100vw - 24px));min-width:270px;text-align:center;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s .4s}
+  #animalCard{display:none;position:fixed;top:calc(68px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-170%);visibility:hidden;pointer-events:none;z-index:25;background:rgba(255,255,255,.94);border:2.5px solid #ffd3e8;border-radius:18px;box-shadow:0 8px 22px rgba(160,90,150,.26);padding:5px 8px 7px;width:min(298px,calc(100vw - 24px));min-width:238px;text-align:center;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s .4s}
   /* full screen: the option box stays small and snug under the buttons */
-  html:fullscreen #animalCard,html:-webkit-full-screen #animalCard{top:calc(66px + env(safe-area-inset-top,0px));width:min(340px,calc(100vw - 24px))}
+  html:fullscreen #animalCard,html:-webkit-full-screen #animalCard{top:calc(64px + env(safe-area-inset-top,0px));width:min(286px,calc(100vw - 24px))}
   #animalCard.open{display:block}
   #animalCard.show{transform:translate(-50%,0);visibility:visible;pointer-events:auto;transition:transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s 0s}
-  #animalName{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.05;color:#6b4a75}
-  #animalSub{font-size:12px;font-weight:900;color:#b08bb8;margin:1px 0 6px}
-  #cardBtns{display:flex;gap:6px;justify-content:center}
-  .careBtn{flex:1;padding:7px 3px;border-radius:15px;font-size:15px;font-weight:800;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.14);transition:transform .12s;min-height:45px;line-height:1.12}
+  #animalName{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-size:16.5px;font-weight:800;line-height:1.05;color:#6b4a75}
+  #animalSub{font-size:10.5px;font-weight:900;color:#b08bb8;margin:1px 0 4px;line-height:1.25}
+  #cardBtns{display:flex;gap:5px;justify-content:center}
+  .careBtn{flex:1;padding:5px 2px;border-radius:13px;font-size:13px;font-weight:800;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.14);transition:transform .12s;min-height:39px;line-height:1.1}
   .careBtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.14)}
-  .careBtn small{display:block;font-size:10.5px;font-weight:900;opacity:.92}
+  .careBtn small{display:block;font-size:9px;font-weight:900;opacity:.92;line-height:1.15}
   #btnPet{background:linear-gradient(160deg,#ff8fb8,#f75d97)}
   #btnFeed{background:linear-gradient(160deg,#ffb86b,#ff8a5c)}
   #btnTuck{background:linear-gradient(160deg,#a78bfa,#7c6cf0)}
   #btnRide{display:none;background:linear-gradient(160deg,#7ed491,#3fae6a)}
-  #cardClose{position:absolute;top:-12px;right:-8px;width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#ff8fb8,#f75d97);color:#fff;font-size:22px;font-weight:900;line-height:1;border:3px solid #fff;box-shadow:0 6px 16px rgba(160,60,110,.4);z-index:2}
+  #cardClose{position:absolute;top:-10px;right:-7px;width:32px;height:32px;border-radius:50%;background:linear-gradient(160deg,#ff8fb8,#f75d97);color:#fff;font-size:18px;font-weight:900;line-height:1;border:2.5px solid #fff;box-shadow:0 5px 13px rgba(160,60,110,.4);z-index:2}
   #cardClose:active{transform:scale(.9)}
-  #saveNote{font-size:11px;font-weight:900;color:#7d9b8a;margin-top:4px;min-height:13px}
+  #saveNote{font-size:9px;font-weight:900;color:#7d9b8a;margin-top:2px;min-height:10px;line-height:1.1}
   .ghostBtn{margin-top:12px;font-size:17px;font-weight:800;color:#7c6cf0;background:#fff;border:3px solid #d9ccf7;padding:12px 30px;border-radius:999px;min-height:52px}
   .ghostBtn:active{transform:scale(.96)}
   #confirmOverlay{display:none;z-index:60}
@@ -152,6 +157,9 @@
   .albumCell .nm{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:16px;color:#6b4a75}
   .albumCell .sp{font-size:11.5px;font-weight:900;color:#b08bb8}
   .albumCell.locked{opacity:.75;background:#f4eef8}
+  .albumCell.newFriend{position:relative;border-color:#ff8fb8;background:#fff0f7;box-shadow:0 6px 18px rgba(240,120,175,.35)}
+  .albumCell .newBang{position:absolute;top:-13px;right:-9px;width:36px;height:36px;border-radius:50%;background:#ff4f8a;border:3px solid #fff;color:#fff;font-size:26px;font-weight:900;line-height:30px}
+  .albumCell .newTag{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:999px;background:#ff8fb8;color:#fff;font-size:11px;font-weight:900}
   .albumCell.locked .face{filter:grayscale(1);opacity:.45}
   #album{display:none}
   /* ---------- travel map ---------- */
@@ -184,9 +192,10 @@
   }
   .closeBtn{margin-top:18px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(160deg,#ff8fb8,#f75d97);padding:13px 40px;border-radius:999px;box-shadow:0 5px 0 #c93d72;min-height:54px}
   @media (max-width:640px){
-    #heartsBox{min-width:0;width:calc(100vw - 253px);padding:7px 9px 8px}
-    #heartsBox .next{font-size:11px;line-height:1.25}
-    #heartsBox .big{font-size:13px;white-space:nowrap}
+    #heartsBox{min-width:0;width:auto;max-width:132px;padding:5px 8px 6px}
+    #saveNote{display:none}
+    #heartsBox .next{font-size:9.5px;line-height:1.2;white-space:normal}
+    #heartsBox .big{font-size:12.5px;white-space:normal;line-height:1.12}
     #weatherBtn{top:calc(63px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:22px}
     #weatherPop{top:calc(115px + env(safe-area-inset-top,0px));max-width:96vw;flex-wrap:wrap;justify-content:flex-end;border-radius:28px}
     #weatherPop button{padding:8px 10px;font-size:14px}
@@ -194,8 +203,8 @@
     #topBtns{gap:5px}
     .roundBtn{width:41px;height:41px;font-size:20px}
     #btnFullscreen svg{width:21px;height:21px}
-    #animalCard{width:min(340px,calc(100vw - 20px));min-width:0;top:calc(112px + env(safe-area-inset-top,0px))}
-    #toast{top:calc(248px + env(safe-area-inset-top,0px));font-size:15.5px}
+    #animalCard{width:min(292px,calc(100vw - 20px));min-width:0;top:calc(104px + env(safe-area-inset-top,0px))}
+    #toast{top:calc(232px + env(safe-area-inset-top,0px));font-size:14px}
     #lookHint{display:none}
     #wardrobe{align-items:flex-end;padding:10px}
     #wardrobe .panel{max-width:100%;max-height:78dvh;padding:14px 16px 16px}
@@ -217,15 +226,15 @@
   }
   /* short / landscape screens: one slim row up top, animal clear below */
   @media (max-height:520px){
-    #animalCard{top:calc(66px + env(safe-area-inset-top,0px));width:min(540px,calc(100vw - 20px));min-width:0;
+    #animalCard{top:calc(62px + env(safe-area-inset-top,0px));width:min(452px,calc(100vw - 20px));min-width:0;
       grid-template-columns:minmax(120px,auto) 1fr;grid-template-areas:"name btns" "sub btns";
       align-items:center;column-gap:12px;text-align:left;padding:7px 12px 8px;border-radius:20px}
-    html:fullscreen #animalCard,html:-webkit-full-screen #animalCard{width:min(520px,calc(100vw - 20px))}
+    html:fullscreen #animalCard,html:-webkit-full-screen #animalCard{width:min(440px,calc(100vw - 20px))}
     #animalCard.open{display:grid}
-    #animalName{grid-area:name;font-size:19px;white-space:nowrap}
-    #animalSub{grid-area:sub;margin:1px 0 0;font-size:12.5px}
+    #animalName{grid-area:name;font-size:16px;white-space:nowrap}
+    #animalSub{grid-area:sub;margin:1px 0 0;font-size:10.5px}
     #cardBtns{grid-area:btns}
-    .careBtn{min-height:44px;padding:6px 3px;font-size:14.5px}
+    .careBtn{min-height:38px;padding:5px 2px;font-size:12.5px}
     #toast{top:calc(148px + env(safe-area-inset-top,0px));font-size:15px;padding:8px 18px}
     #lookHint{display:none}
   }
@@ -243,7 +252,7 @@
   </div>
   <div id="topBtns">
     <button class="roundBtn" id="btnMap" title="Travel map" aria-label="Travel map">🗺️</button>
-    <button class="roundBtn" id="btnAlbum" title="My animal friends" aria-label="My animal friends">📖</button>
+    <span class="albumWrap"><button class="roundBtn" id="btnAlbum" title="My animal friends" aria-label="My animal friends">📖</button><span id="albumBadge" aria-hidden="true">!</span></span>
     <button class="roundBtn" id="btnDayNight" title="Day or night" aria-label="Day or night">🌙</button>
     <button class="roundBtn" id="btnMusic" title="Music on or off" aria-label="Music on or off">🎵</button>
     <button class="roundBtn" id="btnFullscreen" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="#e7548c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -327,13 +336,13 @@
     <div class="introFaces" style="font-size:44px;line-height:1.1">🐰🐹🐮🦉</div>
     <h1>Animal Care<br><span class="g">Meadow</span> <span class="b">🌈</span></h1>
     <p>Pet and feed your friends and tuck them in. <b>Tap yourself</b> to change clothes and put a <b>bow in your hair</b>! 🎀</p>
-    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 Jungle</b>, <b>❄️ Arctic</b> ice rink ⛸️, <b>🏖️ Beach</b>, <b>🚜 Farm</b>. <b>Swim everywhere</b> 🏊 — in the ocean, tap <b>🤿 Dive!</b> for the coral reef, pearl clams 🦪 and gentle giants 🐋!</p>
+    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 Jungle</b>, <b>❄️ Arctic</b> ice rink ⛸️, <b>🏖️ Beach</b>, <b>🚜 Farm</b>. <b>Swim everywhere</b> 🏊 — in the big ocean, tap <b>🤿 Dive!</b> to go deep underwater in the coral reef, with pearl clams 🦪 and gentle giants 🐋!</p>
     <p>Care earns <b style="color:#e7548c">Care Hearts 💗</b> to unlock friends… maybe even <b>Clover, the legendary pink cow</b>! ✨</p>
     <div class="chips">
       <span class="chip">🕹️ Joystick / WASD — walk, swim &amp; skate</span>
       <span class="chip">👆 Tap yourself — dress up 🎀</span>
       <span class="chip">🗺️ Map — travel the world</span>
-      <span class="chip">🌴 Treehouse · ⛸️ Ice rink · 🏇 Big arena</span>
+      <span class="chip">🌴 Treehouse door, bridge &amp; swing · ⛸️ Ice rink · 🏇 Arena way at the back</span>
       <span class="chip">🏠 Two-floor houses + ⭐ quests</span>
       <span class="chip">🐣 Pollitos · 🛏️ Sit &amp; lay on your bed</span>
     </div>
@@ -368,7 +377,7 @@
       </svg>
       <button class="locBtn isHere" id="locForest" data-loc="forest">
         <div class="locEmoji">🌲🏠</div><div class="locName">Mystical Forest</div>
-        <div class="locWho">Clover, Bruno the bear &amp; sparkling Gin Rin koi ✨</div><span class="here">📍 You are here</span>
+        <div class="locWho">Clover, Bruno the bear, sparkling Gin Rin &amp; longfin butterfly koi ✨</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locJungle" data-loc="jungle">
         <div class="locEmoji">🌴🐯</div><div class="locName">The Jungle</div>
@@ -380,11 +389,11 @@
       </button>
       <button class="locBtn" id="locBeach" data-loc="beach">
         <div class="locEmoji">🏖️🐬</div><div class="locName">The Beach</div>
-        <div class="locWho">Dive underwater 🤿 coral reef, pearls &amp; gentle giants 🐋</div><span class="here">📍 You are here</span>
+        <div class="locWho">Dive deep in the big ocean 🤿 coral reef, pearls &amp; gentle giants 🐋</div><span class="here">📍 You are here</span>
       </button>
       <button class="locBtn" id="locFarm" data-loc="farm">
         <div class="locEmoji">🚜🐴</div><div class="locName">The Farm</div>
-        <div class="locWho">Mini pigs, llamas, goats, ducks &amp; ride the horses! 🐴</div><span class="here">📍 You are here</span>
+        <div class="locWho">Mini pigs, llamas, goats, ducks &amp; the big arena way at the back! 🐴</div><span class="here">📍 You are here</span>
       </button>
     </div>
     <button class="closeBtn" id="mapClose">Stay here 🌿</button>
@@ -483,10 +492,10 @@ const LOCATIONS={
     arrive:"❄️ Welcome to the Arctic! An orca, tundra swan and sea otter swim in the ice hole, a puffin and lynx play in the snow, and the ice rink is ready ⛸️!",
     skyDay:0xcfe6f2,skyRain:0x8aa8bc,skyWind:0xaac8dc,skySnow:0xdcecf4,skyNight:0x1c2a4a,fogNear:48,fogFar:132},
   beach:{id:"beach",name:"The Beach",emoji:"🏖️",origin:[0,420],spawn:[0,439],camYaw:0,
-    arrive:"🏖️ Welcome to the Beach! Swim in the ocean and tap 🤿 Dive! to explore the coral reef underwater — open clams for pearls 🦪 and swim a little while… gentle giants may visit 🐋",
-    skyDay:0x8fd8f2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x1e2c52,fogNear:58,fogFar:165},
+    arrive:"🏖️ Welcome to the Beach! The ocean is WAY bigger and deeper now — swim out and tap 🤿 Dive! to go fully underwater in the coral reef, open clams for pearls 🦪 and swim a little while… gentle giants may visit 🐋",
+    skyDay:0x8fd8f2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x1e2c52,fogNear:62,fogFar:190},
   farm:{id:"farm",name:"The Farm",emoji:"🚜",origin:[0,-420],spawn:[0,-394],camYaw:0.35,
-    arrive:"🚜 Welcome to the Farm! Really cute mini pigs 🐷, llamas, goats, farm dogs, and ducks on the pond 🦆 — plus the big arena at the back 🏇!",
+    arrive:"🚜 Welcome to the Farm! Really cute mini pigs 🐷, llamas, goats, farm dogs, and ducks on the pond 🦆 — plus the bigger arena way, way at the back 🏇!",
     skyDay:0xa8ddf2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x232348,fogNear:56,fogFar:150}
 };
 let currentLoc="forest";
@@ -498,7 +507,7 @@ const LOC_WATER={
   forest:[{x:POND.x,z:POND.z,rx:POND.rx,rz:POND.rz}],
   jungle:[{x:24,z:12,rx:15,rz:10},{x:-32,z:-26,rx:16,rz:11,swamp:true}],
   arctic:[{x:-22,z:14,rx:16,rz:10.5}],
-  beach:[{x:0,z:-30,rx:60,rz:35}],
+  beach:[{x:0,z:-50,rx:95,rz:55}], // WAY bigger ocean, same shoreline
   farm:[{x:-2,z:-7,rx:8,rz:5.5}]
 };
 /* ⛸️ arctic ice: the big skating rink + the frozen pond (the open
@@ -523,6 +532,8 @@ function animalInWater(a){return !!(a.swimArea&&inLocWater(a.def.loc,a.pos.x,a.p
 function shoreSandY(a){return 0.24*(a.def.scale||1);} // shell rests on the sand, not in it
 const colliders=[]; // {x,z,r}
 const hangouts=[]; // enterable hang-out houses in jungle / arctic / beach
+let treehouseDoor=null; // jungle second-floor door to the rope bridge (open/close)
+let treeSwing=null;    // jungle lookout swing she can sit on
 let barnRef=null;              // the farm barn (doors open, animals wander in & out)
 const barnDoors=[];            // hinged barn doors, swaying gently
 const arenaJumps=[];           // farm riding-arena jumps {x,z,name,id}
@@ -1335,7 +1346,17 @@ function collideWorld(pos,r,isPlayer,locId){
   const loc=locId||currentLoc,o=locOf(loc).origin;
   const lx=pos.x-o[0],lz=pos.z-o[1];
   const dCenter=Math.hypot(lx,lz);
-  if(dCenter>WORLD_R){pos.x=o[0]+lx*WORLD_R/dCenter;pos.z=o[1]+lz*WORLD_R/dCenter;}
+  if(loc==="beach"){
+    // the ocean is WAY bigger than the land circle: she can swim far
+    // out into it, while the sandy part keeps its usual round edge
+    const odx=lx/97,odz=(lz+50)/57,od=Math.hypot(odx,odz);
+    if(od>1&&dCenter>WORLD_R){
+      const oceanPt={x:odx/od*97,z:-50+odz/od*57};
+      const landPt={x:lx*WORLD_R/dCenter,z:lz*WORLD_R/dCenter};
+      const pick=Math.hypot(lx-oceanPt.x,lz-oceanPt.z)<Math.hypot(lx-landPt.x,lz-landPt.z)?oceanPt:landPt;
+      pos.x=o[0]+pick.x;pos.z=o[1]+pick.z;
+    }
+  }else if(dCenter>WORLD_R){pos.x=o[0]+lx*WORLD_R/dCenter;pos.z=o[1]+lz*WORLD_R/dCenter;}
   // 🏊 she can go in the water in EVERY place — pond, pool, ocean,
   // farm pond, even the arctic ice hole. Land animals keep to the
   // bank, and a horse she's riding won't swim either.
@@ -1365,10 +1386,11 @@ function collideWorld(pos,r,isPlayer,locId){
   }
   const upstairs=isPlayer&&(player.onLoft||player.floorY>1.2); // loft railings only guard the top floor
   function segPush(s){
+    if(s.treeDoor&&treehouseDoor&&treehouseDoor.open)return; // door swung open: walk through!
     if(s.loftOnly&&!upstairs)return;
     if(s.downOnly&&upstairs)return;
     // railings push gently so she can slide round the landing corner
-    pushOutOfSegment(pos,s,s.loftOnly?r+0.05:r+0.22);
+    pushOutOfSegment(pos,s,s.soft?0.35:(s.loftOnly?r+0.05:r+0.22));
   }
   if(loc==="forest"&&Math.hypot(pos.x-HOUSE_POS.x,pos.z-HOUSE_POS.z)<16)
     for(const s of wallSegs)segPush(s);
@@ -1454,6 +1476,19 @@ function isInsideHangout(pos){
 }
 function insideAnyHouse(pos){return isInsideHouse(pos)||!!isInsideHangout(pos);}
 function floorHeightAt(pos){
+  if(currentLoc==="jungle"){
+    // 🌴 second-floor door -> rope bridge -> lookout platform -> swing:
+    // the boards hold her up the whole way across
+    const h=hangouts.find(hh=>hh.loc==="jungle");
+    if(h){
+      const l=hangoutLocal(h,pos),SX=h.w/2+5.2,SZ=-1;
+      if(player.onLoft||player.floorY>2.2){ // only from upstairs — never float up from underneath!
+        if(l.x>h.w/2-0.6&&l.x<SX-2.1&&Math.abs(l.z-SZ)<1.05)return 4.35; // rope bridge
+        if(Math.hypot(l.x-SX,l.z-SZ)<3.05)return 4.35;                    // lookout platform
+        if(Math.hypot(l.x-(SX+0.4),l.z-(SZ+2.9))<1.25)return 3.35;        // swing seat
+      }
+    }
+  }
   if(currentLoc==="forest"){ // the cozy house loft, over the bedroom & animal beds
     if(Math.hypot(pos.x-HOUSE_POS.x,pos.z-HOUSE_POS.z)>15)return 0;
     const l=worldToHouseLocal(pos);
@@ -2063,22 +2098,23 @@ function makePalm(g,x,z,s,lean,frondCol){
     const p=groundDisc(g,rand(3,7),i%2?0xf7e3b0:0xfff0c8,0.035);
     p.position.x=x;p.position.z=z;
   }
-  // the ocean — walk right in and swim!
-  ellipseDisc(g,0,-30,62,37,0xe8d9a8,0.04); // wet sand rim
-  const ocean=ellipseDisc(g,0,-30,60,35,0x2ec4d8,0.11,
+  // the ocean — WAY bigger now, walk right in and swim far out!
+  ellipseDisc(g,0,-50,97,57,0xe8d9a8,0.04); // wet sand rim
+  const ocean=ellipseDisc(g,0,-50,95,55,0x2ec4d8,0.11,
     {transparent:true,opacity:0.8,roughness:0.22,emissive:0x1a7fae,emissiveIntensity:0.22});
   ocean.receiveShadow=false;
-  ellipseDisc(g,0,-38,44,25,0x1a9ec4,0.09,{transparent:true,opacity:0.55,roughness:0.25});
+  ellipseDisc(g,0,-62,72,40,0x1a9ec4,0.09,{transparent:true,opacity:0.55,roughness:0.25});
+  ellipseDisc(g,0,-78,48,25,0x14779e,0.085,{transparent:true,opacity:0.45,roughness:0.25}); // deep blue far out
   [1.0,0.9,0.78].forEach((s,i)=>{ // foamy wave rings that breathe
-    const foam=new THREE.Mesh(new THREE.TorusGeometry(1,0.011,6,64),
+    const foam=new THREE.Mesh(new THREE.TorusGeometry(1,0.008,6,72),
       mat(0xffffff,{transparent:true,opacity:0.85-i*0.18}));
-    foam.rotation.x=Math.PI/2;foam.scale.set(60*s,35*s,1);
-    foam.position.set(0,0.17+i*0.012,-30);g.add(foam);
+    foam.rotation.x=Math.PI/2;foam.scale.set(95*s,55*s,1);
+    foam.position.set(0,0.17+i*0.012,-50);g.add(foam);
     beachFoam.push({mesh:foam,base:s,phase:i*1.4});
   });
   // coral, seaweed and rocks in the shallows
-  for(let i=0;i<16;i++){
-    const x=rand(-46,46),z=rand(-52,-8);
+  for(let i=0;i<22;i++){
+    const x=rand(-82,82),z=rand(-96,-8);
     if(!inLocWater("beach",x,420+z,-4))continue;
     const col=[0xff8fa8,0xffab7a,0xc9aef2,0xff6b9d][i%4];
     for(let k=0;k<4;k++){
@@ -2088,8 +2124,8 @@ function makePalm(g,x,z,s,lean,frondCol){
     }
     ball(0.42,col,x,0.22,z,1,0.7,1,g);
   }
-  for(let i=0;i<20;i++){
-    const x=rand(-50,50),z=rand(-54,-6);
+  for(let i=0;i<28;i++){
+    const x=rand(-86,86),z=rand(-98,-6);
     if(!inLocWater("beach",x,420+z,-3))continue;
     const weed=new THREE.Mesh(new THREE.ConeGeometry(0.24,rand(1.4,2.4),6),mat(0x2e9e6a));
     weed.position.set(x,0.55,z);weed.rotation.z=rand(-0.3,0.3);g.add(weed);
@@ -2182,34 +2218,40 @@ function makePalm(g,x,z,s,lean,frondCol){
    below the sand, so it's a secret until she dives. */
 (function buildReef(){
   const g=new THREE.Group();g.position.set(0,0,420);scene.add(g);
-  const FLOOR=-4.9;
-  ellipseDisc(g,0,-30,63,38,0xe8d9a8,FLOOR);                       // sandy reef floor
-  ellipseDisc(g,0,-34,46,26,0xdfc898,FLOOR+0.03);
-  ellipseDisc(g,-24,-22,20,12,0xf2e3b8,FLOOR+0.05);
-  ellipseDisc(g,26,-40,22,13,0xf2e3b8,FLOOR+0.05);
-  function inReef(x,z,m){const dx=x/(58-(m||0)),dz=(z+30)/(33-(m||0));return dx*dx+dz*dz<0.94;}
-  function reefSpot(m){for(let k=0;k<40;k++){const x=rand(-52,52),z=rand(-60,-6);
-    if(inReef(x,z,m||4))return [x,z];}return [0,-30];}
+  const FLOOR=-8.2; // deeper: diving puts her whole screen underwater
+  ellipseDisc(g,0,-50,100,60,0xe8d9a8,FLOOR);                      // sandy reef floor, WAY bigger
+  ellipseDisc(g,0,-58,74,42,0xdfc898,FLOOR+0.03);
+  ellipseDisc(g,-42,-36,34,20,0xf2e3b8,FLOOR+0.05);
+  ellipseDisc(g,44,-68,36,21,0xf2e3b8,FLOOR+0.05);
+  function inReef(x,z,m){const dx=x/(94-(m||0)),dz=(z+50)/(54-(m||0));return dx*dx+dz*dz<0.94;}
+  function reefSpot(m){for(let k=0;k<40;k++){const x=rand(-88,88),z=rand(-100,0);
+    if(inReef(x,z,m||4))return [x,z];}return [0,-50];}
   /* the blue underwater world around her: soft walls, the shining
      surface seen from below, and sun rays slanting down */
   const bg=new THREE.Group();g.add(bg);
   const wallMat=new THREE.MeshBasicMaterial({color:0x14779e,side:THREE.BackSide,
     transparent:true,opacity:0,depthWrite:false,fog:true});
-  const wall=new THREE.Mesh(new THREE.CylinderGeometry(1,1,5.8,48,1,true),wallMat);
-  wall.scale.set(65,1,40);wall.position.set(0,-2.1,-30);bg.add(wall);
-  const surf=ellipseDisc(bg,0,-30,63,38,0x9fe8ff,-0.04,
+  const wall=new THREE.Mesh(new THREE.CylinderGeometry(1,1,10.5,56,1,true),wallMat);
+  wall.scale.set(104,1,64);wall.position.set(0,-3.6,-50);bg.add(wall);
+  // a deep-blue dome all round her, so every corner of the screen is
+  // underwater when she dives — no sky or beach peeking in anywhere
+  const domeMat=new THREE.MeshBasicMaterial({color:0x14779e,side:THREE.BackSide,
+    transparent:true,opacity:0,depthWrite:false,fog:false});
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(1,36,22),domeMat);
+  dome.scale.set(135,62,95);dome.position.set(0,-3,-50);dome.renderOrder=-10;bg.add(dome);
+  const surf=ellipseDisc(bg,0,-50,100,60,0x9fe8ff,-0.04,
     {transparent:true,opacity:0,side:THREE.DoubleSide,emissive:0x5ec8e8,emissiveIntensity:0.55,depthWrite:false});
   const rayMats=[];
-  for(let i=0;i<8;i++){
+  for(let i=0;i<10;i++){
     const rm=new THREE.MeshBasicMaterial({color:0xd8f6ff,transparent:true,opacity:0,
       depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false});
-    const ray=new THREE.Mesh(new THREE.ConeGeometry(rand(1.6,3.2),5.4,10,1,true),rm);
-    const pt=reefSpot(10);
-    ray.position.set(pt[0],-2.5,pt[1]);ray.rotation.z=0.32;ray.rotation.x=0.1;
+    const ray=new THREE.Mesh(new THREE.ConeGeometry(rand(2.2,4.2),9.2,10,1,true),rm);
+    const pt=reefSpot(12);
+    ray.position.set(pt[0],-4.2,pt[1]);ray.rotation.z=0.32;ray.rotation.x=0.1;
     bg.add(ray);rayMats.push(rm);
   }
   bg.visible=false;
-  uwBackdrop={group:bg,wallMat:wallMat,surfMat:surf.material,rayMats:rayMats};
+  uwBackdrop={group:bg,wallMat:wallMat,domeMat:domeMat,surfMat:surf.material,rayMats:rayMats};
   /* ---- corals ---- */
   function staghorn(x,z,col,sc){
     const c=new THREE.Group();c.position.set(x,FLOOR,z);c.scale.setScalar(sc||1);g.add(c);
@@ -2294,21 +2336,21 @@ function makePalm(g,x,z,s,lean,frondCol){
     ball(0.34,0xffd66e,0.1,4.35,0.2,1,0.7,1,c);
   }
   const coralCols=[0xff8fa8,0xffab7a,0xc9aef2,0xff6b9d,0xffd66e,0x7ed8c9];
-  [[-20,-20],[16,-16],[-34,-36],[30,-30],[4,-46],[-8,-30],[40,-44],[-44,-24],[22,-52],[-26,-52]]
-    .forEach((pt,i)=>staghorn(pt[0],pt[1],coralCols[i%6],rand(0.9,1.35)));
-  [[-14,-40],[26,-20],[-40,-44],[10,-26],[44,-34],[-4,-16]]
-    .forEach((pt,i)=>brainCoral(pt[0],pt[1],coralCols[(i+2)%6],rand(0.9,1.3)));
-  [[-28,-16,0xb79ced],[20,-38,0xff8fb8],[-16,-50,0xffab7a],[36,-18,0xc9aef2],
-   [2,-36,0xff6b9d],[-46,-38,0x9ad8f2],[48,-46,0xffb7d5],[12,-56,0xb79ced]]
-    .forEach(pt=>seaFan(pt[0],pt[1],pt[2],rand(0.95,1.4)));
-  [[-36,-28,0xffd66e],[34,-50,0xc9aef2],[-2,-54,0xffab7a],[46,-26,0x7ed8c9],[-50,-48,0xff8fa8]]
-    .forEach(pt=>tubeSponge(pt[0],pt[1],pt[2],rand(0.9,1.25)));
-  [[20,-14,0xff8fb8,0xffe27a],[-24,-30,0x63cf9a,0xffb7d5],[8,-42,0xc9aef2,0xffffff],
-   [-42,-18,0xffab7a,0xfff3d6],[40,-38,0x7ed8c9,0xffd66e]]
-    .forEach(pt=>anemone(pt[0],pt[1],pt[2],pt[3],rand(1.0,1.35)));
-  for(let i=0;i<14;i++){const pt=reefSpot(8);kelp(pt[0],pt[1],rand(0.8,1.3));}
-  rockArch(-32,-46,0.6,1.15);rockArch(34,-24,-0.8,1.0);
-  for(let i=0;i<26;i++){ // pebbles, shells and starfish on the reef floor
+  [[-36,-32],[28,-26],[-60,-62],[52,-52],[6,-78],[-14,-50],[70,-72],[-76,-40],[38,-88],[-44,-90],[82,-34],[-84,-72]]
+    .forEach((pt,i)=>staghorn(pt[0],pt[1],coralCols[i%6],rand(1.0,1.5)));
+  [[-24,-68],[44,-34],[-68,-76],[16,-42],[76,-58],[-6,-24],[62,-90],[-52,-20]]
+    .forEach((pt,i)=>brainCoral(pt[0],pt[1],coralCols[(i+2)%6],rand(1.0,1.45)));
+  [[-48,-26,0xb79ced],[34,-64,0xff8fb8],[-26,-84,0xffab7a],[62,-30,0xc9aef2],
+   [2,-58,0xff6b9d],[-80,-62,0x9ad8f2],[84,-78,0xffb7d5],[20,-94,0xb79ced],[-66,-88,0xff8fb8],[72,-44,0x9ad8f2]]
+    .forEach(pt=>seaFan(pt[0],pt[1],pt[2],rand(1.05,1.55)));
+  [[-62,-46,0xffd66e],[58,-84,0xc9aef2],[-2,-90,0xffab7a],[80,-42,0x7ed8c9],[-86,-80,0xff8fa8],[30,-20,0xffd66e]]
+    .forEach(pt=>tubeSponge(pt[0],pt[1],pt[2],rand(1.0,1.4)));
+  [[34,-22,0xff8fb8,0xffe27a],[-42,-50,0x63cf9a,0xffb7d5],[12,-70,0xc9aef2,0xffffff],
+   [-72,-30,0xffab7a,0xfff3d6],[68,-64,0x7ed8c9,0xffd66e],[-18,-92,0xff8fb8,0xffe27a]]
+    .forEach(pt=>anemone(pt[0],pt[1],pt[2],pt[3],rand(1.1,1.5)));
+  for(let i=0;i<20;i++){const pt=reefSpot(10);kelp(pt[0],pt[1],rand(0.95,1.5));}
+  rockArch(-56,-78,0.6,1.3);rockArch(58,-40,-0.8,1.15);rockArch(-8,-34,0.25,0.95);
+  for(let i=0;i<38;i++){ // pebbles, shells and starfish on the reef floor
     const pt=reefSpot(3);
     if(i%4===0){
       const star=new THREE.Group();star.position.set(pt[0],FLOOR+0.09,pt[1]);
@@ -2321,7 +2363,7 @@ function makePalm(g,x,z,s,lean,frondCol){
       pt[0],FLOOR+0.08,pt[1],1,0.5,0.85,g);
   }
   /* ---- 🦪 pearl clams: open one and see what colour pearl you found ---- */
-  const clamSpots=[[-12,-18],[14,-22],[-30,-40],[28,-44],[0,-32],[-44,-30],[44,-36],[-18,-54],[18,-12]];
+  const clamSpots=[[-28,-34],[30,-40],[-58,-66],[56,-72],[0,-58],[-78,-48],[78,-54],[-36,-88],[36,-24],[-64,-24],[64,-90]];
   clamSpots.forEach((pt,i)=>{
     const c=new THREE.Group();c.position.set(pt[0],FLOOR+0.06,pt[1]);
     c.rotation.y=rand(0,6.28);c.scale.setScalar(rand(1.15,1.45));g.add(c);
@@ -2374,7 +2416,7 @@ function makePalm(g,x,z,s,lean,frondCol){
       stone.receiveShadow=true;
     }
   }
-  dirtPath(0,27,0,2);dirtPath(0,2,-14,-2);dirtPath(-14,-2,-20,-16);dirtPath(0,2,7,-1);dirtPath(7,-1,13,-9);dirtPath(13,-9,24,-19);dirtPath(0,10,-24,14);dirtPath(-8,-6,-9,-18);dirtPath(-9,-18,1,-26);
+  dirtPath(0,27,0,2);dirtPath(0,2,-14,-2);dirtPath(-14,-2,-20,-16);dirtPath(0,2,7,-1);dirtPath(7,-1,13,-9);dirtPath(13,-9,24,-19);dirtPath(0,10,-24,14);dirtPath(-8,-6,-9,-18);dirtPath(-9,-18,-2,-29);dirtPath(-2,-29,0,-35); // path way back to the arena gate
   // low white fences (decorative — everyone can wander through the gates)
   function fenceRun(x1,z1,x2,z2){
     const d=Math.hypot(x2-x1,z2-z1),n=Math.max(1,Math.round(d/3.4));
@@ -2487,19 +2529,19 @@ function makePalm(g,x,z,s,lean,frondCol){
     const w=barn.localToWorld(V3(cc[0],0,cc[1]));
     colliders.push({x:w.x,z:w.z,r:1.25});
   });
-  /* ---- 🏇 the riding arena: at the BACK of the farm now, bigger,
-     jumps spread far apart with lots of room to run between them,
-     and trickier jumps to train on ---- */
+  /* ---- 🏇 the riding arena: WAY, WAY at the back of the farm now,
+     much bigger, well away from the farmhouse, jumps spread far
+     apart with lots of room to run between them ---- */
   (function buildArena(){
-    const AX=1,AZ=-39; // arena centre (farm local) — the back field
-    ellipseDisc(g,AX,AZ,21.5,13,0xe8d3a8,0.045);            // sandy ring
-    ellipseDisc(g,AX,AZ,19.8,11.6,0xf2e3c2,0.055);
-    ellipseDisc(g,AX,AZ,12,6.5,0xe8d3a8,0.06);              // worn middle
+    const AX=0,AZ=-48; // arena centre (farm local) — the far back field
+    ellipseDisc(g,AX,AZ,26,15.5,0xe8d3a8,0.045);            // sandy ring
+    ellipseDisc(g,AX,AZ,24,14,0xf2e3c2,0.055);
+    ellipseDisc(g,AX,AZ,15,8,0xe8d3a8,0.06);                // worn middle
     // white fence all round, wide gates south (main), east and west
-    fenceRun(AX-19,AZ-11,AX+19,AZ-11);
-    fenceRun(AX-19,AZ+11,AX-3,AZ+11);fenceRun(AX+3,AZ+11,AX+19,AZ+11);
-    fenceRun(AX-19,AZ-11,AX-19,AZ-3);fenceRun(AX-19,AZ+3,AX-19,AZ+11);
-    fenceRun(AX+19,AZ-11,AX+19,AZ-3);fenceRun(AX+19,AZ+3,AX+19,AZ+11);
+    fenceRun(AX-23,AZ-13,AX+23,AZ-13);
+    fenceRun(AX-23,AZ+13,AX-3.5,AZ+13);fenceRun(AX+3.5,AZ+13,AX+23,AZ+13);
+    fenceRun(AX-23,AZ-13,AX-23,AZ-3.5);fenceRun(AX-23,AZ+3.5,AX-23,AZ+13);
+    fenceRun(AX+23,AZ-13,AX+23,AZ-3.5);fenceRun(AX+23,AZ+3.5,AX+23,AZ+13);
     function standards(j,c1,h,half){
       [-half,half].forEach(off=>{
         cyl(0.11,0.13,h,0xffffff,off,h/2,0,j,9);
@@ -2572,48 +2614,48 @@ function makePalm(g,x,z,s,lean,frondCol){
       arenaJumps.push({x:o[0]+x,z:o[1]+z,name:name,id:"jump"+arenaJumps.length,last:0});
     }
     // three calm rows, every jump far from the next — room to run!
-    jump(AX-14,AZ-7,0.25,"the flower jump",0xff8fb8,0xffffff,"flowers");
-    jump(AX,AZ-7.5,0,"the wide oxer",0xff6b9d,0xffffff,"oxer");
-    jump(AX+13,AZ-7,-0.25,"the hay-bale jump",0,0,"hay");
-    jump(AX-8,AZ+0.5,0.15,"the brush hedge",0,0,"brush");
-    jump(AX+8,AZ+0.5,-0.15,"the water-tray jump",0x2ec4d8,0xffffff,"water");
-    jump(AX-14,AZ+7.5,1.2,"the rainbow jump",0x7ec8f7,0xffd66e,"poles");
-    jump(AX+1,AZ+8,0,"the skinny jump",0xc9aef2,0xffffff,"skinny");
-    jump(AX+14,AZ+7.5,-1.1,"the log jump",0,0,"log");
+    jump(AX-17,AZ-8,0.25,"the flower jump",0xff8fb8,0xffffff,"flowers");
+    jump(AX,AZ-8.5,0,"the wide oxer",0xff6b9d,0xffffff,"oxer");
+    jump(AX+17,AZ-8,-0.25,"the hay-bale jump",0,0,"hay");
+    jump(AX-10,AZ,0.15,"the brush hedge",0,0,"brush");
+    jump(AX+10,AZ,-0.15,"the water-tray jump",0x2ec4d8,0xffffff,"water");
+    jump(AX-17,AZ+8.5,1.2,"the rainbow jump",0x7ec8f7,0xffd66e,"poles");
+    jump(AX,AZ+9,0,"the skinny jump",0xc9aef2,0xffffff,"skinny");
+    jump(AX+17,AZ+8.5,-1.1,"the log jump",0,0,"log");
     // weave poles down the west lane — slalom practice
     for(let i=0;i<5;i++){
-      const px=AX-17.2,pz=AZ-5+i*2.6;
+      const px=AX-21,pz=AZ-6+i*3;
       cyl(0.09,0.11,1.7,i%2?0x7ec8f7:0xff8fb8,px,0.85,pz,g,9);
       ball(0.17,0xffd66e,px,1.82,pz,1,1,1,g);
       locCollider("farm",px,pz,0.3);
     }
     // trot poles flat on the ground down the east lane
     for(let i=0;i<4;i++){
-      const pole=cyl(0.13,0.13,3.6,i%2?0xffffff:0xffab7a,AX+17.2,0.14,AZ-4.5+i*3,g,10);
+      const pole=cyl(0.13,0.13,3.6,i%2?0xffffff:0xffab7a,AX+21,0.14,AZ-5.4+i*3.6,g,10);
       pole.rotation.z=Math.PI/2;pole.castShadow=true;
     }
     // barrels + cones to weave around, tucked into the corners
-    [[AX-16.5,AZ+9],[AX+16.5,AZ-9],[AX+16.8,AZ+9.2]].forEach(bp=>{
+    [[AX-20.5,AZ+10.5],[AX+20.5,AZ-10.5],[AX+20.8,AZ+10.8]].forEach(bp=>{
       cyl(0.72,0.78,1.35,0xc96a5a,bp[0],0.67,bp[1],g,14);
       cyl(0.74,0.74,0.16,0xffffff,bp[0],1.05,bp[1],g,14);
       ball(0.34,0xff9ec6,bp[0],1.55,bp[1],1,0.75,1,g);
       ball(0.22,0x63b06a,bp[0]+0.3,1.42,bp[1]+0.15,1.2,0.6,0.8,g);
       locCollider("farm",bp[0],bp[1],0.95);
     });
-    [[AX-16,AZ-9.3],[AX+11,AZ+9.5],[AX-11,AZ+9.5]].forEach(cp=>{
+    [[AX-20,AZ-11],[AX+13,AZ+11],[AX-13,AZ+11]].forEach(cp=>{
       const cone=new THREE.Mesh(new THREE.ConeGeometry(0.5,1.05,12),mat(0xff9a3c));
       cone.position.set(cp[0],0.52,cp[1]);cone.castShadow=true;g.add(cone);
       cyl(0.34,0.42,0.22,0xffffff,cp[0],0.55,cp[1],g,12);
     });
     // arena sign by the south gate, where the path arrives
-    const sign=new THREE.Group();sign.position.set(AX+6.5,0,AZ+13.4);sign.rotation.y=0.25;g.add(sign);
+    const sign=new THREE.Group();sign.position.set(AX+7,0,AZ+15.6);sign.rotation.y=0.25;g.add(sign);
     cyl(0.11,0.13,2.4,0x8a5a3b,0,1.2,0,sign,8);
     box(3.0,1.35,0.16,0xffffff,0,2.5,0,sign);
     ball(0.42,0xffd66e,-0.85,2.62,0.14,1,1,0.45,sign); // star
     ball(0.3,0xb98a5a,0.55,2.45,0.14,1.35,0.85,0.45,sign); // horse-ish
     ball(0.22,0xb98a5a,1.05,2.78,0.14,0.8,1.1,0.45,sign);
     box(1.7,0.18,0.08,0xff8fb8,0.1,1.98,0.14,sign);
-    locCollider("farm",AX+6.5,AZ+13.4,0.6);
+    locCollider("farm",AX+7,AZ+15.6,0.6);
   })();
   // chicken coop on stilts with a ramp
   const coop=new THREE.Group();coop.position.set(-33,0,18);coop.rotation.y=0.5;g.add(coop);
@@ -2671,7 +2713,7 @@ function makePalm(g,x,z,s,lean,frondCol){
     swayThings.push({obj:top,phase:rand(0,6.28),amt:0.028,base:0});
     locCollider("farm",x,z,0.9*s);
   }
-  [[-14,34,1.15],[16,38,1.05],[-46,-16,1.25],[48,8,1.15],[-15,-55,1.2],[38,-44,1.1],[-50,26,1.05],[24,-24,1.05]]
+  [[-14,34,1.15],[16,38,1.05],[-46,-16,1.25],[48,8,1.15],[-34,-52,1.2],[42,-46,1.1],[-50,26,1.05],[24,-24,1.05],[-30,-38,1.05],[34,-60,1.15]]
     .forEach(t=>farmTree(t[0],t[1],t[2]));
   // sunflowers nodding along the fences and garden
   function sunflower(x,z,s){
@@ -2772,7 +2814,7 @@ function makePalm(g,x,z,s,lean,frondCol){
   for(let i=0;i<52;i++){
     const a=srand()*Math.PI*2,r=7+srand()*52,x=Math.cos(a)*r,z=Math.sin(a)*r;
     if(Math.abs(x)<3.4&&z>0)continue;
-    if(x>-20&&x<22&&z>-52&&z<-26)continue; // not in the arena sand
+    if(x>-27&&x<27&&z>-65&&z<-33)continue; // not in the arena sand
     if(inLocWater("farm",x,-420+z,1.5))continue; // nor in the pond
     cyl(0.03,0.045,0.8,0x3f8a52,x,0.4,z,g,5);
     ball(0.23,[0xff8fb8,0xffd66e,0xffffff,0xc9aef2,0xffab7a][i%5],x,0.92,z,1,0.72,1,g);
@@ -2780,7 +2822,7 @@ function makePalm(g,x,z,s,lean,frondCol){
   }
   grassTufts(g,520,[0x6fc47e,0x86c46e,0x5fae62,0x9ad884],
     (x,z)=>(Math.abs(x)<3.2&&z>-2)||(x>4&&x<42&&z>-6&&z<28&&Math.random()<0.55)
-      ||(x>-20&&x<22&&z>-52&&z<-26)||inLocWater("farm",x,-420+z,1));
+      ||(x>-27&&x<27&&z>-65&&z<-33)||inLocWater("farm",x,-420+z,1));
   // ring of round green hills + trees sealing the farm in
   const trunks=[],canopies=[];
   for(let i=0;i<110;i++){
@@ -2881,7 +2923,20 @@ function buildHangout(cfg){
      camera and her (both bungalow floors share these tall walls). */
   registerCutaway(cutBuilding,hb(W,wallH,0.4,wallMatH,0,wallH/2+0.3,-HD),{planes:[["z",-HD]]});                 // back
   registerCutaway(cutBuilding,hb(0.4,wallH,D,wallMatH,-HW,wallH/2+0.3,0),{planes:[["x",-HW]]});                 // left
-  registerCutaway(cutBuilding,hb(0.4,wallH,D,wallMatH,HW,wallH/2+0.3,0),{planes:[["x",HW]]});                   // right
+  if(cfg.style==="jungle"){
+    // 🌴 east wall with a real second-floor DOORWAY (z -2.1..0.1,
+    // loft floor up to y 7.5) opening onto the rope bridge
+    registerCutaway(cutBuilding,[
+      hb(0.4,4.0,D,wallMatH,HW,2.3,0),                    // below the door
+      hb(0.4,1.6,D,wallMatH,HW,8.3,0),                    // above the door
+      hb(0.4,3.2,2.9,wallMatH,HW,5.9,-3.55),              // north of the door
+      hb(0.4,3.2,4.9,wallMatH,HW,5.9,2.55),               // south of the door
+      hb(0.55,3.5,0.34,trimMatH,HW,5.95,-2.22),           // door frame
+      hb(0.55,3.5,0.34,trimMatH,HW,5.95,0.22),
+      hb(0.55,0.36,2.8,trimMatH,HW,7.62,-1.0)],{planes:[["x",HW]]});
+  }else{
+    registerCutaway(cutBuilding,hb(0.4,wallH,D,wallMatH,HW,wallH/2+0.3,0),{planes:[["x",HW]]});                   // right
+  }
   registerCutaway(cutBuilding,[
     hb(HW-1.35,wallH,0.4,wallMatH,-(1.35+(HW-1.35)/2),wallH/2+0.3,HD),
     hb(HW-1.35,wallH,0.4,wallMatH,(1.35+(HW-1.35)/2),wallH/2+0.3,HD),
@@ -3004,6 +3059,40 @@ function buildHangout(cfg){
       if(Math.cos(a)<-0.75)continue; // gap where the bridge lands
       sidePieces.push(cyl(0.07,0.09,1.0,0x8a5a3b,SX+Math.cos(a)*2.75,5.2,SZ+Math.sin(a)*2.75,g,7));
     }
+    /* 🛋️ the little treehouse lookout gets cozy: a squishy couch,
+       cushions, a rug, and a snack table with bananas, mango
+       and cupcakes — a proper hang-out spot by the swing */
+    const lookRug=cyl(1.55,1.55,0.07,0xffb7d5,SX+0.55,4.73,SZ-0.35,g,22);sidePieces.push(lookRug);
+    const lookCouch=new THREE.Group();lookCouch.position.set(SX+0.75,4.69,SZ-1.95);g.add(lookCouch);
+    box(2.35,0.52,1.0,0x63cf9a,0,0.42,0,lookCouch);
+    box(2.35,0.95,0.34,0x63cf9a,0,0.95,-0.42,lookCouch);
+    [-1.08,1.08].forEach(off=>box(0.38,0.78,1.0,0x4cb97f,off,0.66,0,lookCouch));
+    [-0.55,0.55].forEach(off=>ball(0.34,0xffffff,off,0.78,0.08,1.25,0.8,0.55,lookCouch));
+    ball(0.27,0xffd66e,0,0.82,0.14,1,0.85,0.5,lookCouch);
+    ball(0.2,0xff8fb8,-0.95,0.86,0.12,1,0.8,0.5,lookCouch);
+    sidePieces.push(lookCouch);
+    const snack=new THREE.Group();snack.position.set(SX+1.85,4.69,SZ+0.75);g.add(snack);
+    cyl(0.72,0.72,0.13,0xffffff,0,0.78,0,snack,18);          // snack table
+    cyl(0.09,0.12,0.75,0x8a5a3b,0,0.38,0,snack,9);
+    cyl(0.5,0.38,0.42,0xc99a68,-0.15,1.05,-0.1,snack,14);    // snack basket
+    ball(0.2,0xffd66e,-0.32,1.34,-0.16,0.8,1.5,0.8,snack).rotation.z=0.4;  // bananas
+    ball(0.2,0xffd66e,-0.02,1.36,-0.2,0.8,1.5,0.8,snack).rotation.z=-0.35;
+    ball(0.21,0xffab4a,0.08,1.3,0.12,1,0.92,1,snack);        // mango
+    ball(0.17,0xe83a4a,-0.34,1.28,0.16,1,0.95,1,snack);      // apple
+    [[0.42,0.3,0xff8fb8],[0.18,0.48,0xc9aef2]].forEach(cup=>{ // cupcakes
+      cyl(0.15,0.11,0.2,0xfff3d6,cup[0],0.95,cup[1],snack,10);
+      ball(0.16,cup[2],cup[0],1.12,cup[1],1,0.72,1,snack);
+      ball(0.06,0xe83a4a,cup[0],1.26,cup[1],1,1,1,snack);
+    });
+    cyl(0.13,0.15,0.34,0xa8ddf7,-0.52,1.02,0.42,snack,12);   // juice cup
+    ball(0.07,0xffd66e,-0.52,1.24,0.42,1,0.7,1,snack);
+    sidePieces.push(snack);
+    // string of little flags from the trunk over the couch
+    for(let i=0;i<6;i++){
+      const ft=i/5;
+      sidePieces.push(ball(0.17,[0xff8fb8,0xffd66e,0x7ed8c9,0xc9aef2][i%4],
+        SX+0.2+ft*1.7,7.15-Math.sin(ft*Math.PI)*0.45,SZ-1.7+ft*0.5,1,1.25,0.35,g));
+    }
     for(let i=0;i<6;i++){ // rope bridge planks from the house to the platform
       const t=i/5,bx=lerp(HW+0.2,SX-2.6,t);
       const plank=box(0.62,0.14,1.7,0xc99a68,bx,4.62-Math.sin(t*Math.PI)*0.35,SZ,g);
@@ -3024,9 +3113,34 @@ function buildHangout(cfg){
     ball(0.24,0xff8fb8,0,-4.2,0,1.3,0.55,0.9,swing); // cushion
     sidePieces.push(swing);
     swayThings.push({obj:swing,phase:0.8,amt:0.09,base:0});
+    treeSwing={group:swing,house:g,ry:cfg.ry,
+      standLocal:[SX-1.7,SZ+1.75]}; // hop off back onto the platform
+    /* 🚪 the second-floor door itself: hinged, with a round window,
+       a heart and a golden knob — tap the button by it to open
+       and close it, then walk the bridge to the swing */
+    const doorHinge=new THREE.Group();doorHinge.position.set(HW,4.3,-2.1);g.add(doorHinge);
+    const doorPanel=new THREE.Group();doorPanel.position.z=1.1;doorHinge.add(doorPanel);
+    box(0.16,3.15,2.2,0xff6b9d,0,1.58,0,doorPanel);
+    box(0.2,2.75,1.8,0xff8fb8,0,1.58,0,doorPanel);
+    const doorWin=cyl(0.42,0.42,0.24,0xbfeaff,0,2.35,0,doorPanel,20);
+    doorWin.rotation.z=Math.PI/2;
+    const doorRing=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.07,8,24),mat(0xffffff));
+    doorRing.position.set(0.1,2.35,0);doorRing.rotation.y=Math.PI/2;doorPanel.add(doorRing);
+    ball(0.2,0xffffff,0.13,1.35,0,0.45,1,1,doorPanel);       // heart on the door
+    ball(0.14,0xffffff,0.13,1.53,-0.16,0.45,1,1,doorPanel);
+    ball(0.14,0xffffff,0.13,1.53,0.16,0.45,1,1,doorPanel);
+    ball(0.13,0xffd66e,0.18,1.58,0.82,1,1,1,doorPanel);      // golden knob
+    ball(0.13,0xffd66e,-0.18,1.58,0.82,1,1,1,doorPanel);
+    treehouseDoor={hinge:doorHinge,open:false,angle:0};
+    registerCutaway(cutBuilding,doorHinge,{planes:[["x",HW]]});
     registerCutaway(cutBuilding,sidePieces,{planes:[["x",HW]]});
     const sideW=g.localToWorld(V3(SX,0,SZ));
-    colliders.push({x:sideW.x,z:sideW.z,r:1.45});
+    colliders.push({x:sideW.x,z:sideW.z,r:1.45});              // trunk at ground level
+    colliders.push({x:sideW.x,z:sideW.z,r:0.95,floorY:4.3});  // slimmer up on the platform
+    [[SX+0.75,SZ-1.95,0.95],[SX+1.85,SZ+0.75,0.6]].forEach(cc=>{ // couch + snack table
+      const wpos=g.localToWorld(V3(cc[0],0,cc[1]));
+      colliders.push({x:wpos.x,z:wpos.z,r:cc[2],floorY:4.3});
+    });
     /* rope ladder from the balcony down to the deck, left of the door */
     const ladder=[];
     [-0.42,0.42].forEach(off=>
@@ -3075,7 +3189,7 @@ function buildHangout(cfg){
   if(cfg.twoFloor){ // upstairs windows + a flower balcony over the porch
     registerCutaway(cutBuilding,[win(-HW+2.6,7.0,HD+0.05,0),win(HW-2.6,7.0,HD+0.05,0),win(0,7.1,HD+0.05,0)],{planes:[["z",HD]]});
     registerCutaway(cutBuilding,win(-HW-0.05,7.0,-2.4,-Math.PI/2),{planes:[["x",-HW]]});
-    registerCutaway(cutBuilding,win(HW+0.05,7.0,-2.4,Math.PI/2),{planes:[["x",HW]]});
+    registerCutaway(cutBuilding,win(HW+0.05,7.0,cfg.style==="jungle"?2.9:-2.4,Math.PI/2),{planes:[["x",HW]]}); // jungle: clear of the bridge door
     registerCutaway(cutBuilding,win(0,7.1,-HD-0.05,Math.PI),{planes:[["z",-HD]]});
     const balcony=[hb(W*0.72,0.26,2.2,mat(cfg.floor),0,4.72,HD+1.1)]; // balcony floor
     for(let i=0;i<9;i++)balcony.push(cyl(0.05,0.05,0.95,0xffffff,-W*0.34+i*W*0.085,5.3,HD+2.1,g,6));
@@ -3323,8 +3437,26 @@ function buildHangout(cfg){
   g.traverse(obj=>{if(obj.isMesh)obj.castShadow=true;});
   g.updateMatrixWorld(true);
   /* ---- collision: walls as segments, furniture as circles ---- */
-  const segs=[[-HW,-HD,HW,-HD],[-HW,-HD,-HW,HD],[HW,-HD,HW,HD],
-    [-HW,HD,-1.35,HD],[1.35,HD,HW,HD]];
+  const segs=cfg.style==="jungle"
+    ?[[-HW,-HD,HW,-HD],[-HW,-HD,-HW,HD],[HW,-HD,HW,-2.1],[HW,0.1,HW,HD],
+      [HW,-2.1,HW,0.1,0,1],          // under the door: downstairs stays shut
+      [HW,-2.1,HW,0.1,1,0,1],        // the door itself (loft only, opens!)
+      [-HW,HD,-1.35,HD],[1.35,HD,HW,HD],
+      [HW,-1.95,HW+2.8,-1.95,1,0,0,1],[HW,-0.05,HW+2.8,-0.05,1,0,0,1]] // bridge side ropes
+    :[[-HW,-HD,HW,-HD],[-HW,-HD,-HW,HD],[HW,-HD,HW,HD],
+      [-HW,HD,-1.35,HD],[1.35,HD,HW,HD]];
+  if(cfg.style==="jungle"){
+    // lookout platform rope rail as short chords, with gaps where
+    // the bridge lands (west) and where the swing hangs (south)
+    const SX2=HW+5.2,SZ2=-1;
+    for(let i=0;i<10;i++){
+      const a1=i/10*Math.PI*2,a2=(i+1)/10*Math.PI*2,am=(a1+a2)/2;
+      if(Math.cos(am)<-0.72)continue;                    // bridge gap
+      if(Math.sin(am)>0.78&&Math.cos(am)>-0.2)continue;  // swing gap
+      segs.push([SX2+Math.cos(a1)*2.85,SZ2+Math.sin(a1)*2.85,
+                 SX2+Math.cos(a2)*2.85,SZ2+Math.sin(a2)*2.85,1,0,0,1]);
+    }
+  }
   if(cfg.twoFloor){
     // loft railing ends where the visual rail ends; stair side stops
     // short of the landing — the top of the stairs opens onto the
@@ -3334,7 +3466,7 @@ function buildHangout(cfg){
   }
   const wallSegsH=segs.map(sg=>{
     const a=g.localToWorld(V3(sg[0],0,sg[1])),b=g.localToWorld(V3(sg[2],0,sg[3]));
-    return {ax:a.x,az:a.z,bx:b.x,bz:b.z,loftOnly:!!sg[4]};
+    return {ax:a.x,az:a.z,bx:b.x,bz:b.z,loftOnly:!!sg[4],downOnly:!!sg[5],treeDoor:!!sg[6],soft:!!sg[7]};
   });
   // [x,z,r,floorY]: the bed's circle lives upstairs, the rest
   // downstairs, so neither floor's furniture blocks the other
@@ -3380,16 +3512,25 @@ function buildHangout(cfg){
     beach:["🍋","Eat in the kitchen","🍋 Lemonade and fresh fruit by the sea!"],
     farm:["🥧","Eat in the kitchen","🥧 Warm apple pie from the farm apples!"]};
   const fd=foods[cfg.style]||foods.beach;
-  function hspot(lx,lz,floorY,emoji,label,msg,food,hearts){
+  function hspot(lx,lz,floorY,emoji,label,msg,food,hearts,action,extraR){
     const w=g.localToWorld(V3(lx,0,lz));
-    houseSpots.push({loc:cfg.loc,x:w.x,z:w.z,r:3.1,floorY:floorY||0,emoji:emoji,
-      label:label,msg:msg,food:food||null,hearts:hearts||1,last:0});
+    houseSpots.push({loc:cfg.loc,x:w.x,z:w.z,r:extraR||3.1,floorY:floorY||0,emoji:emoji,
+      label:label,msg:msg,food:food||null,hearts:hearts||1,last:0,action:action||null});
   }
   hspot(HW-5.1,1.0,0,"🍽️",fd[1],fd[2],fd[0],2);
   hspot(couchPos[0],couchPos[1]+1.7,0,"🛋️","Relax on the couch","🛋️ Squishy couch, soft light… pure cozy.");
   hspot(HW-3.6,-2.9,floorH,"📖","Read upstairs","📖 A quiet story in the upstairs nook…");
   if(cfg.style==="arctic")hspot(HW-2.1,-2.6,0,"🔥","Warm up by the fire","🔥 Toasty warm by the cabin fireplace.");
-  if(cfg.style==="jungle")hspot(-3.4,HD-1.6,0,"🌴","Swing in the hammock","🌴 Swaying gently in the hammock…");
+  if(cfg.style==="jungle"){
+    hspot(-3.4,HD-1.6,0,"🌴","Swing in the hammock","🌴 Swaying gently in the hammock…");
+    // 🚪 second-floor door to the bridge (label flips open/close)
+    hspot(HW-0.6,-1,floorH,"🚪","Open the treehouse door","",null,0,()=>toggleTreehouseDoor(),3.6);
+    houseSpots[houseSpots.length-1].treeDoorSpot=true;
+    // 🛋️🍌 lookout couch + snacks, and the swing itself
+    hspot(HW+5.95,-2.6,floorH,"🛋️","Relax on the lookout couch","🛋️ Squishy couch in the little treehouse, leaves rustling overhead…");
+    hspot(HW+7.05,-0.25,floorH,"🍌","Eat treehouse snacks","🍌 Bananas, mango and cupcakes in the treehouse — yummy!","🧁",2);
+    hspot(HW+5.6,1.9,floorH,"🌿","Sit on the swing","",null,0,()=>sitOnTreeSwing(),3.4);
+  }
   if(cfg.style==="farm")hspot(-3.1,3.9,0,"🍎","Eat a farm apple","🍎 Crunch! A shiny farm apple.","🍎",1);
   if(cfg.style==="beach")hspot(0,-HD+1.6,floorH,"🌅","Look out at the sea","🌅 The ocean sparkles from up here.");
   return h;
@@ -3412,7 +3553,7 @@ buildHangout({loc:"farm",x:-26,z:-24,ry:Math.atan2(26,24),w:14,d:11,twoFloor:tru
    Default look: blue T-shirt, grey sweatpants, long black hair.
    She can change top (T-shirt / sweater / hoodie), bottoms
    (jeans / sweatpants / shorts / skirt) and colours — saved. */
-const player={pos:V3(0,0,16),yaw:Math.PI,speed:7.2,walkPhase:0,moving:false,pose:"stand",floorY:0,onLoft:false,diveT:0};
+const player={pos:V3(0,0,16),yaw:Math.PI,speed:7.2,walkPhase:0,moving:false,pose:"stand",floorY:0,onLoft:false,diveT:0,vx:0,vz:0}; // vx/vz = swimming glide
 const outfit={top:"tee",topColor:0x4a90d9,bottom:"sweats",bottomColor:0x9aa3ad,hair:0x111114,shoes:0xff8fb8,bow:true,bowColor:0xff6b9d};
 const playerG=new THREE.Group();scene.add(playerG);
 let armL,armR,legL,legR,playerBody,skateL,skateR;
@@ -3513,7 +3654,9 @@ function buildPlayer(){
   /* ---- arms (pivot at shoulder); sleeves depend on the top ---- */
   function arm(side){
     const g=new THREE.Group();g.position.set(0.48*side,1.68,0);playerBody.add(g);
-    const a=cyl(0.13,0.11,0.72,skin,0.1*side,-0.32,0,g,10);a.rotation.z=0.28*side;
+    ball(0.2,topC,0,0.02,0,1,1,1,g); // round shoulder cap — the joint always stays joined
+    ball(0.16,skin,0.03*side,-0.08,0,1,1,1,g);
+    const a=cyl(0.13,0.11,0.72,skin,0.08*side,-0.34,0,g,10);a.rotation.z=0.24*side;
     if(outfit.top==="tee"){
       const sleeve=cyl(0.19,0.17,0.34,topC,0.05*side,-0.14,0,g,12);sleeve.rotation.z=0.28*side;
     }else{ // sweater / hoodie: long cozy sleeves with cuffs
@@ -3768,32 +3911,36 @@ function buildKoi(cfg){ // baby koi — cfg.ginrin sparkles, cfg.butterfly flows
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
   ball(0.42,cfg.body,0,0,0,0.78,0.55,1.5,body);
   (cfg.spots||[]).forEach(sp=>ball(sp[2],cfg.spot,sp[0],0.16,sp[1],0.9,0.45,1.1,body));
-  if(cfg.ginrin){ // Gin Rin: sparkling diamond scales all down her back
-    for(let i=0;i<14;i++){
-      const zz=0.42-i*0.075,xx=Math.sin(i*2.4)*0.13;
-      const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.055),
-        mat(i%3?0xffffff:0xffe9a8,{emissive:i%3?0xd8f2ff:0xffd66e,emissiveIntensity:1.1,roughness:0.15}));
-      gem.position.set(xx,0.24-Math.abs(xx)*0.35,zz);gem.scale.y=0.55;body.add(gem);
+  if(cfg.ginrin){ // Gin Rin: BIG sparkling diamond scales all down her back
+    for(let i=0;i<22;i++){
+      const zz=0.5-i*0.052,xx=Math.sin(i*2.4)*0.16;
+      const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.095),
+        mat(i%3?0xffffff:0xffe9a8,{emissive:i%3?0xd8f2ff:0xffc93c,emissiveIntensity:1.5,roughness:0.12}));
+      gem.position.set(xx,0.27-Math.abs(xx)*0.3,zz);gem.scale.y=0.6;body.add(gem);
     }
-    ball(0.16,0xffd66e,0,0.26,0.52,1,0.6,1,body); // golden crown spot
+    ball(0.2,0xffd66e,0,0.28,0.54,1,0.6,1,body); // golden crown spot
+    ball(0.13,0xffffff,0,0.34,0.2,1,0.55,1,body);
   }
   const tail=new THREE.Group();tail.position.set(0,0,-0.6);body.add(tail);
   const fin=ball(0.34,cfg.fin||cfg.body,0,0,-0.32,1.15,0.22,1.1,tail);
-  if(cfg.butterfly){ // butterfly koi: long flowing dragon fins
+  if(cfg.butterfly){ // butterfly koi: LONG flowing dragon fins, impossible to miss
     [-1,1].forEach(s=>{
-      const flow=ball(0.3,cfg.fin||cfg.body,0.24*s,0.02,-0.72,0.85,0.16,1.9,tail);
-      flow.rotation.y=0.34*s;
-      const flow2=ball(0.22,0xffffff,0.4*s,-0.04,-1.05,0.7,0.13,1.6,tail);
-      flow2.rotation.y=0.5*s;
+      const flow=ball(0.36,cfg.fin||cfg.body,0.3*s,0.05,-0.85,0.95,0.18,2.5,tail);
+      flow.rotation.y=0.38*s;
+      const flow2=ball(0.27,0xffffff,0.52*s,-0.02,-1.3,0.8,0.15,2.1,tail);
+      flow2.rotation.y=0.55*s;
+      const flow3=ball(0.2,cfg.fin||cfg.body,0.68*s,0.08,-1.62,0.7,0.13,1.7,tail);
+      flow3.rotation.y=0.7*s;
     });
-    ball(0.2,cfg.fin||cfg.body,0,0.3,-0.18,0.3,0.9,1.7,body); // flowing dorsal fin
+    ball(0.24,cfg.fin||cfg.body,0,0.38,-0.18,0.32,1.15,1.9,body); // tall flowing dorsal fin
+    ball(0.16,0xffffff,0,0.52,-0.3,0.3,0.8,1.5,body);
     [-1,1].forEach(s=>{ // whiskers
       const w=cyl(0.014,0.02,0.42,0xffffff,0.14*s,0.02,0.72,body,5);
       w.rotation.z=1.15*s;w.rotation.x=0.5;w.castShadow=false;
     });
   }
   [-1,1].forEach(s=>{
-    const f=ball(0.2,cfg.fin||cfg.body,0.36*s,-0.05,0.05,cfg.butterfly?1.9:1.1,0.2,cfg.butterfly?1.15:0.7,body);f.rotation.z=0.5*s;
+    const f=ball(0.22,cfg.fin||cfg.body,0.38*s,-0.03,0.05,cfg.butterfly?2.5:1.1,0.2,cfg.butterfly?1.5:0.7,body);f.rotation.z=0.5*s;
     ball(0.075,0x3a2a3f,0.17*s,0.17,0.48,1,1,0.6,body).castShadow=false;
     ball(0.028,0xffffff,0.19*s,0.22,0.53,1,1,0.5,body).castShadow=false;
     const b=ball(0.09,0xffa8c8,0.3*s,0.08,0.34,1,0.6,0.6,body);b.castShadow=false;
@@ -5160,24 +5307,24 @@ const DEFS=[
  {id:"pip",name:"Pip",species:"Penguin",emoji:"🐧",kind:"penguin",loc:"arctic",scale:0.92,cfg:{body:0x3a4a6b},pos:[-30,-4],food:"🐟",foodName:"a tiny fish",pitch:1120,unlock:28,tag:"#7ec8f7"},
  {id:"misty",name:"Misty",species:"Baby Seal",emoji:"🦭",kind:"seal",loc:"arctic",cfg:{body:0xb9c8dc},swim:{x:-22,z:14,rx:12,rz:7.5,y:0.12},food:"🐟",foodName:"a slippery fish",pitch:840,unlock:82,tag:"#c9d6e4"},
  /* 🏖️ beach */
- {id:"splash",name:"Splash",species:"Dolphin",emoji:"🐬",kind:"dolphin",loc:"beach",scale:1.1,cfg:{body:0x7ec8e8},swim:{x:0,z:-30,rx:42,rz:22,y:0.05},food:"🐟",foodName:"a splashy fish",pitch:1340,unlock:0,tag:"#7ec8f7"},
- {id:"finley",name:"Finley",species:"Friendly Shark",emoji:"🦈",kind:"shark",loc:"beach",scale:1.12,cfg:{body:0x8aa8c4},swim:{x:0,z:-32,rx:48,rz:24,y:0.02},food:"🍤",foodName:"a yummy shrimp",pitch:460,unlock:0,tag:"#a8c8e8"},
+ {id:"splash",name:"Splash",species:"Dolphin",emoji:"🐬",kind:"dolphin",loc:"beach",scale:1.1,cfg:{body:0x7ec8e8},swim:{x:0,z:-58,rx:72,rz:38,y:0.05},food:"🐟",foodName:"a splashy fish",pitch:1340,unlock:0,tag:"#7ec8f7"},
+ {id:"finley",name:"Finley",species:"Friendly Shark",emoji:"🦈",kind:"shark",loc:"beach",scale:1.12,cfg:{body:0x8aa8c4},swim:{x:0,z:-62,rx:78,rz:40,y:0.02},food:"🍤",foodName:"a yummy shrimp",pitch:460,unlock:0,tag:"#a8c8e8"},
  {id:"coral",name:"Coral",species:"Crab",emoji:"🦀",kind:"crab",loc:"beach",scale:0.92,cfg:{body:0xff7a6a},pos:[-6,14],food:"🍓",foodName:"a sweet strawberry",pitch:1180,unlock:0,tag:"#ffab7a"},
  {id:"gulliver",name:"Gulliver",species:"Seagull",emoji:"🕊️",kind:"seagull",loc:"beach",cfg:{},pos:[10,20],food:"🍟",foodName:"a crispy fry",pitch:1240,unlock:22,tag:"#cfe6f2"},
- {id:"inky",name:"Inky",species:"Octopus",emoji:"🐙",kind:"octopus",loc:"beach",cfg:{body:0xff9ec6},swim:{x:-18,z:-18,rx:20,rz:11,y:0.02},food:"🍤",foodName:"a yummy shrimp",pitch:1020,unlock:58,tag:"#ffb7d5"},
- {id:"sunny",name:"Sunny",species:"Clownfish",emoji:"🐠",kind:"clownfish",loc:"beach",scale:0.95,cfg:{body:0xff8a3c},swim:{x:18,z:-20,rx:22,rz:12,y:0.02},food:"✨",foodName:"sparkly fish flakes",pitch:1380,unlock:96,tag:"#ffab4a"},
+ {id:"inky",name:"Inky",species:"Octopus",emoji:"🐙",kind:"octopus",loc:"beach",cfg:{body:0xff9ec6},swim:{x:-42,z:-38,rx:34,rz:20,y:0.02},food:"🍤",foodName:"a yummy shrimp",pitch:1020,unlock:58,tag:"#ffb7d5"},
+ {id:"sunny",name:"Sunny",species:"Clownfish",emoji:"🐠",kind:"clownfish",loc:"beach",scale:0.95,cfg:{body:0xff8a3c},swim:{x:38,z:-34,rx:34,rz:18,y:0.02},food:"✨",foodName:"sparkly fish flakes",pitch:1380,unlock:96,tag:"#ffab4a"},
  /* 🐢 ten sea turtles at the beach — six babies, two medium, two grown-ups,
     half starting on the sand and half in the sea, all care-able */
- {id:"pebble",name:"Pebble",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.52,shore:true,start:"sand",cfg:{shell:0x7a9e7e,shellTop:0x9cc49a,skin:0xd8ecd2,spot:0xfff3d6},pos:[-17,11],swim:{x:-15,z:-13,rx:9,rz:7,y:0.1},food:"🥬",foodName:"a seaweed snack",pitch:1150,unlock:0,tag:"#9cc49a"},
- {id:"sandy",name:"Sandy",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.58,shore:true,start:"sea",cfg:{shell:0xb8a86a,shellTop:0xd8c98a,skin:0xf2e8c2,spot:0xfff8e0},pos:[-12,12.5],swim:{x:-11,z:-15,rx:10,rz:7.5,y:0.1},food:"🍓",foodName:"a tiny strawberry",pitch:1200,unlock:0,tag:"#d8c98a"},
- {id:"tilly",name:"Tilly",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.64,shore:true,start:"sand",cfg:{shell:0x2e9e8a,shellTop:0x4cc9b0,skin:0xb8ecd8,spot:0xffffff,bow:true},pos:[-2,10],swim:{x:-2,z:-12,rx:10,rz:7,y:0.1},food:"🫐",foodName:"sweet blueberries",pitch:1250,unlock:0,tag:"#4cc9b0"},
- {id:"sprout",name:"Sprout",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.7,shore:true,start:"sea",cfg:{shell:0x4cb97f,shellTop:0x7ede97,skin:0xc8f2d2,spot:0xfff3d6},pos:[3,12.5],swim:{x:3,z:-14,rx:11,rz:8,y:0.11},food:"🥬",foodName:"a seaweed snack",pitch:1100,unlock:0,tag:"#7ede97"},
- {id:"lulu",name:"Lulu",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.76,shore:true,start:"sand",cfg:{shell:0xc9aef2,shellTop:0xe0ccf7,skin:0xf2e4ff,spot:0xffffff,bow:true},pos:[8,10],swim:{x:8,z:-13,rx:11,rz:8,y:0.11},food:"🍓",foodName:"a sweet strawberry",pitch:1180,unlock:0,tag:"#c9aef2"},
- {id:"nori",name:"Nori",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.82,shore:true,start:"sea",cfg:{shell:0x2e7d5b,shellTop:0x4cb97f,skin:0xa9e8bc,spot:0xd8f2c2},pos:[13,12],swim:{x:12,z:-15,rx:12,rz:8,y:0.11},food:"🥬",foodName:"a seaweed salad",pitch:1050,unlock:0,tag:"#4cb97f"},
- {id:"marina",name:"Marina",species:"Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.0,shore:true,start:"sea",cfg:{shell:0x2ea8a0,shellTop:0x5ccfc4,skin:0xb8ecd8,spot:0xffffff,bow:true},pos:[-7,11],swim:{x:-7,z:-16,rx:13,rz:9,y:0.12},food:"🍉",foodName:"juicy watermelon",pitch:880,unlock:0,tag:"#5ccfc4"},
- {id:"azul",name:"Azul",species:"Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.18,shore:true,start:"sand",cfg:{shell:0x4a90c4,shellTop:0x7ec8f7,skin:0xcdeffd,spot:0xffffff},pos:[18,11],swim:{x:17,z:-16,rx:13,rz:9,y:0.12},food:"🫐",foodName:"sweet blueberries",pitch:820,unlock:0,tag:"#7ec8f7"},
- {id:"shelly",name:"Shelly",species:"Grown-up Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.42,shore:true,start:"sand",cfg:{shell:0x5a8a4a,shellTop:0x7ab86a,skin:0xc2dcb0,spot:0xfff3d6},pos:[-22,12],swim:{x:-20,z:-17,rx:14,rz:10,y:0.13},food:"🥬",foodName:"a big seaweed salad",pitch:640,unlock:0,tag:"#7ab86a"},
- {id:"honu",name:"Honu",species:"Grown-up Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.6,shore:true,start:"sea",cfg:{shell:0x1f7a6d,shellTop:0x35a88f,skin:0x9ad8c2,spot:0xd8f2e2},pos:[23,12.5],swim:{x:21,z:-18,rx:15,rz:10,y:0.14},food:"🍉",foodName:"a big watermelon slice",pitch:580,unlock:0,tag:"#35a88f"},
+ {id:"pebble",name:"Pebble",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.52,shore:true,start:"sand",cfg:{shell:0x7a9e7e,shellTop:0x9cc49a,skin:0xd8ecd2,spot:0xfff3d6},pos:[-17,11],swim:{x:-28,z:-18,rx:13,rz:8,y:0.1},food:"🥬",foodName:"a seaweed snack",pitch:1150,unlock:0,tag:"#9cc49a"},
+ {id:"sandy",name:"Sandy",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.58,shore:true,start:"sea",cfg:{shell:0xb8a86a,shellTop:0xd8c98a,skin:0xf2e8c2,spot:0xfff8e0},pos:[-12,12.5],swim:{x:-18,z:-20,rx:13,rz:8,y:0.1},food:"🍓",foodName:"a tiny strawberry",pitch:1200,unlock:0,tag:"#d8c98a"},
+ {id:"tilly",name:"Tilly",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.64,shore:true,start:"sand",cfg:{shell:0x2e9e8a,shellTop:0x4cc9b0,skin:0xb8ecd8,spot:0xffffff,bow:true},pos:[-2,10],swim:{x:-6,z:-18,rx:13,rz:8,y:0.1},food:"🫐",foodName:"sweet blueberries",pitch:1250,unlock:0,tag:"#4cc9b0"},
+ {id:"sprout",name:"Sprout",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.7,shore:true,start:"sea",cfg:{shell:0x4cb97f,shellTop:0x7ede97,skin:0xc8f2d2,spot:0xfff3d6},pos:[3,12.5],swim:{x:6,z:-20,rx:13,rz:8,y:0.11},food:"🥬",foodName:"a seaweed snack",pitch:1100,unlock:0,tag:"#7ede97"},
+ {id:"lulu",name:"Lulu",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.76,shore:true,start:"sand",cfg:{shell:0xc9aef2,shellTop:0xe0ccf7,skin:0xf2e4ff,spot:0xffffff,bow:true},pos:[8,10],swim:{x:16,z:-18,rx:13,rz:8,y:0.11},food:"🍓",foodName:"a sweet strawberry",pitch:1180,unlock:0,tag:"#c9aef2"},
+ {id:"nori",name:"Nori",species:"Baby Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:0.82,shore:true,start:"sea",cfg:{shell:0x2e7d5b,shellTop:0x4cb97f,skin:0xa9e8bc,spot:0xd8f2c2},pos:[13,12],swim:{x:26,z:-20,rx:14,rz:8,y:0.11},food:"🥬",foodName:"a seaweed salad",pitch:1050,unlock:0,tag:"#4cb97f"},
+ {id:"marina",name:"Marina",species:"Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.0,shore:true,start:"sea",cfg:{shell:0x2ea8a0,shellTop:0x5ccfc4,skin:0xb8ecd8,spot:0xffffff,bow:true},pos:[-7,11],swim:{x:-12,z:-26,rx:16,rz:9,y:0.12},food:"🍉",foodName:"juicy watermelon",pitch:880,unlock:0,tag:"#5ccfc4"},
+ {id:"azul",name:"Azul",species:"Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.18,shore:true,start:"sand",cfg:{shell:0x4a90c4,shellTop:0x7ec8f7,skin:0xcdeffd,spot:0xffffff},pos:[18,11],swim:{x:32,z:-26,rx:16,rz:9,y:0.12},food:"🫐",foodName:"sweet blueberries",pitch:820,unlock:0,tag:"#7ec8f7"},
+ {id:"shelly",name:"Shelly",species:"Grown-up Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.42,shore:true,start:"sand",cfg:{shell:0x5a8a4a,shellTop:0x7ab86a,skin:0xc2dcb0,spot:0xfff3d6},pos:[-22,12],swim:{x:-40,z:-26,rx:17,rz:10,y:0.13},food:"🥬",foodName:"a big seaweed salad",pitch:640,unlock:0,tag:"#7ab86a"},
+ {id:"honu",name:"Honu",species:"Grown-up Sea Turtle",emoji:"🐢",kind:"turtle",loc:"beach",scale:1.6,shore:true,start:"sea",cfg:{shell:0x1f7a6d,shellTop:0x35a88f,skin:0x9ad8c2,spot:0xd8f2e2},pos:[23,12.5],swim:{x:44,z:-26,rx:17,rz:10,y:0.14},food:"🍉",foodName:"a big watermelon slice",pitch:580,unlock:0,tag:"#35a88f"},
  /* ❄️ her arctic friends: narwhal, arctic wolf, reindeer / caribou */
  {id:"nora",name:"Nora",species:"Narwhal",emoji:"🐬",kind:"dolphin",loc:"arctic",scale:1.05,cfg:{body:0xa8c8e8,belly:0xffffff,tusk:true},swim:{x:-28,z:10,rx:6.4,rz:4.1,y:0.2},food:"🐟",foodName:"a chilly fish",pitch:1260,unlock:0,tag:"#a8c8e8"},
  {id:"nieve",name:"Nieve",species:"Arctic Wolf",emoji:"🐺",kind:"wolf",loc:"arctic",scale:1.02,cfg:{body:0xd8e2ec},pos:[2,-14],food:"🍖",foodName:"a tasty arctic snack",pitch:560,unlock:0,tag:"#c9d6e4",speed:1.9},
@@ -5191,16 +5338,16 @@ const DEFS=[
  {id:"manchas",name:"Manchas",species:"Leopard",emoji:"🐆",kind:"tiger",loc:"jungle",scale:1.02,cfg:{body:0xf2b84a,leopard:true},pos:[-20,26],food:"🍖",foodName:"a tasty jungle snack",pitch:520,unlock:0,tag:"#f2b84a",speed:1.9},
  {id:"sombra",name:"Sombra",species:"Leopard",emoji:"🐆",kind:"tiger",loc:"jungle",scale:0.96,cfg:{body:0xe8a83c,leopard:true},pos:[36,-34],food:"🍖",foodName:"a tasty jungle snack",pitch:580,unlock:0,tag:"#e8a83c",speed:1.9},
  /* 🏖️ her beach friends: sea otters, jellyfish, sea stars, stingrays */
- {id:"brisa",name:"Brisa",species:"Sea Otter",emoji:"🦦",kind:"otter",loc:"beach",scale:1.0,cfg:{body:0x9a6a44},swim:{x:-27,z:-15,rx:15,rz:8.5,y:0.1},food:"🦪",foodName:"a crunchy clam",pitch:1020,unlock:0,tag:"#c99a68"},
- {id:"ola",name:"Ola",species:"Sea Otter",emoji:"🦦",kind:"otter",loc:"beach",scale:0.92,cfg:{body:0xb98a5a},swim:{x:29,z:-17,rx:15,rz:8.5,y:0.1},food:"🦀",foodName:"a tiny crab snack",pitch:1100,unlock:0,tag:"#d9a86c"},
- {id:"burbuja",name:"Burbuja",species:"Jellyfish",emoji:"🪼",kind:"jellyfish",loc:"beach",scale:1.0,cfg:{body:0xff9ec6},swim:{x:-14,z:-26,rx:17,rz:10,y:0.32},food:"✨",foodName:"sparkly plankton",pitch:1420,unlock:0,tag:"#ff9ec6"},
- {id:"gelatina",name:"Gelatina",species:"Jellyfish",emoji:"🪼",kind:"jellyfish",loc:"beach",scale:0.88,cfg:{body:0xc9aef2},swim:{x:12,z:-24,rx:17,rz:10,y:0.32},food:"✨",foodName:"sparkly plankton",pitch:1480,unlock:0,tag:"#c9aef2"},
- {id:"brillo",name:"Brillo",species:"Jellyfish",emoji:"🪼",kind:"jellyfish",loc:"beach",scale:1.12,cfg:{body:0x7ec8f7},swim:{x:0,z:-40,rx:26,rz:11,y:0.32},food:"✨",foodName:"sparkly plankton",pitch:1360,unlock:0,tag:"#7ec8f7"},
+ {id:"brisa",name:"Brisa",species:"Sea Otter",emoji:"🦦",kind:"otter",loc:"beach",scale:1.0,cfg:{body:0x9a6a44},swim:{x:-52,z:-30,rx:30,rz:16,y:0.1},food:"🦪",foodName:"a crunchy clam",pitch:1020,unlock:0,tag:"#c99a68"},
+ {id:"ola",name:"Ola",species:"Sea Otter",emoji:"🦦",kind:"otter",loc:"beach",scale:0.92,cfg:{body:0xb98a5a},swim:{x:54,z:-34,rx:30,rz:16,y:0.1},food:"🦀",foodName:"a tiny crab snack",pitch:1100,unlock:0,tag:"#d9a86c"},
+ {id:"burbuja",name:"Burbuja",species:"Jellyfish",emoji:"🪼",kind:"jellyfish",loc:"beach",scale:1.0,cfg:{body:0xff9ec6},swim:{x:-34,z:-62,rx:36,rz:20,y:0.32},food:"✨",foodName:"sparkly plankton",pitch:1420,unlock:0,tag:"#ff9ec6"},
+ {id:"gelatina",name:"Gelatina",species:"Jellyfish",emoji:"🪼",kind:"jellyfish",loc:"beach",scale:0.88,cfg:{body:0xc9aef2},swim:{x:28,z:-58,rx:36,rz:20,y:0.32},food:"✨",foodName:"sparkly plankton",pitch:1480,unlock:0,tag:"#c9aef2"},
+ {id:"brillo",name:"Brillo",species:"Jellyfish",emoji:"🪼",kind:"jellyfish",loc:"beach",scale:1.12,cfg:{body:0x7ec8f7},swim:{x:0,z:-82,rx:44,rz:20,y:0.32},food:"✨",foodName:"sparkly plankton",pitch:1360,unlock:0,tag:"#7ec8f7"},
  {id:"solana",name:"Solana",species:"Sea Star",emoji:"⭐",kind:"seastar",loc:"beach",scale:1.0,cfg:{body:0xffab4a},pos:[-27,17],food:"🦪",foodName:"a tiny clam",pitch:1180,unlock:0,tag:"#ffab4a",speed:0.4},
  {id:"marisol",name:"Marisol",species:"Sea Star",emoji:"⭐",kind:"seastar",loc:"beach",scale:0.9,cfg:{body:0xff8fb8},pos:[2,18],food:"🦪",foodName:"a tiny clam",pitch:1240,unlock:0,tag:"#ff8fb8",speed:0.4},
  {id:"lucero",name:"Lucero",species:"Sea Star",emoji:"⭐",kind:"seastar",loc:"beach",scale:1.08,cfg:{body:0xc9aef2},pos:[27,16],food:"🦪",foodName:"a tiny clam",pitch:1120,unlock:0,tag:"#c9aef2",speed:0.4},
- {id:"raya",name:"Raya",species:"Stingray",emoji:"🐟",kind:"stingray",loc:"beach",scale:1.12,cfg:{body:0x7aa8c8},swim:{x:-10,z:-34,rx:27,rz:12,y:0.08},food:"🦐",foodName:"a yummy shrimp",pitch:720,unlock:0,tag:"#7aa8c8"},
- {id:"manta",name:"Manta",species:"Stingray",emoji:"🐟",kind:"stingray",loc:"beach",scale:1.0,cfg:{body:0x9ab8d8},swim:{x:18,z:-30,rx:24,rz:11,y:0.08},food:"🦐",foodName:"a yummy shrimp",pitch:780,unlock:0,tag:"#9ab8d8"},
+ {id:"raya",name:"Raya",species:"Stingray",emoji:"🐟",kind:"stingray",loc:"beach",scale:1.12,cfg:{body:0x7aa8c8},swim:{x:-30,z:-70,rx:44,rz:22,y:0.08},food:"🦐",foodName:"a yummy shrimp",pitch:720,unlock:0,tag:"#7aa8c8"},
+ {id:"manta",name:"Manta",species:"Stingray",emoji:"🐟",kind:"stingray",loc:"beach",scale:1.0,cfg:{body:0x9ab8d8},swim:{x:36,z:-66,rx:42,rz:22,y:0.08},food:"🦐",foodName:"a yummy shrimp",pitch:780,unlock:0,tag:"#9ab8d8"},
  /* 🌲 her mystical forest friends: brown bear, squirrel, deer */
  {id:"bruno",name:"Bruno",species:"Brown Bear",emoji:"🐻",kind:"bear",loc:"forest",scale:1.16,cfg:{body:0x9a6a44,belly:0xd9b48a,muzzle:0xe8cba8,scarf:0xffb84a,honey:true},pos:[-38,-13],food:"🍯",foodName:"a pot of honey",pitch:360,unlock:0,tag:"#c99a68",speed:1.1},
  {id:"nuez",name:"Nuez",species:"Squirrel",emoji:"🐿️",kind:"squirrel",loc:"forest",scale:0.88,cfg:{body:0xd98a4a,tail:0xc9743a},pos:[18,29],food:"🌰",foodName:"a crunchy acorn",pitch:1340,unlock:0,tag:"#ffab7a",speed:2.3},
@@ -5240,8 +5387,8 @@ const DEFS=[
  {id:"lince",name:"Lince",species:"Canada Lynx",emoji:"🐱",kind:"kitty",loc:"arctic",scale:1.22,cfg:{body:0xc9b8a8,stripes:0x8a6d5a,tip:0x3a2a3f,collar:0x7ec8f7,lynx:true},pos:[-5,-35],food:"🍖",foodName:"a tasty arctic snack",pitch:640,unlock:0,tag:"#d8c6a8",speed:2.0},
  {id:"artica",name:"Ártica",species:"Arctic Fox",emoji:"🦊",kind:"fox",loc:"arctic",scale:0.96,cfg:{body:0xf7ead8,earTip:0x8a6d5a},pos:[39,-17],food:"🫐",foodName:"frosty berries",pitch:1020,unlock:0,tag:"#ffe3c2",speed:2.2},
  /* 🌲 forest pond: Gin Rin + butterfly koi */
- {id:"diamante",name:"Diamante",species:"Gin Rin Koi (Sparkling Diamond Scales)",emoji:"✨",kind:"koi",cfg:{body:0xfff7ec,spot:0xff8a3c,fin:0xffd9a8,ginrin:true,spots:[[0.06,0.18,0.2],[-0.09,-0.28,0.17]]},pond:true,food:"✨",foodName:"sparkly fish flakes",pitch:1260,unlock:0,tag:"#ffd66e"},
- {id:"mariposa",name:"Mariposa",species:"Butterfly Koi (Longfin Dragon)",emoji:"🎏",kind:"koi",cfg:{body:0xffffff,spot:0xff6b9d,fin:0xffb7d5,butterfly:true,spots:[[0.05,0.1,0.19],[-0.08,-0.32,0.15]]},pond:true,food:"✨",foodName:"sparkly fish flakes",pitch:1180,unlock:0,tag:"#ff8fb8"},
+ {id:"diamante",name:"Diamante",species:"Gin Rin Koi (Sparkling Diamond Scales)",emoji:"✨",kind:"koi",scale:1.6,cfg:{body:0xffb84a,spot:0xff6b3c,fin:0xffd66e,ginrin:true,specialKoi:true,spots:[[0.06,0.18,0.22],[-0.09,-0.28,0.19],[0,-0.02,0.16]]},pond:true,food:"✨",foodName:"sparkly fish flakes",pitch:1260,unlock:0,tag:"#ffd66e"},
+ {id:"mariposa",name:"Mariposa",species:"Butterfly Koi (Longfin Dragon)",emoji:"🎏",kind:"koi",scale:1.65,cfg:{body:0xff8fb8,spot:0xffffff,fin:0xffc7dd,butterfly:true,specialKoi:true,spots:[[0.05,0.1,0.21],[-0.08,-0.32,0.17],[0,0.34,0.14]]},pond:true,food:"✨",foodName:"sparkly fish flakes",pitch:1180,unlock:0,tag:"#ff8fb8"},
  /* 🌴 her jungle list: giant river otter, red panda, bongo, blue morpho, sloth, jaguar, gorilla */
  {id:"rio",name:"Río",species:"Giant River Otter",emoji:"🦦",kind:"otter",loc:"jungle",scale:1.32,cfg:{body:0x6b4230,giant:true},swim:{x:24,z:12,rx:11,rz:7,y:0.12},food:"🐟",foodName:"a splashy river fish",pitch:760,unlock:0,tag:"#d9a86c"},
  {id:"mora",name:"Mora",species:"Red Panda",emoji:"🦝",kind:"panda",loc:"jungle",scale:0.94,cfg:{red:true},pos:[-27,33],food:"🎋",foodName:"crunchy bamboo",pitch:940,unlock:0,tag:"#ffab7a",speed:1.7},
@@ -5251,18 +5398,18 @@ const DEFS=[
  {id:"onza",name:"Onza",species:"Jaguar",emoji:"🐆",kind:"tiger",loc:"jungle",scale:1.14,cfg:{body:0xe8a83c,jaguar:true},pos:[11,-35],food:"🍖",foodName:"a tasty jungle snack",pitch:500,unlock:0,tag:"#f2b84a",speed:1.9},
  {id:"monte",name:"Monte",species:"Gorilla",emoji:"🦍",kind:"gorilla",loc:"jungle",scale:1.12,cfg:{body:0x3f3f4a},pos:[-15,-29],food:"🍌",foodName:"a bunch of bananas",pitch:420,unlock:0,tag:"#a8b8c8",speed:1.35},
  /* 🤿 the coral reef: dive underwater to find these little friends */
- {id:"mandarina",name:"Mandarina",species:"Mandarinfish",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.92,cfg:{body:0x2a6ae8,fin:0xff8a3c,pattern:"mandarin"},swim:{x:-16,z:-26,rx:17,rz:9.5,y:-2.7},food:"✨",foodName:"sparkly plankton",pitch:1400,unlock:0,tag:"#ffab4a",under:true,swimSpeed:0.8},
- {id:"reina",name:"Reina",species:"Moorish Idol",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.98,cfg:{body:0xffffff,fin:0xffd66e,pattern:"idol"},swim:{x:14,z:-30,rx:19,rz:10.5,y:-2.5},food:"✨",foodName:"sparkly plankton",pitch:1340,unlock:0,tag:"#ffd66e",under:true,swimSpeed:0.85},
- {id:"caballito",name:"Caballito",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.95,cfg:{body:0xffd66e,ring:0xffab4a,fin:0xffb7d5},swim:{x:-26,z:-18,rx:11,rz:6.5,y:-3.3},food:"✨",foodName:"tiny sparkly shrimp",pitch:1440,unlock:0,tag:"#ffd66e",under:true,swimSpeed:0.42},
- {id:"sirena",name:"Sirena",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.88,cfg:{body:0xff9ec6,ring:0xc9aef2,fin:0x9ad8f2},swim:{x:24,z:-16,rx:12,rz:7,y:-3.35},food:"✨",foodName:"tiny sparkly shrimp",pitch:1500,unlock:0,tag:"#ff9ec6",under:true,swimSpeed:0.42},
- {id:"erizo",name:"Erizo",species:"Sea Urchin",emoji:"🦔",kind:"urchin",loc:"beach",scale:0.95,cfg:{body:0x6a4a9e,spine:0x4a3480},swim:{x:-8,z:-38,rx:15,rz:8.5,y:-4.32},food:"🥬",foodName:"a seaweed snack",pitch:1160,unlock:0,tag:"#c9aef2",under:true,swimSpeed:0.14},
- {id:"puas",name:"Púas",species:"Sea Urchin",emoji:"🦔",kind:"urchin",loc:"beach",scale:0.85,cfg:{body:0xe85a7a,spine:0xb83a5a},swim:{x:30,z:-42,rx:14,rz:8,y:-4.32},food:"🥬",foodName:"a seaweed snack",pitch:1220,unlock:0,tag:"#ff8fa8",under:true,swimSpeed:0.14},
- {id:"payaso",name:"Payaso",species:"Clownfish",emoji:"🐠",kind:"clownfish",loc:"beach",scale:0.92,cfg:{body:0xff8a3c},swim:{x:20,z:-15,rx:12,rz:7,y:-2.95},food:"✨",foodName:"sparkly fish flakes",pitch:1420,unlock:0,tag:"#ffab4a",under:true,swimSpeed:0.8},
- {id:"seda",name:"Seda",species:"Betta Fish",emoji:"🐟",kind:"reeffish",loc:"beach",scale:1.0,cfg:{body:0xc93a9e,fin:0xe85ab8,pattern:"betta"},swim:{x:-32,z:-34,rx:14,rz:8.5,y:-2.4},food:"✨",foodName:"sparkly fish flakes",pitch:1360,unlock:0,tag:"#ff8fd8",under:true,swimSpeed:0.7},
- {id:"cielo",name:"Cielo",species:"Blue Tang",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.98,cfg:{body:0x2a6ae8,fin:0x2a6ae8,pattern:"tang"},swim:{x:26,z:-40,rx:19,rz:9.5,y:-2.6},food:"🥬",foodName:"a seaweed snack",pitch:1300,unlock:0,tag:"#6fb8f2",under:true,swimSpeed:0.9},
+ {id:"mandarina",name:"Mandarina",species:"Mandarinfish",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.92,cfg:{body:0x2a6ae8,fin:0xff8a3c,pattern:"mandarin"},swim:{x:-38,z:-52,rx:34,rz:20,y:-4.8},food:"✨",foodName:"sparkly plankton",pitch:1400,unlock:0,tag:"#ffab4a",under:true,swimSpeed:0.8},
+ {id:"reina",name:"Reina",species:"Moorish Idol",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.98,cfg:{body:0xffffff,fin:0xffd66e,pattern:"idol"},swim:{x:34,z:-58,rx:36,rz:21,y:-4.6},food:"✨",foodName:"sparkly plankton",pitch:1340,unlock:0,tag:"#ffd66e",under:true,swimSpeed:0.85},
+ {id:"caballito",name:"Caballito",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.95,cfg:{body:0xffd66e,ring:0xffab4a,fin:0xffb7d5},swim:{x:-58,z:-36,rx:24,rz:14,y:-6.1},food:"✨",foodName:"tiny sparkly shrimp",pitch:1440,unlock:0,tag:"#ffd66e",under:true,swimSpeed:0.42},
+ {id:"sirena",name:"Sirena",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.88,cfg:{body:0xff9ec6,ring:0xc9aef2,fin:0x9ad8f2},swim:{x:58,z:-38,rx:24,rz:14,y:-6.15},food:"✨",foodName:"tiny sparkly shrimp",pitch:1500,unlock:0,tag:"#ff9ec6",under:true,swimSpeed:0.42},
+ {id:"erizo",name:"Erizo",species:"Sea Urchin",emoji:"🦔",kind:"urchin",loc:"beach",scale:0.95,cfg:{body:0x6a4a9e,spine:0x4a3480},swim:{x:-24,z:-76,rx:34,rz:18,y:-7.55},food:"🥬",foodName:"a seaweed snack",pitch:1160,unlock:0,tag:"#c9aef2",under:true,swimSpeed:0.14},
+ {id:"puas",name:"Púas",species:"Sea Urchin",emoji:"🦔",kind:"urchin",loc:"beach",scale:0.85,cfg:{body:0xe85a7a,spine:0xb83a5a},swim:{x:52,z:-80,rx:32,rz:18,y:-7.55},food:"🥬",foodName:"a seaweed snack",pitch:1220,unlock:0,tag:"#ff8fa8",under:true,swimSpeed:0.14},
+ {id:"payaso",name:"Payaso",species:"Clownfish",emoji:"🐠",kind:"clownfish",loc:"beach",scale:0.92,cfg:{body:0xff8a3c},swim:{x:44,z:-34,rx:26,rz:15,y:-5.2},food:"✨",foodName:"sparkly fish flakes",pitch:1420,unlock:0,tag:"#ffab4a",under:true,swimSpeed:0.8},
+ {id:"seda",name:"Seda",species:"Betta Fish",emoji:"🐟",kind:"reeffish",loc:"beach",scale:1.0,cfg:{body:0xc93a9e,fin:0xe85ab8,pattern:"betta"},swim:{x:-62,z:-68,rx:30,rz:18,y:-4.5},food:"✨",foodName:"sparkly fish flakes",pitch:1360,unlock:0,tag:"#ff8fd8",under:true,swimSpeed:0.7},
+ {id:"cielo",name:"Cielo",species:"Blue Tang",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.98,cfg:{body:0x2a6ae8,fin:0x2a6ae8,pattern:"tang"},swim:{x:58,z:-72,rx:36,rz:19,y:-4.8},food:"🥬",foodName:"a seaweed snack",pitch:1300,unlock:0,tag:"#6fb8f2",under:true,swimSpeed:0.9},
  /* 🐋 the gentle giants: swim in the ocean a little while and they'll show up */
- {id:"lunares",name:"Lunares",species:"Whale Shark",emoji:"🦈",kind:"shark",loc:"beach",scale:2.55,cfg:{body:0x7a9ab8,whaleshark:true},swim:{x:0,z:-32,rx:40,rz:18,y:-2.65},food:"✨",foodName:"a cloud of sparkly plankton",pitch:460,unlock:0,tag:"#a8c8e8",under:true,later:true,swimSpeed:0.95,visitR:7.5,labelScale:1.9},
- {id:"oceano",name:"Océano",species:"Blue Whale",emoji:"🐋",kind:"bluewhale",loc:"beach",scale:3.1,cfg:{body:0x6a94c4},swim:{x:0,z:-34,rx:42,rz:19,y:-2.95},food:"✨",foodName:"a cloud of sparkly krill",pitch:380,unlock:0,tag:"#8fb8e8",under:true,later:true,swimSpeed:0.85,visitR:9,labelScale:2.2}
+ {id:"lunares",name:"Lunares",species:"Whale Shark",emoji:"🦈",kind:"shark",loc:"beach",scale:2.55,cfg:{body:0x7a9ab8,whaleshark:true},swim:{x:0,z:-62,rx:76,rz:36,y:-5.0},food:"✨",foodName:"a cloud of sparkly plankton",pitch:460,unlock:0,tag:"#a8c8e8",under:true,later:true,swimSpeed:0.95,visitR:7.5,labelScale:1.9},
+ {id:"oceano",name:"Océano",species:"Blue Whale",emoji:"🐋",kind:"bluewhale",loc:"beach",scale:3.1,cfg:{body:0x6a94c4},swim:{x:0,z:-66,rx:80,rz:38,y:-5.4},food:"✨",foodName:"a cloud of sparkly krill",pitch:380,unlock:0,tag:"#8fb8e8",under:true,later:true,swimSpeed:0.85,visitR:9,labelScale:2.2}
 ];
 const animals=[];
 DEFS.forEach((def,i)=>{
@@ -5407,51 +5554,41 @@ function updateParticles(dt){
 
 /* ================= gentle audio ================= */
 let audioCtx=null,masterGain=null,musicOn=true,musicTimer=0,noteIdx=0,ambientTimer=5;
-/* 🎵 every place has its OWN tune — catchy like a little platformer
-   theme, but soft and calm. Different melody, tempo, instrument and
-   rhythm in each location, so she can hear where she is:
-   forest = music-box waltz · jungle = marimba bounce ·
+/* 🎵 every place has its OWN tune — upbeat, catchy and bouncy like
+   a happy little platformer theme (El Mundo de Pollito energy!),
+   but kept soft. A repeating hook you can hum, a hopping bass,
+   chord stabs, a gentle echo and a soft kick-and-shaker groove.
+   Different melody, tempo and instrument in each location:
+   forest = music-box bounce · jungle = marimba bounce ·
    arctic = sparkly bells · beach = ukulele strums ·
    farm = banjo trot with clip-clop beats.
    Melodies are semitone steps from the track root (null = rest). */
 const MUSIC={
-  forest:{step:0.265,type:"sine",vol:0.066,noteDur:0.78,shine:0.4,root:523.25, // C5 music box, gentle 3/4 sway
-    notes:[0,null,4,7,4,null, 2,null,4,0,null,null,
-           0,null,4,7,9,7, 4,2,0,null,null,null,
-           5,null,9,7,4,null, 2,null,4,2,null,null,
-           0,null,4,2,0,null, -5,null,0,null,null,null],
-    bassAt:{0:-24,12:-19,24:-17,36:-24},perc:"k..s..k..s..k..s..k..s..k..s..k..s..k..s..k..s.."},
-  jungle:{step:0.205,type:"triangle",vol:0.08,noteDur:0.38,shine:0.12,root:293.66, // D4 marimba, syncopated bounce
-    notes:[0,null,7,null,9,null,7,4, 2,null,4,null,7,null,null,null,
-           0,null,7,null,12,null,9,7, 4,null,2,null,0,null,null,null,
-           5,null,9,null,12,null,9,5, 7,null,9,null,7,4,2,null,
-           0,null,7,null,9,7,4,2, 0,null,null,null,7,null,9,null],
-    bassAt:{0:-12,8:-5,16:-12,24:-7,32:-10,40:-5,48:-12,56:-7},
-    perc:"k..s..k.s..s..k.k..s..k.s..s..k.k..s..k.s..s..k.k..s..k.s..s..k."},
-  arctic:{step:0.325,type:"sine",vol:0.059,noteDur:1.1,shine:0.5,root:440, // A4 bells over a soft pad, still sparkly-calm
-    notes:[12,null,null,7,null,9,null,null, 12,null,16,null,14,null,null,null,
-           9,null,null,7,null,4,null,null, 7,null,null,null,0,null,null,null,
-           12,null,null,16,null,14,12,null, 9,null,7,null,9,null,null,null,
-           7,null,null,4,null,2,null,null, 0,null,null,null,null,null,null,null],
-    bassAt:{0:-24,16:-17,32:-20,48:-24},
+  forest:{step:0.175,type:"triangle",vol:0.082,noteDur:0.34,shine:0.22,root:523.25, // C5 bouncy music-box hook
+    notes:[0, 4, 7, 12, 7, 4, 7, null, 9, 7, 4, 7, 4, 2, 4, null, 0, 4, 7, 12, 14, 12, 9, 7, 9, 7, 4, 2, 0, null, 4, null, 5, 9, 12, 9, 7, 4, 7, null, 9, 12, 14, 12, 9, 7, 4, null, 0, 4, 7, 12, 7, 4, 2, 4, 0, 2, 4, 7, 12, null, 7, null],
+    bassAt:{0:-24,4:-17,8:-15,12:-19,16:-24,20:-17,24:-19,28:-17,32:-19,36:-12,40:-15,44:-19,48:-24,52:-17,56:-24,60:-17},
+    chordAt:{0:[0,4,7],16:[0,4,7],32:[5,9,12],48:[0,4,7]},
+    perc:"k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h."},
+  jungle:{step:0.165,type:"triangle",vol:0.086,noteDur:0.3,shine:0.14,root:293.66, // D4 marimba bounce, syncopated
+    notes:[0, null, 7, 9, 12, 9, 7, null, 4, 7, 9, null, 7, 4, 2, null, 0, null, 7, 9, 14, 12, 9, 7, 9, 7, 4, 2, 0, null, 7, null, 5, 9, 12, 9, 7, 5, 7, null, 9, 12, 14, 12, 9, 7, 4, null, 0, 4, 7, 9, 12, 9, 7, 4, 2, 4, 0, null, 7, 9, 12, null],
+    bassAt:{0:-12,4:-5,8:-10,12:-7,16:-12,20:-5,24:-7,28:-5,32:-7,36:-2,40:-10,44:-7,48:-12,52:-5,56:-7,60:-5},
+    chordAt:{0:[0,4,7],16:[0,4,7],32:[5,9,12],48:[0,4,7]},
+    perc:"k..s.h.sk..s.h.sk..s.h.sk..s.h.sk..s.h.sk..s.h.sk..s.h.sk..s.h.s"},
+  arctic:{step:0.19,type:"sine",vol:0.072,noteDur:0.52,shine:0.42,root:440, // A4 sparkly bells, now with a bounce
+    notes:[12, null, 16, 19, 16, 12, 9, null, 7, 9, 12, null, 9, 7, 4, null, 12, null, 16, 19, 21, 19, 16, 12, 14, 12, 9, 7, 9, null, 12, null, 16, null, 19, 16, 12, 9, 12, null, 14, 16, 19, 16, 14, 12, 9, null, 12, 9, 7, 9, 12, 16, 19, null, 16, 12, 9, 7, 0, null, 12, null],
+    bassAt:{0:-24,8:-17,16:-20,24:-17,32:-22,40:-17,48:-24,56:-17},
     padAt:{0:[0,7,12],16:[-4,3,7],32:[-2,5,9],48:[0,7,12]},
-    perc:"....h.......h.......h.......h.......h.......h.......h.......h..."},
-  beach:{step:0.225,type:"triangle",vol:0.073,noteDur:0.45,shine:0.18,root:392, // G4 ukulele: strummed chords + sunny tune
-    notes:[7,null,12,null,14,12,7,null, 9,null,12,null,7,null,null,null,
-           5,null,9,null,12,9,5,null, 7,null,9,null,12,null,null,null,
-           7,null,12,null,16,14,12,null, 14,null,12,9,7,null,null,null,
-           9,null,7,null,5,7,9,null, 7,null,null,null,null,null,null,null],
-    bassAt:{0:-12,8:-7,16:-10,24:-5,32:-12,40:-7,48:-10,56:-12},
-    strumAt:{0:[0,4,7],8:[5,9,12],16:[-2,2,5],24:[0,4,7],32:[0,4,7],40:[5,9,12],48:[-2,2,5],56:[0,4,7]},
-    perc:"..s...s...s...s...s...s...s...s...s...s...s...s...s...s...s...s."},
-  farm:{step:0.21,type:"triangle",vol:0.077,noteDur:0.33,shine:0.3,root:392, // G4 banjo trot, clip-clop underneath
-    notes:[0,4,7,4, 9,7,4,2, 0,4,7,9, 7,4,2,null,
-           0,4,7,4, 12,9,7,4, 5,7,9,7, 4,2,0,null,
-           0,4,7,12, 9,7,4,7, 5,4,2,4, 0,null,2,null,
-           0,4,7,4, 9,7,4,2, 0,2,4,2, 0,null,null,null],
-    bassAt:{0:-24,4:-17,8:-24,12:-17,16:-24,20:-17,24:-19,28:-17,
-            32:-24,36:-17,40:-22,44:-17,48:-24,52:-17,56:-24,60:-17},
-    perc:"k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k."}
+    perc:"k...h...k...h...k...h...k...h...k...h...k...h...k...h...k...h..."},
+  beach:{step:0.17,type:"triangle",vol:0.082,noteDur:0.34,shine:0.18,root:392, // G4 ukulele strums + sunny hook
+    notes:[7, 12, 14, 12, 7, 12, 14, null, 9, 12, 16, 14, 12, 9, 7, null, 5, 9, 12, 9, 5, 9, 12, null, 7, 9, 12, 14, 12, 9, 7, null, 7, 12, 14, 16, 19, 16, 14, 12, 14, 12, 9, 12, 7, 9, 12, null, 9, 7, 5, 7, 9, 12, 14, 12, 7, null, 12, null, 14, null, 12, null],
+    bassAt:{0:-12,4:-5,8:-10,12:-3,16:-7,20:-12,24:-12,28:-5,32:-12,36:-5,40:-10,44:-3,48:-7,52:-12,56:-12,60:-5},
+    strumAt:{0:[0,4,7],8:[-3,0,4],16:[-5,-1,2],24:[0,4,7],32:[0,4,7],40:[-3,0,4],48:[-5,-1,2],56:[0,4,7]},
+    perc:"k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h.k.h.s.h."},
+  farm:{step:0.16,type:"triangle",vol:0.086,noteDur:0.28,shine:0.26,root:392, // G4 banjo trot, clip-clop underneath
+    notes:[0, 4, 7, 12, 7, 4, 7, 9, 12, 9, 7, 4, 2, 4, 7, null, 0, 4, 7, 12, 14, 12, 9, 7, 9, 7, 4, 2, 0, null, 4, null, 5, 9, 12, 9, 7, 4, 7, 9, 12, 14, 12, 9, 7, 4, 2, null, 0, 4, 7, 9, 12, 9, 7, 4, 2, 4, 7, 4, 0, null, 7, null],
+    bassAt:{0:-24,4:-17,8:-24,12:-17,16:-24,20:-17,24:-19,28:-17,32:-19,36:-12,40:-24,44:-17,48:-24,52:-17,56:-24,60:-17},
+    chordAt:{0:[0,4,7],16:[0,4,7],32:[5,9,12],48:[0,4,7]},
+    perc:"k.h.k.h.k.h.k.h.k.h.k.h.k.h.k.h.k.h.k.h.k.h.k.h.k.h.k.h.k.h.k.h."}
 };
 function trackFreq(track,semi){return track.root*Math.pow(2,semi/12);}
 function initAudio(){
@@ -5531,15 +5668,22 @@ function updateMusic(dt){
   if(musicTimer<=0){
     musicTimer=track.step;
     const step=noteIdx%track.notes.length;noteIdx++;
-    const volScale=0.68+0.32*state.day; // a little softer at night
+    const volScale=0.62+0.38*state.day; // a little softer at night
     const semi=track.notes[step];
     if(semi!==null&&semi!==undefined){
       const f=trackFreq(track,semi);
       tone(f,track.noteDur,track.type,track.vol*volScale);
       if(track.shine)tone(f*2,track.noteDur*0.8,"sine",track.vol*track.shine*volScale);
+      tone(f,track.noteDur*0.9,"sine",track.vol*0.22*volScale,track.step*2); // bouncy little echo
     }
-    if(track.bassAt&&track.bassAt[step]!==undefined)
-      tone(trackFreq(track,track.bassAt[step]),1.5,"sine",0.042*volScale);
+    if(track.bassAt&&track.bassAt[step]!==undefined){
+      const bf=trackFreq(track,track.bassAt[step]);
+      tone(bf,0.42,"triangle",0.052*volScale);          // hopping bass pluck
+      tone(bf*2,0.3,"sine",0.018*volScale,track.step);  // …and its bounce back
+    }
+    if(track.chordAt&&track.chordAt[step]) // soft chord stab on the bar
+      track.chordAt[step].forEach((cs,i)=>
+        tone(trackFreq(track,cs),0.5,"triangle",0.02*volScale,i*0.03));
     if(track.strumAt&&track.strumAt[step]) // ukulele strum: three strings, slightly apart
       track.strumAt[step].forEach((cs,i)=>
         tone(trackFreq(track,cs),0.55,"triangle",0.032*volScale,i*0.035));
@@ -5547,8 +5691,8 @@ function updateMusic(dt){
       track.padAt[step].forEach(cs=>
         tone(trackFreq(track,cs-12),3.4,"sine",0.02*volScale));
     const perc=track.perc?track.perc[step%track.perc.length]:".";
-    if(perc==="k")tone(150,0.16,"sine",0.05*volScale,0,82);       // soft low pop / clip-clop
-    else if(perc==="s")softTick(0.016*volScale);                    // shaker
+    if(perc==="k")tone(150,0.16,"sine",0.058*volScale,0,82);      // soft low pop / clip-clop
+    else if(perc==="s")softTick(0.018*volScale);                    // shaker
     else if(perc==="h")softTick(0.01*volScale,0,7600);              // ice sparkle
   }
   // gentle place sounds woven into the music
@@ -5568,6 +5712,7 @@ function updateMusic(dt){
 
 /* ================= game state & care ================= */
 let careHearts=0,currentAnimal=null,selectedAnimal=null,selectedUntil=0;
+const unseenNew=new Set(); // new friends she hasn't seen in the book yet — big ! by the 📖 until she does
 let cardDismissedFor=null; // animal whose card was closed with the X
 const SAVE_KEY="animalCareMeadowSaveV1";
 let saveWorks=true,hasSave=false;
@@ -5576,6 +5721,7 @@ function saveGame(){
     localStorage.setItem(SAVE_KEY,JSON.stringify({
       hearts:careHearts,
       unlocked:animals.filter(a=>a.unlocked).map(a=>a.def.id),
+      unseen:Array.from(unseenNew),
       weather:state.weather,dayTarget:state.dayTarget,location:currentLoc,outfit:outfit,
       quests:questState
     }));
@@ -5623,6 +5769,11 @@ function loadGame(){
     });
     buildPlayer();
   }
+  unseenNew.clear();
+  if(Array.isArray(data.unseen))data.unseen.forEach(id=>{
+    if(animals.some(a=>a.def.id===id&&a.unlocked))unseenNew.add(id);
+  });
+  updateAlbumBadge();
   hasSave=careHearts>0||ids.length>animals.filter(a=>a.def.unlock===0).length;
   if(hasSave)$("saveNote").textContent="💾 Saved game loaded";
   return hasSave;
@@ -5631,6 +5782,9 @@ function resetGame(){
   if(riding)dismountHorse(true);
   try{localStorage.removeItem(SAVE_KEY);}catch(e){}
   careHearts=0;hasSave=false;questState={};
+  unseenNew.clear();updateAlbumBadge();
+  if(treehouseDoor){treehouseDoor.open=false;treehouseDoor.angle=0;treehouseDoor.hinge.rotation.y=0;}
+  player.pose="stand";player.vx=0;player.vz=0;
   pickables.forEach(pk=>{pk.picked=false;pk.group.visible=true;});
   beds.forEach(b=>b.takenBy=null);
   oceanSwimTime=0;underwater=false;uwBlend=0;
@@ -5686,13 +5840,21 @@ function updateHeartsHUD(){
   $("heartCount").textContent=careHearts;
   const nx=nextLocked();
   if(nx){
-    $("nextUnlock").textContent="Next friend at "+nx.def.unlock+" 💗 ("+(nx.def.unlock-careHearts)+" to go!)";
+    $("nextUnlock").textContent="Next friend at "+nx.def.unlock+" 💗";
     const prev=Math.max(0,...animals.filter(a=>a.unlocked).map(a=>a.def.unlock));
     $("progressBar").style.width=clamp((careHearts-prev)/(nx.def.unlock-prev)*100,0,100)+"%";
   }else{
     $("nextUnlock").textContent="🌈 You unlocked every friend!";
     $("progressBar").style.width="100%";
   }
+}
+function updateAlbumBadge(){
+  const badge=$("albumBadge");if(!badge)return;
+  badge.classList.toggle("show",unseenNew.size>0);
+  $("btnAlbum").setAttribute("aria-label",unseenNew.size>0
+    ?"My animal friends — a new friend arrived! Open the book to see them"
+    :"My animal friends");
+  $("btnAlbum").title=unseenNew.size>0?"A new friend arrived! 📖":"My animal friends";
 }
 function showBanner(title,sub){
   bannerQueue.push({title:title,sub:sub});
@@ -5713,15 +5875,12 @@ function nextBanner(){
 function unlockAnimal(a){
   a.unlocked=true;a.group.visible=true;
   a.hopBoost=1.6;a.happy=3;
-  burstSparkles(a.pos,26,1.6);burstHearts(a.pos,12);
-  sfxFanfare();
-  const legend=a.def.legendary;
-  const home=locOf(a.def.loc);
-  showBanner((legend?"👑 ":"🌟 ")+a.def.name+" arrived!",
-    a.def.emoji+" "+a.def.species+(legend?" — a legendary friend!":" joined "+home.name+"! "+home.emoji));
-  toast(a.def.loc===currentLoc
-    ?"👋 Go say hello to "+a.def.name+"!"
-    :"🗺️ "+a.def.name+" is waiting in "+home.name+" — tap the map to visit!",4200);
+  burstSparkles(a.pos,18,1.4);burstHearts(a.pos,8);
+  sfxChime();
+  // no big box: a big ! appears by the book and stays there until
+  // she opens it and sees her new friend highlighted inside
+  unseenNew.add(a.def.id);
+  updateAlbumBadge();
   updateHeartsHUD();buildAlbum();
 }
 function addCare(n){
@@ -6013,23 +6172,35 @@ $("btnTuck").addEventListener("click",()=>doTuck(currentAnimal));
 function buildAlbum(){
   const grid=$("albumGrid");grid.innerHTML="";
   const got=animals.filter(a=>a.unlocked).length;
-  $("albumSub").textContent="You have "+got+" of "+animals.length+" friends · "+careHearts+" Care Hearts 💗";
+  $("albumSub").textContent=unseenNew.size>0
+    ?"❗ A new friend arrived — look, right at the top! 💗"
+    :"You have "+got+" of "+animals.length+" friends · "+careHearts+" Care Hearts 💗";
   const locOrder={forest:0,jungle:1,arctic:2,beach:3,farm:4};
-  animals.slice().sort((a,b)=>(locOrder[a.def.loc]-locOrder[b.def.loc])||(a.def.unlock-b.def.unlock)).forEach(a=>{
+  animals.slice().sort((a,b)=>
+    ((unseenNew.has(b.def.id)?1:0)-(unseenNew.has(a.def.id)?1:0))||
+    (locOrder[a.def.loc]-locOrder[b.def.loc])||(a.def.unlock-b.def.unlock)).forEach(a=>{
+    const isNew=unseenNew.has(a.def.id);
     const cell=document.createElement("div");
-    cell.className="albumCell"+(a.unlocked?"":" locked");
+    cell.className="albumCell"+(a.unlocked?"":" locked")+(isNew?" newFriend":"");
     const home=locOf(a.def.loc);
-    cell.innerHTML='<div class="face">'+(a.unlocked?a.def.emoji:"❓")+'</div>'+
+    cell.innerHTML=(isNew?'<div class="newBang">!</div>':"")+
+      '<div class="face">'+(a.unlocked?a.def.emoji:"❓")+'</div>'+
       '<div class="nm">'+(a.unlocked?a.def.name:"???")+'</div>'+
       '<div class="sp">'+(a.unlocked?a.def.species:"unlock at "+a.def.unlock+" 💗")+'</div>'+
-      '<div class="sp">'+home.emoji+" "+home.name+"</div>";
+      '<div class="sp">'+home.emoji+" "+home.name+"</div>"+
+      (isNew?'<div class="newTag">🌟 New friend!</div>':"");
     grid.appendChild(cell);
   });
 }
 function openAlbum(){initAudio();buildAlbum();const al=$("album");al.style.display="flex";
   requestAnimationFrame(()=>requestAnimationFrame(()=>al.classList.remove("hidden")));}
 function closeAlbum(){const al=$("album");al.classList.add("hidden");
-  setTimeout(()=>{al.style.display="none";},430);}
+  setTimeout(()=>{al.style.display="none";},430);
+  // she's opened the book and seen her new friend(s) — the ! can go now
+  if(unseenNew.size>0){
+    unseenNew.clear();updateAlbumBadge();saveGame();
+    setTimeout(buildAlbum,460);
+  }}
 function askNewGame(){
   const ov=$("confirmOverlay");ov.style.display="flex";
   requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.remove("hidden")));
@@ -6188,7 +6359,7 @@ function setPose(pose){
 }
 function updateBedButton(){
   const btn=$("bedBtn");
-  const show=state.playing&&!riding&&(player.pose!=="stand"||nearHerBed());
+  const show=state.playing&&!riding&&((player.pose==="sit"||player.pose==="lay")||nearHerBed());
   btn.style.display=show?"block":"none";
   if(show)btn.textContent=player.pose==="stand"?"🛏️ Sit on my bed"
     :(player.pose==="sit"?"😴 Lay down":"☀️ Get up");
@@ -6206,7 +6377,7 @@ $("bedBtn").addEventListener("click",()=>{
 const QUESTS={
   forest:[
     {id:"forestTulips",emoji:"🌷",name:"Pick 5 tulips",sub:"Glowing tulips grow by the pond and in the meadow",goal:5},
-    {id:"forestPond",emoji:"💧",name:"Find the pond",sub:"Baby koi and sea turtles splash there",goal:1}],
+    {id:"forestPond",emoji:"💧",name:"Find the pond",sub:"Diamante the Gin Rin koi ✨ and Mariposa the butterfly koi 🎏 swim there",goal:1}],
   jungle:[
     {id:"jungleWaterfall",emoji:"🌊",name:"Find the hidden waterfall",sub:"Follow the crocodile pool to the far cliff…",goal:1},
     {id:"jungleSwamp",emoji:"🐸",name:"Wade in the swamp",sub:"Squelch through the long grass and lily pads",goal:1}],
@@ -6220,7 +6391,7 @@ const QUESTS={
     {id:"beachWhales",emoji:"🐋",name:"Meet the gentle giants",sub:"Swim in the ocean a little while… a whale shark and a blue whale will visit",goal:2,distinct:true}],
   farm:[
     {id:"farmJumps",emoji:"🏇",name:"Jump 3 arena jumps",sub:"Ride a horse and tap ⬆️ Jump over the jumps",goal:3},
-    {id:"farmCourse",emoji:"🏆",name:"Finish the arena course",sub:"Clear 4 different jumps in the big arena at the back",goal:4,distinct:true}]
+    {id:"farmCourse",emoji:"🏆",name:"Finish the arena course",sub:"Clear 4 different jumps in the big arena way at the back",goal:4,distinct:true}]
 };
 let questState={}; // id -> {n, done, seen:[]}
 function questDef(id){
@@ -6304,6 +6475,40 @@ $("questOverlay").addEventListener("click",e=>{if(e.target===$("questOverlay"))c
     pickables.push({group:g,x:pt[0],z:420+pt[1],loc:"beach",kind:"shell",picked:false,respawnT:0,phase:i*1.7});
   });
 })();
+/* 🚪🌿 jungle treehouse: open/close the second-floor door, walk the
+   rope bridge, relax on the lookout couch, eat snacks, sit on the swing */
+function toggleTreehouseDoor(){
+  if(!treehouseDoor)return;
+  initAudio();
+  treehouseDoor.open=!treehouseDoor.open;
+  sfxPop(treehouseDoor.open?880:620);
+  if(treehouseDoor.open){
+    burstSparkles(V3(player.pos.x,5.6,player.pos.z),8,1);
+    toast("🚪 Door open! Walk across the rope bridge to the little treehouse and swing 🌿",3800);
+  }else toast("🚪 Door closed. Cozy and safe in the treehouse!",2800);
+}
+function updateTreehouseDoor(dt){
+  if(!treehouseDoor)return;
+  const want=treehouseDoor.open?-1.85:0; // swings inward, clear of the bridge
+  treehouseDoor.angle+=(want-treehouseDoor.angle)*Math.min(1,dt*5.5);
+  treehouseDoor.hinge.rotation.y=treehouseDoor.angle;
+}
+function sitOnTreeSwing(){
+  if(!treeSwing||riding)return;
+  initAudio();
+  player.pose="swing";player.floorY=3.4;player.onLoft=true;
+  sfxChime();
+  burstHearts(V3(player.pos.x,4.6,player.pos.z),7);
+  toast("🌿 Wheee! Sitting on the treehouse swing — walk with the joystick to hop off",3800);
+}
+function leaveTreeSwing(){
+  if(!treeSwing){player.pose="stand";return;}
+  const w=treeSwing.house.localToWorld(V3(treeSwing.standLocal[0],0,treeSwing.standLocal[1]));
+  player.pos.set(w.x,0,w.z);
+  player.pose="stand";player.floorY=4.35;player.onLoft=true;
+  toast("🌿 Back on the lookout platform!");
+  sfxPop(760);
+}
 /* cozy house activities + quest/dive buttons, refreshed each frame */
 let currentSpot=null;
 function updateHouseButtons(){
@@ -6345,11 +6550,16 @@ function updateHouseButtons(){
   }
   const btn=$("actBtn");
   btn.style.display=currentSpot?"block":"none";
-  if(currentSpot)btn.textContent=currentSpot.emoji+" "+currentSpot.label;
+  if(currentSpot){
+    if(currentSpot.treeDoorSpot&&treehouseDoor)
+      currentSpot.label=treehouseDoor.open?"Close the treehouse door":"Open the treehouse door";
+    btn.textContent=currentSpot.emoji+" "+currentSpot.label;
+  }
 }
 $("actBtn").addEventListener("click",()=>{
   const sp=currentSpot;if(!sp)return;
   initAudio();
+  if(sp.action){sp.action();return;} // treehouse door / swing
   burstHearts(V3(player.pos.x,1.6+player.floorY,player.pos.z),8);
   if(sp.food){
     if(foodSprite)scene.remove(foodSprite);
@@ -6381,7 +6591,7 @@ function toggleDive(){
   bubbleBurst(player.pos.x,underwater?-0.6:0.4,player.pos.z,12);
   if(underwater){
     questProgress("beachDive",1);
-    toast("🤿 Underwater! Corals, sea fans and little reef friends — look for glowing clams 🦪",4200);
+    toast("🤿 Deep underwater in the big ocean! Corals, sea fans and little reef friends spread out everywhere — look for glowing clams 🦪",4600);
   }else toast("🌊 Back at the surface! Tap 🤿 Dive! to go down again",3200);
 }
 bindRideButton("diveBtn",toggleDive);
@@ -6397,8 +6607,8 @@ function openClam(c){
   c.open=true;c.cooldown=26;
   const roll=Math.random();
   const pearl=PEARLS.find(pr=>roll<pr.max)||PEARLS[1];
-  const at=V3(c.x,-4.1,c.z);
-  bubbleBurst(c.x,-4.3,c.z,10);
+  const at=V3(c.x,-7.35,c.z);
+  bubbleBurst(c.x,-7.55,c.z,10);
   if(pearl.name){
     c.pearl.visible=true;
     c.pearl.material.color.setHex(pearl.color);
@@ -6422,8 +6632,9 @@ function giantArrives(id,msg){
   const a=animals.find(o=>o.def.id===id);
   if(!a||a.appeared)return;
   a.appeared=true;a.group.visible=true;a.happy=3;
-  burstSparkles(a.pos,26,2.2);burstHearts(a.pos,10);
-  sfxFanfare();
+  burstSparkles(a.pos,20,2);burstHearts(a.pos,8);
+  sfxChime();
+  unseenNew.add(a.def.id);updateAlbumBadge();saveGame();
   toast(msg,5600);
   questProgress("beachWhales",1,id);
 }
@@ -6431,22 +6642,23 @@ const UW_DEEP=new THREE.Color(0x14779e),UW_DEEP_NIGHT=new THREE.Color(0x0d3a5c);
 let uwBubbleTimer=0;
 function updateUnderwater(dt,t){
   if(underwater&&!inOcean())underwater=false; // swam to shore / travelled away
-  uwBlend+=((underwater?1:0)-uwBlend)*Math.min(1,dt*2.6);
+  uwBlend+=((underwater?1:0)-uwBlend)*Math.min(1,dt*3.2);
   if(uwBlend<0.003)uwBlend=underwater?uwBlend:0;
   if(uwBackdrop){
     uwBackdrop.group.visible=uwBlend>0.02;
     if(uwBackdrop.group.visible){
-      uwBackdrop.wallMat.opacity=uwBlend*0.94;
-      uwBackdrop.surfMat.opacity=uwBlend*0.5;
+      uwBackdrop.wallMat.opacity=uwBlend*0.96;
+      if(uwBackdrop.domeMat)uwBackdrop.domeMat.opacity=uwBlend*0.97;
+      uwBackdrop.surfMat.opacity=uwBlend*0.62;
       uwBackdrop.rayMats.forEach((m,i)=>{m.opacity=uwBlend*(0.07+0.035*Math.sin(t*0.7+i*1.7));});
     }
   }
   if(uwBlend>0.01){ // the whole world turns deep-sea blue
     tmpColor.copy(UW_DEEP_NIGHT).lerp(UW_DEEP,state.day);
-    scene.background.lerp(tmpColor,uwBlend*0.94);
+    scene.background.lerp(tmpColor,uwBlend*0.97);
     scene.fog.color.copy(scene.background);
-    scene.fog.near=lerp(scene.fog.near,7,uwBlend);
-    scene.fog.far=lerp(scene.fog.far,52,uwBlend);
+    scene.fog.near=lerp(scene.fog.near,9,uwBlend);
+    scene.fog.far=lerp(scene.fog.far,68,uwBlend);
     hemi.intensity+=uwBlend*0.22;
     sun.intensity*=1-uwBlend*0.35;
   }
@@ -6483,7 +6695,7 @@ function updateUnderwater(dt,t){
     uwBubbleTimer-=dt;
     if(uwBubbleTimer<=0){
       uwBubbleTimer=rand(0.5,1.3);
-      bubbleBurst(player.pos.x+rand(-3.5,3.5),rand(-4.4,-2.6),player.pos.z+rand(-3.5,3.5),2);
+      bubbleBurst(player.pos.x+rand(-3.5,3.5),rand(-7.6,-4.8),player.pos.z+rand(-3.5,3.5),2);
     }
   }
 }
@@ -6557,7 +6769,7 @@ function travelTo(id,quiet){
   animals.forEach(a=>{if(a.mode==="follow"){a.mode="wander";a.wait=1;pickWanderTarget(a);}});
   currentAnimal=null;selectedAnimal=null;cardDismissedFor=null;
   noteIdx=0;musicTimer=0.25;ambientTimer=3.5; // the new place's music starts fresh
-  player.floorY=0;player.onLoft=false;player.diveT=0;activeBed=null;
+  player.floorY=0;player.onLoft=false;player.diveT=0;activeBed=null;player.vx=0;player.vz=0;
   underwater=false;uwBlend=0;currentClam=null;
   $("diveBtn").style.display="none";$("clamBtn").style.display="none";
   skating=false;skateJumpY=0;skateJumpVy=0;trickT=0;
@@ -7224,7 +7436,8 @@ function updateAnimal(a,dt,t){
   // name tag: small, and only fades in when she gets close
   if(a.label){
     const dName=Math.hypot(player.pos.x-a.pos.x,player.pos.z-a.pos.z);
-    const op=a.def.loc===currentLoc?clamp((10.5-dName)/4,0,1):0;
+    const labelR=a.def.cfg&&a.def.cfg.specialKoi?17:10.5; // special koi announce themselves
+    const op=a.def.loc===currentLoc?clamp((labelR-dName)/4,0,1):0;
     a.label.visible=op>0.03;
     if(a.label.visible)a.label.material.opacity=op*0.96;
   }
@@ -7232,12 +7445,12 @@ function updateAnimal(a,dt,t){
   const eyeScale=sleeping?0.12:(a.blink<0.13?0.12:1);
   if(a.blink<=0)a.blink=rand(1.8,4.6);
   a.built.eyes.forEach(e=>{e.scale.y=1.3*eyeScale;});
-  // legendary aura sparkles
-  if(a.def.legendary){
+  // legendary aura sparkles (+ Gin Rin diamond sparkles in the pond)
+  if(a.def.legendary||(a.def.cfg&&a.def.cfg.ginrin)){
     a.sparkleTimer-=dt;
     if(a.sparkleTimer<=0){
       a.sparkleTimer=rand(0.7,1.5);
-      spawnParticle(TEX.sparkle,V3(a.pos.x+rand(-1.2,1.2),a.pos.y+rand(0.6,2.4),a.pos.z+rand(-1.2,1.2)),
+      spawnParticle(TEX.sparkle,V3(a.pos.x+rand(-1.2,1.2),a.pos.y+rand(0.35,1.6),a.pos.z+rand(-1.2,1.2)),
         V3(0,0.55,0),1.2,0.55,0.1);
     }
   }
@@ -7409,6 +7622,28 @@ function updatePlayer(dt,t){
   if(keys["s"]||keys["arrowdown"])iy+=1;
   const mag=Math.hypot(ix,iy);
   player.moving=mag>0.14&&state.playing;
+  /* ---- 🌿 sitting on the jungle treehouse swing ---- */
+  if(player.pose==="swing"){
+    if(player.moving&&mag>0.4){leaveTreeSwing();return;}
+    player.moving=false;
+    if(treeSwing){
+      treeSwing.group.updateMatrixWorld(true);
+      const seat=treeSwing.group.localToWorld(V3(0,-5.02,0));
+      player.pos.x=seat.x;player.pos.z=seat.z;
+      player.yaw=treeSwing.ry;
+      playerG.position.set(seat.x,seat.y+Math.sin(t*1.6)*0.02,seat.z);
+      playerG.rotation.y=treeSwing.ry+treeSwing.group.rotation.z*0.35;
+    }
+    playerBody.rotation.x=-0.08+Math.sin(t*1.25)*0.05;
+    playerBody.rotation.z=Math.sin(t*1.25+0.8)*0.04;
+    playerBody.scale.y=1+Math.sin(t*2)*0.012;
+    legL.rotation.x=-0.62+Math.sin(t*2.1)*0.22; // legs kicking happily
+    legR.rotation.x=-0.62-Math.sin(t*2.1)*0.22;
+    legL.rotation.z=-0.12;legR.rotation.z=0.12;
+    armL.rotation.x=-0.3;armR.rotation.x=-0.3;  // holding the ropes
+    armL.rotation.z=-0.58;armR.rotation.z=0.58;
+    return;
+  }
   /* ---- sitting / laying on her bed ---- */
   if(player.pose!=="stand"){
     if(player.moving&&mag>0.4){setPose("stand");return;} // walk to get up
@@ -7421,14 +7656,14 @@ function updatePlayer(dt,t){
       legL.rotation.x=-1.32+Math.sin(t*2.3)*0.13; // legs out, feet kicking happily
       legR.rotation.x=-1.32-Math.sin(t*2.3)*0.13;
       armL.rotation.x=0.55;armR.rotation.x=0.55;  // hands propped behind her
-      armL.rotation.z=0.28;armR.rotation.z=-0.28;
+      armL.rotation.z=-0.28;armR.rotation.z=0.28;
     }else{ // lay: head on the pillow, blanket tucked over her
       playerG.position.set(player.pos.x,(activeBed?activeBed.lay.y:1.34)+Math.sin(t*1.5)*0.02,player.pos.z);
       playerBody.rotation.x=-Math.PI/2+0.05;playerBody.rotation.z=0;
       playerBody.scale.y=1+Math.sin(t*1.5)*0.015; // slow sleepy breathing
       legL.rotation.x=0;legR.rotation.x=0;
       armL.rotation.x=0.12;armR.rotation.x=0.12;
-      armL.rotation.z=0.2;armR.rotation.z=-0.2;
+      armL.rotation.z=-0.2;armR.rotation.z=0.2;
       if(Math.random()<dt*0.5&&activeBed){
         spawnParticle(TEX.zzz,V3(activeBed.head.x,activeBed.head.y,activeBed.head.z),
           V3(0.2,0.6,0),2.2,0.65,0.12);
@@ -7439,12 +7674,41 @@ function updatePlayer(dt,t){
   if(riding&&rideAuto&&!player.moving&&state.playing){
     // 💨 Speed was tapped: the horse runs forward on its own — the
     // joystick steers (and takes over) whenever she pushes it
-    player.moving=true;
+    player.moving=true;player.vx=0;player.vz=0;
     const sp=RIDE_SPEEDS[rideSpeedIdx].v;
     player.pos.x+=Math.sin(player.yaw)*sp*dt;
     player.pos.z+=Math.cos(player.yaw)*sp*dt;
     player.walkPhase+=dt*(7+sp*0.45);
+  }else if(playerSwimming()&&state.playing){
+    /* 🏊 smoother swimming: she builds up speed gently, glides when
+       the joystick is let go, and turns in a soft curve instead of
+       snapping round — on the surface and deep underwater */
+    const fx=-Math.sin(cam.yaw),fz=-Math.cos(cam.yaw);
+    const rx=Math.cos(cam.yaw),rz=-Math.sin(cam.yaw);
+    let wantVx=0,wantVz=0;
+    if(player.moving){
+      const mx=rx*ix+fx*(-iy),mz=rz*ix+fz*(-iy);
+      const ml=Math.hypot(mx,mz)||1;
+      const sp=(underwater?5.6:5.05)*clamp(mag,0.25,1);
+      wantVx=mx/ml*sp;wantVz=mz/ml*sp;
+    }
+    const ease=Math.min(1,dt*(player.moving?2.5:1.15)); // push off / glide to a stop
+    player.vx+=(wantVx-player.vx)*ease;
+    player.vz+=(wantVz-player.vz)*ease;
+    player.pos.x+=player.vx*dt;
+    player.pos.z+=player.vz*dt;
+    const swimSpeedNow=Math.hypot(player.vx,player.vz);
+    if(swimSpeedNow>0.35){
+      player.moving=true; // still gliding, arms still stroking
+      const wantYaw=Math.atan2(player.vx,player.vz);
+      let dy=wantYaw-player.yaw;
+      while(dy>Math.PI)dy-=Math.PI*2;
+      while(dy<-Math.PI)dy+=Math.PI*2;
+      player.yaw+=clamp(dy,-4.4*dt,4.4*dt);
+      player.walkPhase+=dt*(3.6+swimSpeedNow*1.25);
+    }
   }else if(player.moving){
+    player.vx=0;player.vz=0;
     ix/=Math.max(1,mag);iy/=Math.max(1,mag);
     // camera-relative: screen up = away from camera
     const sin=Math.sin(cam.yaw),cos=Math.cos(cam.yaw);
@@ -7464,6 +7728,7 @@ function updatePlayer(dt,t){
     player.yaw+=clamp(dy,-11*dt,11*dt);
     player.walkPhase+=dt*(riding?7+RIDE_SPEEDS[rideSpeedIdx].v*0.45:(playerSwimming()?7.5:(playerWading()?6.5:(playerOnIce()?8:10.5))));
   }
+  if(!playerSwimming()){player.vx=0;player.vz=0;}
   collideWorld(player.pos,riding?1.05:0.55,true);
   // upstairs? (stairs ramp + loft floor, in every house)
   const fh=floorHeightAt(player.pos);
@@ -7505,10 +7770,10 @@ function updatePlayer(dt,t){
     playerBody.scale.y=1;
     legL.rotation.x=-0.95+(player.moving?Math.sin(player.walkPhase)*0.1:0);
     legR.rotation.x=-0.95-(player.moving?Math.sin(player.walkPhase)*0.1:0);
-    legL.rotation.z=0.52;legR.rotation.z=-0.52; // legs around the horse
+    legL.rotation.z=-0.52;legR.rotation.z=0.52; // legs around the horse
     armL.rotation.x=-0.78+(player.moving?Math.sin(player.walkPhase*2)*0.08:0);
     armR.rotation.x=-0.78-(player.moving?Math.sin(player.walkPhase*2)*0.08:0);
-    armL.rotation.z=0.22;armR.rotation.z=-0.22; // holding the reins
+    armL.rotation.z=-0.22;armR.rotation.z=0.22; // holding the reins
     return;
   }
   legL.rotation.z=0;legR.rotation.z=0;
@@ -7519,21 +7784,23 @@ function updatePlayer(dt,t){
   if(swimming||uwBlend>0.01){
     // floating at the surface — or, at the beach, diving down into
     // the coral reef to swim underwater among the little friends
-    const surfBob=-1.18+Math.sin(t*2.2)*0.09+(player.moving?Math.abs(Math.sin(player.walkPhase))*0.1:0);
-    const deepBob=-3.35+Math.sin(t*1.7)*0.14+(player.moving?Math.sin(player.walkPhase*0.8)*0.09:0);
+    const surfBob=-1.12+Math.sin(t*2.2)*0.07+(player.moving?Math.abs(Math.sin(player.walkPhase))*0.07:0);
+    const deepBob=-5.55+Math.sin(t*1.7)*0.16+(player.moving?Math.sin(player.walkPhase*0.8)*0.1:0);
     const bob=lerp(surfBob,deepBob,uwBlend);
     playerG.position.set(player.pos.x,bob,player.pos.z);
     playerG.rotation.y=player.yaw;
-    const stroke=player.moving?Math.sin(player.walkPhase)*1.9:Math.sin(t*2.2)*0.35;
-    armL.rotation.x=stroke;armR.rotation.x=-stroke;
-    armL.rotation.z=lerp(0.55,0.85,uwBlend);armR.rotation.z=-lerp(0.55,0.85,uwBlend);
-    const kick=player.moving?Math.sin(player.walkPhase*1.7)*0.55:Math.sin(t*2.2)*0.12;
+    // calm freestyle: arms reach and pull in turn, out to the sides
+    const stroke=player.moving?Math.sin(player.walkPhase)*1.18-0.35:Math.sin(t*2.2)*0.3-0.15;
+    armL.rotation.x=stroke;armR.rotation.x=player.moving?-Math.sin(player.walkPhase)*1.18-0.35:-stroke-0.3;
+    armL.rotation.z=-lerp(0.42,0.62,uwBlend);armR.rotation.z=lerp(0.42,0.62,uwBlend);
+    const kick=player.moving?Math.sin(player.walkPhase*1.6)*0.42:Math.sin(t*2.2)*0.1;
     legL.rotation.x=-kick;legR.rotation.x=kick;
-    playerBody.rotation.x=lerp(player.moving?0.34:0.12,player.moving?0.62:0.38,uwBlend);
-    playerBody.rotation.z=Math.sin(t*1.8)*0.05;
+    legL.rotation.z=-0.06;legR.rotation.z=0.06;
+    playerBody.rotation.x=lerp(player.moving?0.2:0.08,player.moving?0.46:0.28,uwBlend);
+    playerBody.rotation.z=(player.moving?Math.sin(player.walkPhase)*0.06:Math.sin(t*1.8)*0.04);
     playerBody.scale.y=1;
     if(uwBlend>0.5&&player.moving&&Math.random()<dt*6) // bubble trail
-      spawnParticle(TEX.drop,V3(player.pos.x+rand(-0.5,0.5),bob+1.9,player.pos.z+rand(-0.5,0.5)),
+      spawnParticle(TEX.drop,V3(player.pos.x+rand(-0.5,0.5),bob+2.1,player.pos.z+rand(-0.5,0.5)),
         V3(rand(-0.3,0.3),rand(0.9,1.6),rand(-0.3,0.3)),1.1,0.36,0.5);
     return;
   }
@@ -7554,13 +7821,13 @@ function updatePlayer(dt,t){
         V3(rand(-0.4,0.4),rand(0.5,1.1),rand(-0.4,0.4)),0.55,0.4,-1.2);
     const glide=player.moving?Math.sin(player.walkPhase):Math.sin(t*1.8)*0.14;
     let spin=0,lean=player.moving?0.13:0.05;
-    armL.rotation.z=0.72;armR.rotation.z=-0.72;      // arms out like a skater
+    armL.rotation.z=-0.72;armR.rotation.z=0.72;      // arms OUT like a skater (signs matter!)
     armL.rotation.x=glide*0.35;armR.rotation.x=-glide*0.35;
     legL.rotation.x=-glide*0.62;legR.rotation.x=glide*0.62;
-    legL.rotation.z=0.1;legR.rotation.z=-0.1;
+    legL.rotation.z=-0.1;legR.rotation.z=0.1;
     if(skateJumpY>0){ // tucked jump, arms reaching up
       legL.rotation.x=-0.55;legR.rotation.x=0.35;
-      armL.rotation.z=2.5;armR.rotation.z=-2.5;
+      armL.rotation.z=-2.5;armR.rotation.z=2.5;
       armL.rotation.x=0;armR.rotation.x=0;
       lean=0.06;
     }
@@ -7568,18 +7835,18 @@ function updatePlayer(dt,t){
       const k=1-trickT/trickDur; // 0..1 through the trick
       if(trickKind===0){ // twirl spin
         spin=k*k*(3-2*k)*Math.PI*2;
-        armL.rotation.z=1.5;armR.rotation.z=-1.5;
-        legL.rotation.x=-0.25;legR.rotation.x=0.55;legR.rotation.z=-0.35;
+        armL.rotation.z=-1.5;armR.rotation.z=1.5;
+        legL.rotation.x=-0.25;legR.rotation.x=0.55;legR.rotation.z=0.35;
       }else if(trickKind===1){ // arabesque: one leg high behind, arms wide
         const lift=Math.sin(Math.min(1,k*1.15)*Math.PI);
         legR.rotation.x=1.25*lift;legL.rotation.x=-0.12*lift;
-        armL.rotation.z=1.35;armR.rotation.z=-0.5;
+        armL.rotation.z=-1.35;armR.rotation.z=0.85;
         armL.rotation.x=-0.7*lift;armR.rotation.x=0.7*lift;
         lean=0.34*lift;
       }else{ // star jump: arms and legs wide in the air
         const star=Math.sin(k*Math.PI);
-        armL.rotation.z=0.72+1.7*star;armR.rotation.z=-(0.72+1.7*star);
-        legL.rotation.z=0.1+0.55*star;legR.rotation.z=-(0.1+0.55*star);
+        armL.rotation.z=-(0.72+1.7*star);armR.rotation.z=0.72+1.7*star;
+        legL.rotation.z=-(0.1+0.55*star);legR.rotation.z=0.1+0.55*star;
         legL.rotation.x=-0.2*star;legR.rotation.x=-0.2*star;
         spin=k*Math.PI*2;
       }
@@ -7620,7 +7887,8 @@ function updateCamera(dt){
   cardLift+=((cardShown?cam.dist*liftFactor:0)-cardLift)*Math.min(1,dt*4);
   const targetY=cardLift+lerp(player.pose==="lay"?(activeBed?activeBed.lay.y+0.25:1.5)
     :(player.pose==="sit"?(activeBed?activeBed.sit.y+1.05:1.9)
-    :(player.floorY+(playerSwimming()?1.5:2.1))),-1.85,uwBlend);
+    :(player.pose==="swing"?4.35
+    :(player.floorY+(playerSwimming()?1.5:2.1)))),-4.0,uwBlend);
   const target=V3(player.pos.x,targetY,player.pos.z);
   if(player.pose==="lay"&&activeBed){ // look at her middle, not her feet
     target.x=activeBed.layCenter.x;target.z=activeBed.layCenter.z;
@@ -7631,8 +7899,9 @@ function updateCamera(dt){
   let px=cx,pz=cz;
   const o=locOf(currentLoc).origin;
   const camR=Math.hypot(px-o[0],pz-o[1]);
-  if(camR>72){px=o[0]+(px-o[0])*72/camR;pz=o[1]+(pz-o[1])*72/camR;}
-  camera.position.set(px,clamp(cy,lerp(1.4,-4.35,uwBlend),lerp(999,-0.65,uwBlend)),pz);
+  const camMax=currentLoc==="beach"?132:72; // camera follows her far out into the big ocean
+  if(camR>camMax){px=o[0]+(px-o[0])*camMax/camR;pz=o[1]+(pz-o[1])*camMax/camR;}
+  camera.position.set(px,clamp(cy,lerp(1.4,-7.55,uwBlend),lerp(999,-1.45,uwBlend)),pz);
   camera.lookAt(target);
 }
 
@@ -7655,7 +7924,8 @@ function updateNearestAndHint(){
   else if(currentAnimal&&Math.random()<0.06)refreshCard();
   let hint;
   const follower=animals.find(a=>a.mode==="follow");
-  if(riding)hint="🐴 Riding "+riding.def.name+"! ⬆️ Jump · "+RIDE_SPEEDS[rideSpeedIdx].label+" · the big arena is at the back 🏇";
+  if(riding)hint="🐴 Riding "+riding.def.name+"! ⬆️ Jump · "+RIDE_SPEEDS[rideSpeedIdx].label+" · the big arena is way at the back 🏇";
+  else if(player.pose==="swing")hint="🌿 Wheee! On the treehouse swing — walk with the joystick to hop off";
   else if(player.pose==="lay")hint="😴 Laying in your bed — tap ☀️ Get up when you're ready";
   else if(player.pose==="sit")hint="🛏️ Sitting on your bed — tap 😴 Lay down, or walk to get up";
   else if(follower&&currentLoc==="forest"&&!isInsideHouse(player.pos))hint="🏠 Walk into the cozy house with "+follower.def.name+"!";
@@ -7670,35 +7940,37 @@ function updateNearestAndHint(){
       ?h.emoji+" Upstairs in your "+h.name+" — bed and reading nook up here 🛏️📖"
       :h.emoji+" "+h.name+" — eat in the kitchen 🍽️, tap ⭐ Quests, stairs go up!";
   }
+  else if(currentLoc==="jungle"&&player.floorY>2&&!isInsideHangout(player.pos))
+    hint="🌴 The little treehouse lookout! Couch, snacks and a swing — the 🚪 door leads back across the bridge";
   else if(hangouts.some(h=>h.loc===currentLoc&&Math.hypot(player.pos.x-h.cx,player.pos.z-h.cz)<26))
     hint=hangouts.find(h=>h.loc===currentLoc).emoji+" That's your "+
       hangouts.find(h=>h.loc===currentLoc).name+" — walk right in and hang out!";
   else if(skating)hint="⛸️ Ice skates on! Glide, glide — tap ⛸️ Jump and ✨ Trick!";
   else if(underwater&&currentClam)hint="🦪 A clam! Tap 🦪 Open clam — maybe there's a pearl inside!";
   else if(currentAnimal)hint=currentAnimal.def.emoji+" Say hello to "+currentAnimal.def.name+"!";
-  else if(underwater)hint="🤿 Underwater in the coral reef! Sea fans, seahorses, urchins — and glowing clams 🦪 Tap 🌊 Surface! to come up";
+  else if(underwater)hint="🤿 Deep underwater in the big coral reef! Sea fans, seahorses, urchins — and glowing clams 🦪 Tap 🌊 Surface! to come up";
   else if(playerSwimming())hint=currentLoc==="arctic"
     ?"🥶 Brrr! You're swimming in the ice hole with Nora the narwhal 🐬"
     :(currentLoc==="jungle"?"🏊 You're swimming in the pool with Rosa 🐬 and Snap 🐊!"
     :(currentLoc==="farm"?"🏊 You're swimming in the farm pond with Pato, Perla and Limoncito the ducks! 🦆"
-    :(currentLoc==="forest"?"🏊 You're swimming in the pond with the baby koi! 🐠"
-    :"🏊 You're swimming in the ocean! Tap 🤿 Dive! to swim underwater in the coral reef 🪸")));
+    :(currentLoc==="forest"?"🏊 You're swimming in the pond with Diamante the sparkling Gin Rin koi ✨ and Mariposa the longfin butterfly koi 🎏!"
+    :"🏊 You're swimming in the big ocean! Glide far out, then tap 🤿 Dive! to go deep underwater 🪸")));
   else if(playerWading())hint=currentLoc==="jungle"
     ?"🐸 The swamp! Squelch through the long grass and lily pads"
     :"💦 Paddling in the shallows — walk deeper to swim! 🏊";
-  else if(currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,7))hint="🌊 Walk into the ocean to swim — then tap 🤿 Dive! for the coral reef, pearl clams 🦪 and gentle giants 🐋";
+  else if(currentLoc==="beach"&&inLocWater("beach",player.pos.x,player.pos.z,7))hint="🌊 Walk into the big ocean to swim — then tap 🤿 Dive! for the deep coral reef, pearl clams 🦪 and gentle giants 🐋";
   else if(currentLoc==="jungle"&&Math.hypot((player.pos.x-444)/21,(player.pos.z-12)/16)<1)hint="🐬 Rosa & Snap splash in the pool — walk right in and swim with them! The waterfall hides behind the trees 🌿";
   else if(currentLoc==="jungle"&&Math.hypot(player.pos.x-388,player.pos.z+26)<26)hint="🐸 The swamp! Verde the frog lives in the long grass and lily pads";
   else if(currentLoc==="arctic"&&inEllipse("arctic",ICE_RINK,player.pos.x,player.pos.z,6))hint="⛸️ The ice-skating rink! Step on the ice and your skates appear — Jump & Trick buttons too!";
   else if(currentLoc==="arctic"&&inLocWater("arctic",player.pos.x,player.pos.z,5))hint="🐬 Nora the narwhal swims in the ice hole — skate on the frozen pond, or swim in the hole!";
   else if(insideBarn(player.pos))hint="🌾 Inside the barn — hay beds and stalls! The doors stay open for the animals";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x-30,player.pos.z+449)<17)hint="🌾 The barn — doors wide open! Animals can walk in and out freely";
-  else if(currentLoc==="farm"&&Math.abs(player.pos.x-1)<22&&Math.abs(player.pos.z+459)<14)hint="🏇 The big riding arena at the back! Spread-out jumps, weave poles and trot poles — ⭐ quests on the farmhouse screen";
+  else if(currentLoc==="farm"&&Math.abs(player.pos.x)<27&&Math.abs(player.pos.z+468)<17)hint="🏇 The big riding arena, way at the back! Spread-out jumps, weave poles and trot poles — ⭐ quests on the farmhouse screen";
   else if(currentLoc==="farm"&&inLocWater("farm",player.pos.x,player.pos.z,6))hint="🏊 The duck pond! Pato, Perla and Limoncito paddle here — walk in and swim with them 🦆";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x-23,player.pos.z+420-12)<24)hint="🐴 The horse paddock! Walk up to a horse and tap 🐴 Ride to gallop!";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x+27,player.pos.z+420-19)<22)hint="🐣 Chickens and cute little pollitos! Pet a chick, they're so soft";
-  else if(currentLoc==="farm")hint="🚜 The Farm — mini pigs 🐷, llamas, goats, farm dogs, ducks on the pond 🦆 and the big arena at the back 🏇";
-  else if(currentLoc==="forest"&&inPond(player.pos.x,player.pos.z,4.5))hint="💦 The pond! Baby koi & sea turtles live here — walk in and swim with them 🏊";
+  else if(currentLoc==="farm")hint="🚜 The Farm — mini pigs 🐷, llamas, goats, farm dogs, ducks on the pond 🦆 and the big arena way at the back 🏇";
+  else if(currentLoc==="forest"&&inPond(player.pos.x,player.pos.z,4.5))hint="💦 The pond! Diamante the Gin Rin koi ✨ sparkles here, with Mariposa the butterfly koi 🎏 — walk in and swim!";
   else if(currentLoc==="forest"&&Math.hypot(player.pos.x-HOUSE_POS.x,player.pos.z-HOUSE_POS.z)<19)hint="🏠 The cozy house — walk right in, your bedroom is inside!";
   else hint=locOf(currentLoc).emoji+" "+locOf(currentLoc).name+" — walk to an animal to say hello!";
   if(hint!==hintText){hintText=hint;$("hint").textContent=hint;}
@@ -7720,6 +7992,7 @@ function animate(){
   updateUnderwater(dt,elapsed);
   updateCamera(dt);
   updateCutaways(dt); // hide only the walls between camera and her
+  updateTreehouseDoor(dt);
   updateQuests(dt,elapsed);
   updateHouseButtons();
   updateNearestAndHint();
@@ -7737,7 +8010,7 @@ function animate(){
 /* restore saved progress (hearts, friends, weather, and where you travelled to) */
 loadGame();
 if(pendingLoc&&pendingLoc!=="forest")travelTo(pendingLoc,true);
-refreshIntroButtons();updateHeartsHUD();buildAlbum();refreshMapButtons();
+refreshIntroButtons();updateHeartsHUD();buildAlbum();refreshMapButtons();updateAlbumBadge();
 animate();
 }
 requestAnimationFrame(function(){setTimeout(startGame,30);});
