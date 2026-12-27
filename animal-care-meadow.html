@@ -33,18 +33,20 @@
   #topBtns{display:flex;gap:8px}
   .roundBtn{width:54px;height:54px;border-radius:50%;font-size:25px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 6px 18px rgba(120,80,140,.25);transition:transform .15s}
   .roundBtn:active{transform:scale(.9)}
-  /* ---------- weather: one small cloud, choices pop up on tap ---------- */
-  #weatherBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;font-size:24px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 6px 18px rgba(120,80,140,.25);z-index:21;transition:transform .15s,opacity .3s}
-  #weatherBtn:active{transform:translateX(-50%) scale(.9)}
-  #weatherPop{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:none;gap:4px;padding:5px;z-index:21}
+  /* ---------- weather: one small cloud under the music/day-night
+     buttons, right-aligned with them; choices pop up on tap ---------- */
+  #weatherBtn{position:fixed;top:calc(72px + env(safe-area-inset-top,0px));right:10px;width:48px;height:48px;border-radius:50%;font-size:24px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 6px 18px rgba(120,80,140,.25);z-index:21;transition:transform .15s,opacity .3s}
+  #weatherBtn:active{transform:scale(.9)}
+  #weatherPop{position:fixed;top:calc(128px + env(safe-area-inset-top,0px));right:10px;display:none;gap:4px;padding:5px;z-index:21}
   #weatherPop.open{display:flex;animation:weatherPopIn .25s cubic-bezier(.34,1.56,.64,1)}
-  @keyframes weatherPopIn{from{opacity:0;transform:translate(-50%,-8px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  @keyframes weatherPopIn{from{opacity:0;transform:translateY(-8px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
   #weatherPop button{border-radius:999px;padding:9px 14px;font-size:15.5px;font-weight:800;background:transparent;color:#8a6d92;transition:all .2s;min-height:44px;white-space:nowrap}
   #weatherPop button.on{background:linear-gradient(135deg,#ffd66e,#ffab7a);color:#fff;box-shadow:0 4px 12px rgba(255,170,90,.5)}
   /* ---------- hint / toast / banner ---------- */
   #hint{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:8px 18px;font-weight:900;font-size:15px;z-index:19;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
   #toast{position:fixed;top:calc(264px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-10px);padding:11px 22px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:18px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw}
   body.card-open #hint{opacity:0}
+  #weatherPop.open~#hint{opacity:0} /* choices cover the hint line while open */
   @media (max-height:520px){body.card-open #weatherBtn{opacity:0;pointer-events:none}}
   #toast.show{opacity:1;transform:translate(-50%,0)}
   #unlockBanner{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%) scale(.6);z-index:40;text-align:center;padding:26px 38px;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,238,248,.96));border:4px solid #ffd3e8;box-shadow:0 18px 50px rgba(200,100,170,.4);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.34,1.8,.64,1)}
@@ -78,14 +80,14 @@
   /* ---------- joystick ---------- */
   #joyBase{position:fixed;left:18px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.32);border:3px solid rgba(255,255,255,.75);z-index:22;touch-action:none;box-shadow:0 8px 24px rgba(90,70,130,.25)}
   #joyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffc7dd);border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 6px 16px rgba(180,90,140,.4);font-size:24px;display:flex;align-items:center;justify-content:center;pointer-events:none}
-  #lookHint{position:fixed;right:16px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:9px 15px;font-size:13px;font-weight:900;color:#8a6d92;z-index:18;text-align:center;line-height:1.35}
+  #lookHint{position:fixed;right:16px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:9px 15px;font-size:13px;font-weight:900;color:#8a6d92;z-index:18;text-align:center;line-height:1.35;pointer-events:none}
   #outfitBtn,#bedBtn,#actBtn,#questBtn,#jumpBtn,#speedBtn,#diveBtn{position:fixed;right:16px;z-index:23;padding:13px 20px;border-radius:999px;font-size:17px;font-weight:800;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.16),0 12px 26px rgba(140,80,150,.35);min-height:56px;transition:transform .12s}
   #outfitBtn{bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#c3a6f5,#9b7ed9)}
   #bedBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ff9ec6,#f75d97);display:none}
   #actBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ffb86b,#ff8a5c);display:none}
   #questBtn{bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ffd66e,#ffab4a);display:none}
-  #jumpBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#7ed491,#3fae6a);display:none;font-size:19px;padding:15px 24px}
-  #speedBtn{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#6fd3f2,#4a90d9);display:none;font-size:19px;padding:15px 24px}
+  #jumpBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#7ed491,#3fae6a);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+  #speedBtn{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#6fd3f2,#4a90d9);display:none;font-size:19px;padding:15px 24px;z-index:35;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
   #diveBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#2ec4d8,#2a7fae);display:none;font-size:19px;padding:15px 24px}
   #outfitBtn:active,#bedBtn:active,#actBtn:active,#questBtn:active,#jumpBtn:active,#speedBtn:active,#diveBtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
   /* ---------- side-quest screen ---------- */
@@ -160,10 +162,10 @@
     #heartsBox{min-width:0;width:calc(100vw - 222px);padding:7px 10px 8px}
     #heartsBox .next{font-size:11px;line-height:1.25}
     #heartsBox .big{font-size:14px;white-space:nowrap}
-    #weatherBtn{top:calc(88px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:22px}
-    #weatherPop{top:calc(138px + env(safe-area-inset-top,0px));max-width:96vw;flex-wrap:wrap;justify-content:center;border-radius:28px}
+    #weatherBtn{top:calc(63px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:22px}
+    #weatherPop{top:calc(115px + env(safe-area-inset-top,0px));max-width:96vw;flex-wrap:wrap;justify-content:flex-end;border-radius:28px}
     #weatherPop button{padding:8px 10px;font-size:14px}
-    #hint{top:calc(162px + env(safe-area-inset-top,0px));font-size:13px;white-space:normal;text-align:center;line-height:1.3}
+    #hint{top:calc(118px + env(safe-area-inset-top,0px));font-size:13px;white-space:normal;text-align:center;line-height:1.3}
     .roundBtn{width:45px;height:45px;font-size:21px}
     #animalCard{width:calc(100vw - 24px);min-width:0;top:calc(160px + env(safe-area-inset-top,0px))}
     #toast{top:calc(300px + env(safe-area-inset-top,0px));font-size:15.5px}
@@ -875,11 +877,13 @@ registerCutaway(forestBuilding,hbox(18.5,0.42,0.55,trimMat,0,4.95,6.5),{planes:[
 registerCutaway(forestBuilding,hbox(18.5,0.42,0.55,trimMat,0,4.95,-6.5),{planes:[["z",-6.5]]});
 registerCutaway(forestBuilding,hbox(0.55,0.42,13.5,trimMat,-9,4.95,0),{planes:[["x",-9]]});
 registerCutaway(forestBuilding,hbox(0.55,0.42,13.5,trimMat,9,4.95,0),{planes:[["x",9]]});
-// partition walls making her separate bedroom (doorway x in [-5.7,-3.7] at z=1)
-registerCutaway(forestBuilding,hbox(0.35,4.6,7.5,partitionMat,-3.2,2.6,-2.75),{planes:[["x",-3.2]]});    // bedroom east wall, z -6.5..1
-registerCutaway(forestBuilding,hbox(3.3,4.6,0.35,partitionMat,-7.35,2.6,1),{planes:[["z",1]]});       // bedroom south wall, x -9..-5.7
-registerCutaway(forestBuilding,hbox(0.5,4.6,0.35,partitionMat,-3.45,2.6,1),{planes:[["z",1]]});       // stub x -3.7..-3.2
-registerCutaway(forestBuilding,hbox(2.0,1.15,0.35,partitionMat,-4.7,4.32,1),{planes:[["z",1]]});      // lintel over bedroom door
+// partition walls making her separate bedroom (doorway x in [-5.7,-3.7] at z=1).
+// They stop at the loft floor (top y=4.3) so they never poke up through
+// the upstairs lounge or wall off its west half.
+registerCutaway(forestBuilding,hbox(0.35,4.0,7.5,partitionMat,-3.2,2.3,-2.75),{planes:[["x",-3.2]]});    // bedroom east wall, z -6.5..1
+registerCutaway(forestBuilding,hbox(3.3,4.0,0.35,partitionMat,-7.35,2.3,1),{planes:[["z",1]]});       // bedroom south wall, x -9..-5.7
+registerCutaway(forestBuilding,hbox(0.5,4.0,0.35,partitionMat,-3.45,2.3,1),{planes:[["z",1]]});       // stub x -3.7..-3.2
+registerCutaway(forestBuilding,hbox(2.0,0.55,0.35,partitionMat,-4.7,4.02,1),{planes:[["z",1]]});      // lintel over bedroom door
 // corner trims + door frames (go with whichever of their walls goes)
 [[-9,-6.5],[9,-6.5],[-9,6.5],[9,6.5]].forEach(p=>
   registerCutaway(forestBuilding,hbox(0.55,9.0,0.55,trimMat,p[0],4.7,p[1]),{planes:[["x",p[0]],["z",p[1]]]}));
@@ -1251,14 +1255,21 @@ function houseLocalToWorld(x,y,z){return house.localToWorld(V3(x,y,z));}
 function worldToHouseLocal(p){return house.worldToLocal(p.clone());}
 const wallSegs=[[-9,-6.5,9,-6.5],[-9,-6.5,-9,6.5],[9,-6.5,9,6.5],
   [-9,6.5,-1.35,6.5],[1.35,6.5,9,6.5],
-  [-3.2,-6.5,-3.2,1],[-9,1,-5.7,1],[-3.7,1,-3.2,1],
-  [-9,-1,7,-1,1],[7,-1,7,4.2,1]].map(s=>{ // last two: loft railing + stair side (upstairs only)
+  [-3.2,-6.5,-3.2,1,0,1],[-9,1,-5.7,1,0,1],[-3.7,1,-3.2,1,0,1],
+  [-9,-1,6.8,-1,1],[7,-0.2,7,4.2,1]].map(s=>{
+  // flags: [4]=loftOnly (railing + stair side guard the top floor;
+  // the railing ends where the visual rail ends and the stair side
+  // stops short of the landing, so the top of the stairs opens onto
+  // the loft), [5]=downOnly (bedroom partitions guard downstairs
+  // only — upstairs the lounge is one open room)
   const a=houseLocalToWorld(s[0],0,s[1]),b=houseLocalToWorld(s[2],0,s[3]);
-  return {ax:a.x,az:a.z,bx:b.x,bz:b.z,loftOnly:!!s[4]};
+  return {ax:a.x,az:a.z,bx:b.x,bz:b.z,loftOnly:!!s[4],downOnly:!!s[5]};
 });
 [[-1.3,-5,1.05],[1.5,-5,1.05],[4.3,-5,1.05],[7.1,-5,1.05],
  [-7.35,-4.55,1.3],[-3.85,-5.25,0.95],[-7.7,0.32,0.8],[-8.55,-0.9,0.75],[-5.72,-5.95,0.4],
- [-6.1,4.35,1.1],[-7.25,1.5,0.95],[5.75,5.15,1.35],[8.55,5.15,1.1],[4.15,3.35,0.4],
+ // couch + fireplace circles kept slim: fat ones sealed the bottom
+ // of the stairs shut and trapped her on the way down
+ [-6.1,4.35,1.1],[-7.25,1.5,0.95],[5.75,5.15,1.2],[8.55,5.15,0.8],[4.15,3.35,0.4],
  [-2.3,0.6,1.05],[-2.3,3.4,1.05],[-8.15,4.4,1.25],[-8.25,1.55,0.85]
 ].forEach(c=>{
   const w=houseLocalToWorld(c[0],0,c[1]);
@@ -1290,17 +1301,30 @@ function collideWorld(pos,r,isPlayer,locId){
       pos.x=cx+dx*s*w.rx;pos.z=cz+dz*s*w.rz;
     }
   }
+  // Furniture circles only block the floor they sit on (c.floorY,
+  // ground floor unless tagged): downstairs kitchen / fridge /
+  // fireplace must never seal the stair landing or the loft above
+  // them — that is exactly what trapped her at the top of the
+  // arctic cabin stairs, where the fireplace sits under the landing.
+  const myFloor=isPlayer?player.floorY:0;
   for(const c of colliders){
+    if(Math.abs(myFloor-(c.floorY||0))>1.8)continue;
     const dx=pos.x-c.x,dz=pos.z-c.z,d=Math.hypot(dx,dz),min=c.r+r;
     if(d<min&&d>0.001){pos.x=c.x+dx/d*min;pos.z=c.z+dz/d*min;}
   }
-  const upstairs=isPlayer&&player.floorY>2; // loft railings only guard the top floor
+  const upstairs=isPlayer&&(player.onLoft||player.floorY>1.2); // loft railings only guard the top floor
+  function segPush(s){
+    if(s.loftOnly&&!upstairs)return;
+    if(s.downOnly&&upstairs)return;
+    // railings push gently so she can slide round the landing corner
+    pushOutOfSegment(pos,s,s.loftOnly?r+0.05:r+0.22);
+  }
   if(loc==="forest"&&Math.hypot(pos.x-HOUSE_POS.x,pos.z-HOUSE_POS.z)<16)
-    for(const s of wallSegs){if(s.loftOnly&&!upstairs)continue;pushOutOfSegment(pos,s,r+0.22);}
+    for(const s of wallSegs)segPush(s);
   for(const h of hangouts){ // hang-out house walls (jungle hut / arctic cabin / beach bungalow / farmhouse)
     if(h.loc!==loc)continue;
     if(Math.hypot(pos.x-h.cx,pos.z-h.cz)<24)
-      for(const s of h.wallSegs){if(s.loftOnly&&!upstairs)continue;pushOutOfSegment(pos,s,r+0.22);}
+      for(const s of h.wallSegs)segPush(s);
   }
   if(loc==="farm"&&barnRef&&Math.hypot(pos.x-barnRef.cx,pos.z-barnRef.cz)<20)
     for(const s of barnRef.wallSegs)pushOutOfSegment(pos,s,r+0.22); // barn walls; the doorway stays open
@@ -1348,17 +1372,21 @@ function floorHeightAt(pos){
     const l=worldToHouseLocal(pos);
     if(Math.abs(l.x)>9.2||l.z<-6.7||l.z>6.7)return 0;
     if(l.x>=7)return clamp((4.6-l.z)/5.2,0,1)*4.3; // stairs up the east wall
-    if(player.onLoft&&l.z<-1)return 4.3;            // upstairs lounge
+    if((player.onLoft||player.floorY>3.8)&&l.z<-1)return 4.3; // upstairs lounge
     return 0;
   }
   for(const h of hangouts){
     if(h.loc!==currentLoc||!h.twoFloor)continue;
     const l=hangoutLocal(h,pos);
     if(Math.abs(l.x)>h.w/2+0.2||l.z<-h.d/2-0.2||l.z>h.d/2+0.2)continue;
-    if(l.x>=h.w/2-2){ // stair strip: ramp from the front up to the loft
-      return clamp((h.stairBotZ-l.z)/(h.stairBotZ-h.stairTopZ),0,1)*h.floorH;
+    if(l.x>=h.w/2-2){ // stair strip: ramp from the front up to the loft.
+      // Full loft height by the loft edge (z=-1) in every house, so
+      // she steps onto the loft level with it — in the smaller
+      // houses the ramp used to still be climbing past the edge.
+      const topZ=Math.max(h.stairTopZ,-1);
+      return clamp((h.stairBotZ-l.z)/(h.stairBotZ-topZ),0,1)*h.floorH;
     }
-    if(player.onLoft&&l.z<-1)return h.floorH; // the loft (bed up here!)
+    if((player.onLoft||player.floorY>h.floorH-0.5)&&l.z<-1)return h.floorH; // the loft (bed up here!)
     return 0;
   }
   return 0;
@@ -1774,13 +1802,15 @@ function makePalm(g,x,z,s,lean,frondCol){
     tip.position.set(b[0],b[2]*1.15,b[1]);g.add(tip);
     locCollider("arctic",b[0],b[1],b[2]*0.85);
   });
+  const nearCabin=(x,z)=>Math.hypot(x+30,z+30)<12; // keep the cabin interior snow-free
   for(let i=0;i<30;i++){
     const a=srand()*Math.PI*2,r=9+srand()*52,x=Math.cos(a)*r,z=Math.sin(a)*r;
-    if(inLocWater("arctic",-420+x,z,1))continue;
+    if(inLocWater("arctic",-420+x,z,1)||nearCabin(x,z))continue;
     ball(rand(0.8,2),0xffffff,x,0.12,z,1,0.38,1,g);
   }
   for(let i=0;i<12;i++){
     const a=srand()*Math.PI*2,r=14+srand()*44,x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(nearCabin(x,z))continue;
     for(let k=0;k<3;k++){
       const cry=new THREE.Mesh(new THREE.ConeGeometry(0.32,rand(1.2,2.2),6),
         mat(0x9fe3ff,{transparent:true,opacity:0.88,emissive:0x4aa8d8,emissiveIntensity:0.4,roughness:0.2}));
@@ -1788,7 +1818,7 @@ function makePalm(g,x,z,s,lean,frondCol){
       cry.rotation.z=rand(-0.3,0.3);g.add(cry);
     }
   }
-  grassTufts(g,70,[0xffffff,0xe2f0f8,0xcfe6f2],(x,z)=>inLocWater("arctic",-420+x,z,0.5));
+  grassTufts(g,70,[0xffffff,0xe2f0f8,0xcfe6f2],(x,z)=>inLocWater("arctic",-420+x,z,0.5)||Math.hypot(x+30,z+30)<12);
   // ring of snowy mountains
   const peaks=[];
   for(let i=0;i<96;i++){
@@ -2333,8 +2363,10 @@ function buildHangout(cfg){
     if(!cfg.twoFloor)porchFront.push(hb(W*0.78,0.22,3.1,roofMatH,0,3.78,HD+1.25)); // porch roof (balcony covers the bungalow porch)
     registerCutaway(cutBuilding,porchFront,{planes:[["z",HD]]});
   }
-  if(cfg.style==="arctic"){ // snowy mound base + icicles under the eaves
-    ball(HW+1.6,0xffffff,0,-0.5,0,1,0.32,0.82,g);
+  if(cfg.style==="arctic"){ // snow banked against the outside walls + icicles under the eaves
+    // flattened well below the floor slab (top at y≈0.3, floor top 0.36)
+    // so no snow ever pokes up inside the cabin — it only rims the walls
+    ball(HW+2.3,0xffffff,0,-1.72,0,1,0.23,0.8,g);
     const icicles=[];
     for(let i=0;i<9;i++){
       const ic=new THREE.Mesh(new THREE.ConeGeometry(0.13,rand(0.7,1.3),7),
@@ -2666,17 +2698,22 @@ function buildHangout(cfg){
   const segs=[[-HW,-HD,HW,-HD],[-HW,-HD,-HW,HD],[HW,-HD,HW,HD],
     [-HW,HD,-1.35,HD],[1.35,HD,HW,HD]];
   if(cfg.twoFloor){
-    segs.push([-HW,-1,HW-2,-1,1]);        // loft railing (upstairs only)
-    segs.push([HW-2,-1,HW-2,HD-1.8,1]);   // stair side (upstairs only)
+    // loft railing ends where the visual rail ends; stair side stops
+    // short of the landing — the top of the stairs opens onto the
+    // loft, all the way to the bed (upstairs only)
+    segs.push([-HW,-1,HW-2.6,-1,1]);      // loft railing
+    segs.push([HW-2,-0.2,HW-2,HD-1.8,1]); // stair side
   }
   const wallSegsH=segs.map(sg=>{
     const a=g.localToWorld(V3(sg[0],0,sg[1])),b=g.localToWorld(V3(sg[2],0,sg[3]));
     return {ax:a.x,az:a.z,bx:b.x,bz:b.z,loftOnly:!!sg[4]};
   });
-  [[bx,bz,1.25],[couchPos[0],couchPos[1],1.3],[0.2,2.5,1.05],[-HW+0.55,1.6,0.85],
+  // [x,z,r,floorY]: the bed's circle lives upstairs, the rest
+  // downstairs, so neither floor's furniture blocks the other
+  [[bx,bz,1.25,floorH],[couchPos[0],couchPos[1],1.3],[0.2,2.5,1.05],[-HW+0.55,1.6,0.85],
    [-HW+1.1,HD-1.1,0.45],[plantPos[0],plantPos[1],0.5]].forEach(c=>{
     const wpos=g.localToWorld(V3(c[0],0,c[1]));
-    colliders.push({x:wpos.x,z:wpos.z,r:c[2]});
+    colliders.push({x:wpos.x,z:wpos.z,r:c[2],floorY:c[3]||0});
   });
   if(cfg.style==="arctic"){
     const wpos=g.localToWorld(V3(HW-0.75,0,-2.6));
@@ -4145,7 +4182,9 @@ DEFS.forEach((def,i)=>{
   const a={
     def:def,built:built,group:g,body:built.body,pos:g.position,swimArea:swimArea,label:label,
     mode:def.shore?(def.start==="sand"?"sand":"pond"):(swimArea?"pond":"wander"),unlocked:def.unlock===0,
-    target:startPos.clone(),wait:rand(0,2),
+    target:startPos.clone(),wait:rand(0,4),
+    approachCooldown:rand(5,16),approaching:false, // horses amble over one at a time, staggered
+    stuckCheck:0,lastX:startPos.x,lastZ:startPos.z,targetAge:0, // unstuck recovery
     speed:def.speed||(def.kind==="cow"||def.kind==="polarbear"?1.1:(def.kind==="bunny"||def.kind==="fox"?2.1:(def.kind==="hamster"||def.kind==="hedgehog"||def.kind==="crab"||def.kind==="penguin"?1.35:1.7))),
     phase:rand(0,6.28),yaw:rand(0,6.28),happy:0,blink:rand(1,4),earTwitch:rand(2,6),
     pondAngle:i*1.7,
@@ -4609,7 +4648,8 @@ function doPet(a){
 }
 /* ---- 🐴 riding the farm horses: jump + speed buttons ---- */
 const RIDE_SPEEDS=[{v:6.5,label:"🐢 Walk"},{v:11.5,label:"💨 Trot"},{v:16.5,label:"🚀 Gallop!"}];
-let rideSpeedIdx=1;
+let rideSpeedIdx=0;
+let rideAuto=false; // Speed button makes the horse actually run on its own
 let horseJumpY=0,horseJumpVy=0,jumpCounted=new Set();
 function updateRideButtons(){
   const show=!!riding&&state.playing;
@@ -4620,19 +4660,38 @@ function updateRideButtons(){
 function horseJump(){
   if(!riding||horseJumpY>0.02)return;
   initAudio();
-  horseJumpVy=8.6;horseJumpY=0.02;jumpCounted=new Set();
+  horseJumpVy=9.6;horseJumpY=0.02;jumpCounted=new Set();
   sfxPop(520);
-  burstSparkles(V3(riding.pos.x,0.4,riding.pos.z),6,1.1);
+  burstSparkles(V3(riding.pos.x,0.4,riding.pos.z),8,1.2);
 }
-$("jumpBtn").addEventListener("click",horseJump);
-$("speedBtn").addEventListener("click",()=>{
+function horseSpeed(){
   if(!riding)return;
   initAudio();
   rideSpeedIdx=(rideSpeedIdx+1)%RIDE_SPEEDS.length;
+  rideAuto=rideSpeedIdx>0; // Trot/Gallop: off she goes! Walk: slows to a stop
   updateRideButtons();sfxPop(700+rideSpeedIdx*160);
-  toast(rideSpeedIdx===2?"🚀 Gallop! Hold on tight, "+riding.def.name+"!"
-    :(rideSpeedIdx===1?"💨 Trotting along…":"🐢 Nice and slow — a gentle walk."));
-});
+  if(rideAuto)burstSparkles(V3(riding.pos.x,0.5,riding.pos.z),8,1.2);
+  toast(rideSpeedIdx===2?"🚀 Gallop! Hold on tight, "+riding.def.name+"! Steer with the joystick!"
+    :(rideSpeedIdx===1?"💨 Trotting! Steer with the joystick — tap again to gallop!"
+    :"🐢 Nice and slow — a gentle walk. Joystick to walk, 💨 to run!"));
+}
+/* Bind on pointerdown, not just click: a tap with the other thumb while
+   the joystick is held must register instantly and never be swallowed.
+   The click that follows a handled tap is ignored so it can't fire twice. */
+function bindRideButton(id,fn){
+  const el=$(id);let lastTap=0;
+  el.addEventListener("pointerdown",e=>{
+    e.preventDefault();e.stopPropagation();
+    lastTap=performance.now();fn();
+  });
+  el.addEventListener("click",e=>{
+    e.stopPropagation();
+    if(performance.now()-lastTap<700)return;
+    fn();
+  });
+}
+bindRideButton("jumpBtn",horseJump);
+bindRideButton("speedBtn",horseSpeed);
 addEventListener("keydown",e=>{
   if(e.key===" "&&riding){e.preventDefault();horseJump();}
 });
@@ -4645,7 +4704,7 @@ function mountHorse(a){
   a.mode="ridden";a.wait=0;a.faceTimer=0;a.happy=3;a.hopBoost=0.7;
   player.pos.set(a.pos.x,0,a.pos.z);
   player.yaw=a.yaw;player.floorY=0;player.onLoft=false;
-  horseJumpY=0;horseJumpVy=0;updateRideButtons();
+  horseJumpY=0;horseJumpVy=0;rideSpeedIdx=0;rideAuto=false;updateRideButtons();
   burstHearts(a.pos,12);burstSparkles(a.pos,10,1.3);
   sfxNeigh();
   if(careCooldown(a,"ride",30)){addCare(2);toast("🐴 You're riding "+a.def.name+"! Joystick to steer, ⬆️ Jump and 💨 Speed to play! +2",4600);}
@@ -4654,7 +4713,7 @@ function mountHorse(a){
 }
 function dismountHorse(quiet){
   if(!riding)return;
-  const a=riding;riding=null;horseJumpY=0;horseJumpVy=0;updateRideButtons();
+  const a=riding;riding=null;horseJumpY=0;horseJumpVy=0;rideAuto=false;updateRideButtons();
   // hop down beside her, never inside a fence post or wall
   const side=a.yaw+Math.PI/2;
   player.pos.set(a.pos.x+Math.sin(side)*2.1,0,a.pos.z+Math.cos(side)*2.1);
@@ -5389,7 +5448,8 @@ addEventListener("resize",()=>{
 /* ================= animal behaviour ================= */
 function pickWanderTarget(a){
   const o=locOf(a.def.loc).origin;
-  if(a.def.loc==="farm"&&barnRef&&Math.random()<0.2){
+  a.targetAge=0;a.stuckCheck=0;a.lastX=a.pos.x;a.lastZ=a.pos.z;
+  if(a.def.loc==="farm"&&barnRef&&Math.random()<0.14){
     // stroll into the barn for hay, or back out into the sunshine
     const dest=insideBarn(a.pos)?barnRef.doorWorld:barnRef.insideWorld;
     a.target.set(dest.x+rand(-2.5,2.5),0,dest.z+rand(-1.5,1.5));
@@ -5397,8 +5457,14 @@ function pickWanderTarget(a){
   }
   const homeR=a.def.rideable?15:((a.def.kind==="chick"||a.def.kind==="chicken")?14:0);
   for(let k=0;k<28;k++){
-    const ang=rand(0,Math.PI*2),r=rand(4,52);
-    let x=o[0]+Math.cos(ang)*r,z=o[1]+Math.sin(ang)*r;
+    // mostly a short local stroll from wherever they are, sometimes a
+    // wider roam — calm, natural wandering instead of long treks that
+    // all cross through her
+    const local=Math.random()<0.65;
+    const ang=rand(0,Math.PI*2),r=local?rand(5,15):rand(12,44);
+    let x=(local?a.pos.x:o[0])+Math.cos(ang)*r;
+    let z=(local?a.pos.z:o[1])+Math.sin(ang)*r;
+    if(Math.hypot(x-o[0],z-o[1])>54)continue;
     if(homeR&&a.def.pos){ // stay around home: paddock for horses, coop for hens & pollitos
       const ha=rand(0,Math.PI*2),hr=Math.sqrt(Math.random())*homeR;
       x=o[0]+a.def.pos[0]+Math.cos(ha)*hr;
@@ -5409,9 +5475,35 @@ function pickWanderTarget(a){
     if(a.def.loc!=="arctic"&&inLocWater(a.def.loc,x,z,2.5))continue;
     if(a.def.loc==="forest"&&nearHouse(x,z,-1))continue;
     if(hangouts.some(h=>h.loc===a.def.loc&&Math.hypot(x-h.cx,z-h.cz)<11.5))continue;
+    // nobody's stroll ends right at her feet
+    if(a.def.loc===currentLoc&&Math.hypot(x-player.pos.x,z-player.pos.z)<5.5)continue;
     a.target.set(x,0,z);return;
   }
   a.target.set(o[0],0,o[1]+20);
+}
+/* Nobody stays glitched in one spot: if a friend has been trying to
+   walk somewhere for a bit and barely moved (fence, tree, doorway,
+   a neighbour's personal-space bubble), they sidestep, pause, and
+   pick a fresh stroll. */
+function recoverStuck(a){
+  const dx=a.target.x-a.pos.x,dz=a.target.z-a.pos.z,d=Math.hypot(dx,dz)||1;
+  const side=a.phase>3.14?1:-1; // each friend has a favourite sidestep side
+  a.pos.x+=(-dz/d)*side*1.15;
+  a.pos.z+=(dx/d)*side*1.15;
+  collideWorld(a.pos,0.55,false,a.def.loc);
+  a.approaching=false;
+  a.approachCooldown=Math.max(a.approachCooldown||0,rand(8,16));
+  pickWanderTarget(a);
+  a.wait=rand(0.3,1.0);
+}
+function checkStuck(a,dt,targetDist){
+  a.targetAge+=dt;a.stuckCheck+=dt;
+  if(a.stuckCheck<1.4&&a.targetAge<32)return false;
+  const moved=Math.hypot(a.pos.x-a.lastX,a.pos.z-a.lastZ);
+  const stuck=targetDist>2.2&&(moved<0.4||a.targetAge>=32);
+  a.stuckCheck=0;a.lastX=a.pos.x;a.lastZ=a.pos.z;
+  if(stuck)recoverStuck(a);
+  return stuck;
 }
 function moveAnimalToward(a,target,speed,dt,arriveDist,turnRate){
   const dx=target.x-a.pos.x,dz=target.z-a.pos.z;
@@ -5430,6 +5522,54 @@ function pickSwimTarget(a){
   a.swimTarget.set(w.cx+Math.cos(ang)*w.rx*rr,w.y,w.cz+Math.sin(ang)*w.rz*rr);
 }
 let zzzTimer=0;
+/* Gentle personal space: everyone keeps a little bubble round
+   themselves and round her, shuffling aside slowly instead of
+   piling into one overlapping swarm. Pushes are capped well below
+   walking speed and re-collided with walls afterwards, so a bubble
+   can never pin anyone against a fence — and checkStuck frees
+   anyone who still ends up wedged. The friend she's petting stays
+   put; sleepers and the tuck-in follower aren't shoved by her. */
+function applyPersonalSpace(a,dt){
+  if(a.mode==="ridden"||a.mode==="sleep"||a.mode==="padSleep"||
+     a.mode==="sleepHere"||a.mode==="toBed"||a.mode==="toPad")return;
+  const s=a.group.scale.x||1;
+  let px=0,pz=0;
+  if(a.def.loc===currentLoc&&a!==selectedAnimal&&a.mode!=="follow"&&
+     a.mode!=="sand"&&a.mode!=="toSand"&&a.mode!=="toSea"&&
+     !insideAnyHouse(player.pos)){
+    const dx=a.pos.x-player.pos.x,dz=a.pos.z-player.pos.z;
+    const d=Math.hypot(dx,dz),want=2.3+s*0.85;
+    if(d<want){
+      const dirx=d>0.01?dx/d:Math.cos(a.phase),dirz=d>0.01?dz/d:Math.sin(a.phase);
+      const push=Math.min(1.1,((want-d)/want)*2.4)*dt;
+      px+=dirx*push;pz+=dirz*push;
+    }
+  }
+  const inWater=animalInWater(a);
+  for(const o of animals){
+    if(o===a||!o.unlocked||o.def.loc!==a.def.loc)continue;
+    if(o.mode==="toBed"||o.mode==="toPad")continue;
+    if(animalInWater(o)!==inWater)continue; // no shoving across the shoreline
+    const dx=a.pos.x-o.pos.x,dz=a.pos.z-o.pos.z;
+    const d=Math.hypot(dx,dz),want=1.05+(s+(o.group.scale.x||1))*0.8;
+    if(d>=want)continue;
+    const dirx=d>0.01?dx/d:Math.cos(a.phase+o.phase);
+    const dirz=d>0.01?dz/d:Math.sin(a.phase+o.phase);
+    // each friend only takes half the shuffle; the other half is theirs
+    const push=Math.min(0.85,((want-d)/want)*1.8)*dt*0.5;
+    px+=dirx*push;pz+=dirz*push;
+  }
+  if(!px&&!pz)return;
+  a.pos.x+=px;a.pos.z+=pz;
+  if(Math.hypot(px,pz)/Math.max(dt,0.001)>0.3)a.movingNow=true;
+  if(a.mode==="pond"&&a.swimArea){ // stay in their water
+    const w=a.swimArea;
+    const ex=(a.pos.x-w.cx)/w.rx,ez=(a.pos.z-w.cz)/w.rz,ed=Math.hypot(ex,ez);
+    if(ed>0.94){a.pos.x=w.cx+ex/ed*0.94*w.rx;a.pos.z=w.cz+ez/ed*0.94*w.rz;}
+  }else if(a.mode==="wander"||a.mode==="follow"){
+    collideWorld(a.pos,0.55,false,a.def.loc);
+  }
+}
 function updateAnimal(a,dt,t){
   if(!a.unlocked)return;
   a.movingNow=false;
@@ -5445,16 +5585,34 @@ function updateAnimal(a,dt,t){
     turnToward(a,player.yaw,5.5,dt);
   }
   else if(a.mode==="wander"){
-    if(a.def.rideable&&a.def.loc===currentLoc){
+    if(a.approachCooldown>0)a.approachCooldown-=dt;
+    if(a.def.rideable&&a.def.loc===currentLoc&&!riding){
+      // One horse at a time may amble over to say hello, stopping a
+      // polite distance away — never all three homing in on her spot.
       const dp=Math.hypot(player.pos.x-a.pos.x,player.pos.z-a.pos.z);
-      if(dp<14&&dp>3.2){a.wait=0;a.target.set(player.pos.x,0,player.pos.z);}
+      if(a.approaching&&(dp<4.0||dp>14)){
+        a.approaching=false;
+        if(dp<4.0){a.wait=rand(3,6);pickWanderTarget(a);}
+      }else if(!a.approaching&&a.approachCooldown<=0&&dp>4.5&&dp<11&&
+          !insideAnyHouse(player.pos)&&
+          !animals.some(o=>o!==a&&o.unlocked&&o.def.rideable&&o.def.loc===currentLoc&&
+            (o.approaching||Math.hypot(player.pos.x-o.pos.x,player.pos.z-o.pos.z)<dp))){
+        a.approaching=true;a.approachCooldown=rand(20,34);a.wait=0;
+        const away=Math.atan2(a.pos.x-player.pos.x,a.pos.z-player.pos.z);
+        a.target.set(player.pos.x+Math.sin(away)*4.2,0,player.pos.z+Math.cos(away)*4.2);
+        a.targetAge=0;a.stuckCheck=0;a.lastX=a.pos.x;a.lastZ=a.pos.z;
+      }
     }
     if(a.wait>0){
       a.wait-=dt;
+      a.lastX=a.pos.x;a.lastZ=a.pos.z; // waiting isn't being stuck
       if(a.faceTimer>0)turnToward(a,Math.atan2(player.pos.x-a.pos.x,player.pos.z-a.pos.z),2.4,dt);
     }
-    else if(moveAnimalToward(a,a.target,a.speed,dt,0.8)){
-      a.wait=rand(1.2,4.5);pickWanderTarget(a);
+    else if(moveAnimalToward(a,a.target,a.speed*0.82,dt,0.8)){
+      a.approaching=false;
+      a.wait=rand(2.5,7);pickWanderTarget(a);
+    }else{
+      checkStuck(a,dt,Math.hypot(a.target.x-a.pos.x,a.target.z-a.pos.z));
     }
     collideWorld(a.pos,0.55,false,a.def.loc);
     if(isInsideHouse(a.pos)){ // wandered in by accident: stroll back out
@@ -5467,9 +5625,22 @@ function updateAnimal(a,dt,t){
   }
   else if(a.mode==="follow"){
     a.followTimer+=dt;
-    const back=V3(player.pos.x-Math.sin(player.yaw)*2.3,0,player.pos.z-Math.cos(player.yaw)*2.3);
+    const back=V3(player.pos.x-Math.sin(player.yaw)*2.7,0,player.pos.z-Math.cos(player.yaw)*2.7);
     const d=a.pos.distanceTo(player.pos);
-    if(d>2.1)moveAnimalToward(a,back,Math.max(3.4,d*0.85),dt,0.5);
+    if(d>2.5){
+      moveAnimalToward(a,back,Math.max(2.8,Math.min(4.2,d*0.7)),dt,0.5);
+      // wedged on a tree or fence? sidestep and keep following
+      a.stuckCheck+=dt;
+      if(a.stuckCheck>1.4){
+        if(Math.hypot(a.pos.x-a.lastX,a.pos.z-a.lastZ)<0.4&&d>4){
+          const side=a.phase>3.14?1:-1;
+          a.pos.x+=Math.cos(player.yaw)*side*1.4;
+          a.pos.z+=-Math.sin(player.yaw)*side*1.4;
+          collideWorld(a.pos,0.5,false,a.def.loc);
+        }
+        a.stuckCheck=0;a.lastX=a.pos.x;a.lastZ=a.pos.z;
+      }
+    }
     else facePlayer(a);
     collideWorld(a.pos,0.5,false,a.def.loc);
     const playerIn=isInsideHouse(player.pos);
@@ -5492,6 +5663,15 @@ function updateAnimal(a,dt,t){
       if(careCooldown(a,"tuck",20)){addCare(3);toast("🌙 "+a.def.name+" is tucked in. Sweet dreams! +3",3400);}
       else toast("🌙 Sweet dreams, "+a.def.name+"!");
       refreshCard(true);
+    }else{
+      // wedged on a partition on the way to bed? sparkle-hop the rest
+      a.stuckCheck+=dt;
+      if(a.stuckCheck>2.2){
+        if(Math.hypot(a.pos.x-a.lastX,a.pos.z-a.lastZ)<0.35){
+          burstSparkles(a.pos,10);a.pos.set(bedWorld.x,bedWorld.y,bedWorld.z);burstSparkles(a.pos,10);
+        }
+        a.stuckCheck=0;a.lastX=a.pos.x;a.lastZ=a.pos.z;
+      }
     }
   }
   else if(a.mode==="toPad"&&a.padTarget){
@@ -5522,7 +5702,7 @@ function updateAnimal(a,dt,t){
     // sunbathing on her own patch of sand: still, reachable, face her if near
     a.baseY=shoreSandY(a);a.curSpeed=0;
     const distPlayer=Math.hypot(player.pos.x-a.pos.x,player.pos.z-a.pos.z);
-    if(a.faceTimer>0||(a.def.loc===currentLoc&&distPlayer<9))
+    if(a.faceTimer>0||(a.def.loc===currentLoc&&distPlayer<7.5))
       turnToward(a,Math.atan2(player.pos.x-a.pos.x,player.pos.z-a.pos.z),1.6,dt);
     a.shoreTimer-=dt;
     if(a.shoreTimer<=0){
@@ -5536,11 +5716,15 @@ function updateAnimal(a,dt,t){
   }
   else if(a.mode==="pond"&&a.swimArea){
     /* Gentle, natural swimming: slow steering toward a drifting target,
-       long glides and pauses — and when she comes near, they swim over
-       to her and wait, so she can always reach them to pet and feed. */
+       long glides and pauses. When she comes near, only the two
+       nearest friends swim over to visit — the rest keep drifting,
+       so the whole pond never piles onto one spot in front of her. */
     const w=a.swimArea;
     const distPlayer=Math.hypot(player.pos.x-a.pos.x,player.pos.z-a.pos.z);
-    const nearHer=a.def.loc===currentLoc&&distPlayer<12;
+    const nearHer=a.def.loc===currentLoc&&distPlayer<9.5;
+    const visiting=a.faceTimer>0||(nearHer&&animals.filter(o=>
+      o!==a&&o.unlocked&&o.def.loc===a.def.loc&&o.mode==="pond"&&
+      Math.hypot(player.pos.x-o.pos.x,player.pos.z-o.pos.z)<distPlayer).length<2);
     if(a.def.shore){
       a.shoreTimer-=dt;
       if(a.shoreTimer<=0){
@@ -5554,15 +5738,17 @@ function updateAnimal(a,dt,t){
       }
     }
     let wantSpeed=0;
-    if(a.faceTimer>0||nearHer){
-      // come to her: aim for a spot just in front of her, kept in the water
-      let tx=player.pos.x,tz=player.pos.z;
+    if(visiting){
+      // come to her: each visitor aims for its own spot on a loose
+      // ring round her, kept in the water — never the same point
+      let tx=player.pos.x+Math.cos(a.phase)*3.1;
+      let tz=player.pos.z+Math.sin(a.phase)*3.1;
       const ndx=(tx-w.cx)/w.rx,ndz=(tz-w.cz)/w.rz,nd=Math.hypot(ndx,ndz);
       if(nd>0.82){tx=w.cx+ndx/nd*0.82*w.rx;tz=w.cz+ndz/nd*0.82*w.rz;}
       const dTarget=Math.hypot(tx-a.pos.x,tz-a.pos.z);
-      if(dTarget>2.4){
+      if(dTarget>1.1){
         turnToward(a,Math.atan2(tx-a.pos.x,tz-a.pos.z),0.85,dt);
-        wantSpeed=a.swimSpeed*0.85;
+        wantSpeed=a.swimSpeed*0.72;
       }else{
         // arrived: hover nearby, facing her, barely drifting
         turnToward(a,Math.atan2(player.pos.x-a.pos.x,player.pos.z-a.pos.z),1.1,dt);
@@ -5591,7 +5777,7 @@ function updateAnimal(a,dt,t){
     if(ed>0.94){
       a.pos.x=w.cx+ex/ed*0.94*w.rx;
       a.pos.z=w.cz+ez/ed*0.94*w.rz;
-      if(!nearHer)pickSwimTarget(a);
+      if(!visiting)pickSwimTarget(a);
     }
     a.baseY=w.y;
   }
@@ -5602,6 +5788,7 @@ function updateAnimal(a,dt,t){
     collideWorld(a.pos,0.5,false,a.def.loc);
     if(!isInsideHouse(a.pos)&&a.pos.distanceTo(player.pos)<4){a.mode="wander";a.wait=1;pickWanderTarget(a);refreshCard(true);}
   }
+  applyPersonalSpace(a,dt);
 
   /* ---- cute animation ---- */
   a.group.rotation.y=a.yaw;
@@ -5816,10 +6003,11 @@ function updateAmbience(dt,t){
   const mTarget=w==="snowy"?0xdcebe2:(w==="rainy"?0x2a6147:0x35785a);
   meadowMat.color.lerp(tmpColor2.setHex(mTarget),Math.min(1,dt*1.6));
   waterMat.color.lerp(tmpColor2.setHex(w==="snowy"?0xbfe6f7:0x6fd3f2),Math.min(1,dt*1.6));
-  // weather particles
-  rainPts.material.opacity+=(((w==="rainy")?0.85:0)-rainPts.material.opacity)*Math.min(1,dt*3);
-  snowPts.material.opacity+=(((w==="snowy")?0.95:0)-snowPts.material.opacity)*Math.min(1,dt*3);
-  leafPts.material.opacity+=(((w==="windy")?0.9:0)-leafPts.material.opacity)*Math.min(1,dt*3);
+  // weather particles — never indoors: no snow or rain inside any house
+  const indoors=insideAnyHouse(player.pos)||insideBarn(player.pos);
+  rainPts.material.opacity+=(((w==="rainy"&&!indoors)?0.85:0)-rainPts.material.opacity)*Math.min(1,dt*3);
+  snowPts.material.opacity+=(((w==="snowy"&&!indoors)?0.95:0)-snowPts.material.opacity)*Math.min(1,dt*3);
+  leafPts.material.opacity+=(((w==="windy"&&!indoors)?0.9:0)-leafPts.material.opacity)*Math.min(1,dt*3);
   rainPts.visible=rainPts.material.opacity>0.02;
   snowPts.visible=snowPts.material.opacity>0.02;
   leafPts.visible=leafPts.material.opacity>0.02;
@@ -5909,7 +6097,15 @@ function updatePlayer(dt,t){
     }
     return;
   }
-  if(player.moving){
+  if(riding&&rideAuto&&!player.moving&&state.playing){
+    // 💨 Speed was tapped: the horse runs forward on its own — the
+    // joystick steers (and takes over) whenever she pushes it
+    player.moving=true;
+    const sp=RIDE_SPEEDS[rideSpeedIdx].v;
+    player.pos.x+=Math.sin(player.yaw)*sp*dt;
+    player.pos.z+=Math.cos(player.yaw)*sp*dt;
+    player.walkPhase+=dt*(7+sp*0.45);
+  }else if(player.moving){
     ix/=Math.max(1,mag);iy/=Math.max(1,mag);
     // camera-relative: screen up = away from camera
     const sin=Math.sin(cam.yaw),cos=Math.cos(cam.yaw);
