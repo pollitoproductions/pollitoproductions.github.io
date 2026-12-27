@@ -51,6 +51,8 @@
   #topBtns{display:flex;gap:8px}
   .roundBtn{width:54px;height:54px;border-radius:50%;font-size:25px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 6px 18px rgba(120,80,140,.25);transition:transform .15s}
   .roundBtn:active{transform:scale(.9)}
+  #btnFullscreen{display:flex;align-items:center;justify-content:center}
+  #btnFullscreen svg{width:25px;height:25px;display:block}
   /* ---------- weather: one small cloud under the music/day-night
      buttons, right-aligned with them; choices pop up on tap ---------- */
   #weatherBtn{position:fixed;top:calc(72px + env(safe-area-inset-top,0px));right:10px;width:48px;height:48px;border-radius:50%;font-size:24px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 6px 18px rgba(120,80,140,.25);z-index:21;transition:transform .15s,opacity .3s}
@@ -177,14 +179,16 @@
   }
   .closeBtn{margin-top:18px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(160deg,#ff8fb8,#f75d97);padding:13px 40px;border-radius:999px;box-shadow:0 5px 0 #c93d72;min-height:54px}
   @media (max-width:640px){
-    #heartsBox{min-width:0;width:calc(100vw - 222px);padding:7px 10px 8px}
+    #heartsBox{min-width:0;width:calc(100vw - 253px);padding:7px 9px 8px}
     #heartsBox .next{font-size:11px;line-height:1.25}
-    #heartsBox .big{font-size:14px;white-space:nowrap}
+    #heartsBox .big{font-size:13px;white-space:nowrap}
     #weatherBtn{top:calc(63px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:22px}
     #weatherPop{top:calc(115px + env(safe-area-inset-top,0px));max-width:96vw;flex-wrap:wrap;justify-content:flex-end;border-radius:28px}
     #weatherPop button{padding:8px 10px;font-size:14px}
     #hint{top:calc(118px + env(safe-area-inset-top,0px));font-size:13px;white-space:normal;text-align:center;line-height:1.3}
-    .roundBtn{width:45px;height:45px;font-size:21px}
+    #topBtns{gap:5px}
+    .roundBtn{width:41px;height:41px;font-size:20px}
+    #btnFullscreen svg{width:21px;height:21px}
     #animalCard{width:calc(100vw - 24px);min-width:0;top:calc(160px + env(safe-area-inset-top,0px))}
     #toast{top:calc(300px + env(safe-area-inset-top,0px));font-size:15.5px}
     #lookHint{display:none}
@@ -202,6 +206,9 @@
     .chip{font-size:12px;padding:5px 10px}
     #playBtn{margin-top:12px;font-size:21px;padding:13px 44px;min-height:56px}
     .introFaces{font-size:36px!important}
+  }
+  @media (max-width:400px){
+    #heartsBox .big{white-space:normal;line-height:1.15}
   }
   /* short / landscape screens: one slim row up top, animal clear below */
   @media (max-height:520px){
@@ -233,6 +240,7 @@
     <button class="roundBtn" id="btnAlbum" title="My animal friends" aria-label="My animal friends">📖</button>
     <button class="roundBtn" id="btnDayNight" title="Day or night" aria-label="Day or night">🌙</button>
     <button class="roundBtn" id="btnMusic" title="Music on or off" aria-label="Music on or off">🎵</button>
+    <button class="roundBtn" id="btnFullscreen" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="#e7548c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
 </div>
 
@@ -5336,6 +5344,35 @@ $("btnMusic").addEventListener("click",()=>{
   $("btnMusic").textContent=musicOn?"🎵":"🔇";
   toast(musicOn?"🎵 Music on":"🔇 Music off");
 });
+/* ================= full screen ================= */
+const fsExpandIcon='<svg viewBox="0 0 24 24" fill="none" stroke="#e7548c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const fsShrinkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="#e7548c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+function fsElement(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function syncFullscreenBtn(){
+  const on=!!fsElement(),btn=$("btnFullscreen");
+  btn.innerHTML=on?fsShrinkIcon:fsExpandIcon;
+  btn.title=on?"Exit full screen":"Full screen";
+  btn.setAttribute("aria-label",on?"Exit full screen":"Full screen");
+  if(on)toast("⛶ Full screen! Tap the button again to go back.");
+}
+$("btnFullscreen").addEventListener("click",()=>{
+  initAudio();sfxPop(880);
+  if(fsElement()){
+    const exit=document.exitFullscreen||document.webkitExitFullscreen;
+    if(exit)exit.call(document);
+    return;
+  }
+  const root=document.documentElement;
+  const req=root.requestFullscreen||root.webkitRequestFullscreen;
+  const oops=()=>toast("⛶ Full screen didn't start here — try opening the meadow in your browser!");
+  if(!req){oops();return;}
+  try{
+    const p=req.call(root);
+    if(p&&p.catch)p.catch(oops);
+  }catch(err){oops();}
+});
+document.addEventListener("fullscreenchange",syncFullscreenBtn);
+document.addEventListener("webkitfullscreenchange",syncFullscreenBtn);
 $("playBtn").addEventListener("click",()=>{
   initAudio();
   if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
