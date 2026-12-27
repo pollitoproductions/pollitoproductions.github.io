@@ -68,14 +68,15 @@
   #weatherPop button{border-radius:999px;padding:9px 14px;font-size:15.5px;font-weight:800;background:transparent;color:#8a6d92;transition:all .2s;min-height:44px;white-space:nowrap}
   #weatherPop button.on{background:linear-gradient(135deg,#ffd66e,#ffab7a);color:#fff;box-shadow:0 4px 12px rgba(255,170,90,.5)}
   /* ---------- hint / toast / banner ---------- */
-  #hint{position:fixed;top:calc(72px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:6px 13px;font-weight:900;font-size:13.5px;z-index:19;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
-  #toast{position:fixed;top:calc(196px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-10px);padding:8px 16px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:15.5px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw}
+  #hint{position:fixed;top:calc(72px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:6px 13px;font-weight:900;font-size:13.5px;z-index:19;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s,transform .35s;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  #hint.dismissed{opacity:0;pointer-events:none}
+  #toast{position:fixed;top:calc(196px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-10px);padding:8px 16px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:15.5px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
   body.card-open #hint{opacity:0}
   #weatherPop.open~#hint{opacity:0} /* choices cover the hint line while open */
   @media (max-height:520px){body.card-open #weatherBtn{opacity:0;pointer-events:none}}
-  #toast.show{opacity:1;transform:translate(-50%,0)}
-  #unlockBanner{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%) scale(.6);z-index:40;text-align:center;padding:15px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,238,248,.96));border:4px solid #ffd3e8;box-shadow:0 18px 50px rgba(200,100,170,.4);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.34,1.8,.64,1)}
-  #unlockBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  #toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  #unlockBanner{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%) scale(.6);z-index:40;text-align:center;padding:15px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,238,248,.96));border:4px solid #ffd3e8;box-shadow:0 18px 50px rgba(200,100,170,.4);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.34,1.8,.64,1);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  #unlockBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
   #unlockBanner .star{font-size:30px}
   #unlockBanner h2{font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;margin:2px 0;font-size:23px;color:#e7548c}
   #unlockBanner p{margin:0;font-weight:900;color:#8a6d92;font-size:13.5px}
@@ -1481,11 +1482,11 @@ function floorHeightAt(pos){
     // the boards hold her up the whole way across
     const h=hangouts.find(hh=>hh.loc==="jungle");
     if(h){
-      const l=hangoutLocal(h,pos),SX=h.w/2+5.2,SZ=-1;
+      const l=hangoutLocal(h,pos),SX=h.w/2+11.5,SZ=-1;
       if(player.onLoft||player.floorY>2.2){ // only from upstairs — never float up from underneath!
-        if(l.x>h.w/2-0.6&&l.x<SX-2.1&&Math.abs(l.z-SZ)<1.05)return 4.35; // rope bridge
-        if(Math.hypot(l.x-SX,l.z-SZ)<3.05)return 4.35;                    // lookout platform
-        if(Math.hypot(l.x-(SX+0.4),l.z-(SZ+2.9))<1.25)return 3.35;        // swing seat
+        if(l.x>h.w/2-0.6&&l.x<SX-4.0&&Math.abs(l.z-SZ)<1.15)return 4.35; // the LONG rope bridge
+        if(Math.hypot(l.x-SX,l.z-SZ)<4.75)return 4.35;                    // BIG lookout platform — walk all around it
+        if(Math.hypot(l.x-(SX+0.6),l.z-(SZ+4.9))<1.35)return 3.35;        // swing seat
       }
     }
   }
@@ -1659,7 +1660,7 @@ function makePalm(g,x,z,s,lean,frondCol){
     locCollider("jungle",x,z,0.95*s);
   }
   [[-20,-18,1.25],[-38,4,1.4],[-12,34,1.2],[14,-34,1.35],[38,-22,1.25],[-30,-34,1.15],
-   [2,44,1.3],[46,34,1.2],[-46,-20,1.35],[30,44,1.15],[-44,28,1.2],[52,-4,1.3],
+   [1,57,1.3],[46,34,1.2],[-46,-20,1.35],[30,44,1.15],[-44,28,1.2],[52,-4,1.3],
    // 🌴 lots more trees — now it really feels like a jungle!
    [-52,-34,1.4],[-54,14,1.3],[-36,48,1.35],[-4,54,1.25],[44,48,1.3],[56,30,1.35],
    [58,-18,1.3],[40,-40,1.35],[8,-50,1.3],[-22,-48,1.25],[-48,-44,1.2],[34,58,1.2],
@@ -1677,7 +1678,7 @@ function makePalm(g,x,z,s,lean,frondCol){
   for(let i=0;i<26;i++){
     const a=rand(0,Math.PI*2),r=rand(14,58),x=Math.cos(a)*r,z=Math.sin(a)*r;
     if(inLocWater("jungle",420+x,z,2))continue;
-    if(Math.hypot(x-19,z-39)<12||Math.hypot(x,z-26)<6)continue;
+    if(Math.hypot(x-19,z-39)<12||Math.hypot(x-3,z-48)<8||Math.hypot(x-10,z-44)<6||Math.hypot(x,z-26)<6)continue;
     const b=new THREE.Group();b.position.set(x,0,z);b.scale.setScalar(rand(0.85,1.5));g.add(b);
     ball(0.95,0x1e7a4a,0,0.6,0,1.15,0.78,1,b);
     ball(0.7,0x2f9e5f,0.65,0.48,0.3,1,0.78,1,b);
@@ -1794,6 +1795,7 @@ function makePalm(g,x,z,s,lean,frondCol){
       const x=Math.cos(a)*r,z=Math.sin(a)*r;
       if(inLocWater("jungle",420+x,z,2.5))continue;
       if(Math.hypot(x-19,z-39)<13)continue; // keep the treehouse hut clearing open
+      if(Math.hypot(x-3,z-48)<8||Math.hypot(x-10,z-44)<6)continue; // and the long bridge + big lookout
       if(Math.hypot(x,z-26)<6)continue;     // and the arrival clearing
       return [x,z];
     }
@@ -2100,13 +2102,48 @@ function makePalm(g,x,z,s,lean,frondCol){
   }
   // the ocean — WAY bigger now, walk right in and swim far out!
   ellipseDisc(g,0,-50,97,57,0xe8d9a8,0.04); // wet sand rim
+  /* 🌊 endless ocean: a horizon sheet stretching far past the swim
+     area, fading into the fog where sea meets sky — like a real
+     ocean, it looks like it never ends (the swim area still does,
+     softly, where the reef colours deepen) */
+  (function horizonOcean(){
+    const shape=new THREE.Shape();
+    const shoreA=Math.asin(50/55); // where the swim ellipse meets z=0
+    for(let i=0;i<=40;i++){ // along the far side of the swim ellipse
+      const a=Math.PI-shoreA+(Math.PI+2*shoreA)*(i/40);
+      const x=Math.cos(a)*95,z=-50+Math.sin(a)*55;
+      if(i===0)shape.moveTo(x,-z);else shape.lineTo(x,-z);
+    }
+    shape.lineTo(300,-14); // out past the side of the beach…
+    for(let i=1;i<=28;i++){ // …round the far horizon…
+      const a=(i/28)*Math.PI;
+      shape.lineTo(Math.cos(a)*300,-(-14-Math.sin(a)*255));
+    }
+    shape.lineTo(-300,-14);
+    shape.closePath();
+    const seaGeo=new THREE.ShapeGeometry(shape,4);
+    // colour deepens with distance from the shore, so there's no
+    // visible seam where the swim area ends — just deeper water
+    const posA=seaGeo.attributes.position,cols=[];
+    const cNear=new THREE.Color(0x2ec4d8),cFar=new THREE.Color(0x14779e),cTmp=new THREE.Color();
+    for(let i=0;i<posA.count;i++){
+      const x=posA.getX(i),z=-posA.getY(i);
+      const d=Math.hypot(x/95,(z+50)/55);
+      cTmp.copy(cNear).lerp(cFar,clamp((d-1)/1.5,0,1));
+      cols.push(cTmp.r,cTmp.g,cTmp.b);
+    }
+    seaGeo.setAttribute("color",new THREE.Float32BufferAttribute(cols,3));
+    const sea=new THREE.Mesh(seaGeo,
+      mat(0xffffff,{vertexColors:true,roughness:0.25,emissive:0x0d5a7a,emissiveIntensity:0.22}));
+    sea.rotation.x=-Math.PI/2;sea.position.y=0.055;g.add(sea);
+  })();
   const ocean=ellipseDisc(g,0,-50,95,55,0x2ec4d8,0.11,
     {transparent:true,opacity:0.8,roughness:0.22,emissive:0x1a7fae,emissiveIntensity:0.22});
   ocean.receiveShadow=false;
   ellipseDisc(g,0,-62,72,40,0x1a9ec4,0.09,{transparent:true,opacity:0.55,roughness:0.25});
   ellipseDisc(g,0,-78,48,25,0x14779e,0.085,{transparent:true,opacity:0.45,roughness:0.25}); // deep blue far out
   [1.0,0.9,0.78].forEach((s,i)=>{ // foamy wave rings that breathe
-    const foam=new THREE.Mesh(new THREE.TorusGeometry(1,0.008,6,72),
+    const foam=new THREE.Mesh(new THREE.TorusGeometry(1,0.008,6,72,Math.PI), // shore arc only — no ring round the far side
       mat(0xffffff,{transparent:true,opacity:0.85-i*0.18}));
     foam.rotation.x=Math.PI/2;foam.scale.set(95*s,55*s,1);
     foam.position.set(0,0.17+i*0.012,-50);g.add(foam);
@@ -2219,6 +2256,12 @@ function makePalm(g,x,z,s,lean,frondCol){
 (function buildReef(){
   const g=new THREE.Group();g.position.set(0,0,420);scene.add(g);
   const FLOOR=-8.2; // deeper: diving puts her whole screen underwater
+  /* the reef floor fades sand -> blue-green -> deep blue far past
+     where she can swim, so underwater looks endless too — she
+     softly stops at the edge, but there's no wall or rim to see */
+  ellipseDisc(g,0,-50,320,235,0x14779e,FLOOR-0.08);
+  ellipseDisc(g,0,-50,185,135,0x4a8a9e,FLOOR-0.05);
+  ellipseDisc(g,0,-50,128,82,0xa8b89a,FLOOR-0.02);
   ellipseDisc(g,0,-50,100,60,0xe8d9a8,FLOOR);                      // sandy reef floor, WAY bigger
   ellipseDisc(g,0,-58,74,42,0xdfc898,FLOOR+0.03);
   ellipseDisc(g,-42,-36,34,20,0xf2e3b8,FLOOR+0.05);
@@ -2232,14 +2275,14 @@ function makePalm(g,x,z,s,lean,frondCol){
   const wallMat=new THREE.MeshBasicMaterial({color:0x14779e,side:THREE.BackSide,
     transparent:true,opacity:0,depthWrite:false,fog:true});
   const wall=new THREE.Mesh(new THREE.CylinderGeometry(1,1,10.5,56,1,true),wallMat);
-  wall.scale.set(104,1,64);wall.position.set(0,-3.6,-50);bg.add(wall);
+  wall.scale.set(250,1,180);wall.position.set(0,-3.6,-50);bg.add(wall); // far away, lost in the blue
   // a deep-blue dome all round her, so every corner of the screen is
   // underwater when she dives — no sky or beach peeking in anywhere
   const domeMat=new THREE.MeshBasicMaterial({color:0x14779e,side:THREE.BackSide,
     transparent:true,opacity:0,depthWrite:false,fog:false});
   const dome=new THREE.Mesh(new THREE.SphereGeometry(1,36,22),domeMat);
-  dome.scale.set(135,62,95);dome.position.set(0,-3,-50);dome.renderOrder=-10;bg.add(dome);
-  const surf=ellipseDisc(bg,0,-50,100,60,0x9fe8ff,-0.04,
+  dome.scale.set(260,90,200);dome.position.set(0,-3,-50);dome.renderOrder=-10;bg.add(dome);
+  const surf=ellipseDisc(bg,0,-50,260,190,0x9fe8ff,-0.04,
     {transparent:true,opacity:0,side:THREE.DoubleSide,emissive:0x5ec8e8,emissiveIntensity:0.55,depthWrite:false});
   const rayMats=[];
   for(let i=0;i<10;i++){
@@ -2350,6 +2393,20 @@ function makePalm(g,x,z,s,lean,frondCol){
     .forEach(pt=>anemone(pt[0],pt[1],pt[2],pt[3],rand(1.1,1.5)));
   for(let i=0;i<20;i++){const pt=reefSpot(10);kelp(pt[0],pt[1],rand(0.95,1.5));}
   rockArch(-56,-78,0.6,1.3);rockArch(58,-40,-0.8,1.15);rockArch(-8,-34,0.25,0.95);
+  /* distant reef silhouettes past where she can swim — kelp and
+     rocks fading into the blue, so the reef looks like it goes
+     on forever even though she softly stops at the edge */
+  for(let i=0;i<30;i++){
+    const a=i/30*Math.PI*2+rand(-0.08,0.08);
+    if(Math.sin(a)>0.55)continue; // not through the beach behind her
+    const rr=rand(1.18,1.62),x=Math.cos(a)*95*rr,z=-50+Math.sin(a)*55*rr;
+    const h=rand(3.2,7.5);
+    const sil=new THREE.Mesh(new THREE.ConeGeometry(rand(0.9,1.9),h,7),
+      mat(i%3?0x1e6a7a:0x2a7a6a,{roughness:0.9}));
+    sil.position.set(x,FLOOR+h/2-0.3,z);sil.rotation.z=rand(-0.14,0.14);g.add(sil);
+    ball(rand(1.2,2.4),0x2a6a82,x+rand(-2,2),FLOOR+0.4,z+rand(-2,2),1,0.55,0.9,g);
+    if(i%4===0)ball(rand(0.7,1.2),0x7a6a9e,x,FLOOR+h*0.55,z,1,0.8,1,g); // far-off coral glow
+  }
   for(let i=0;i<38;i++){ // pebbles, shells and starfish on the reef floor
     const pt=reefSpot(3);
     if(i%4===0){
@@ -3039,31 +3096,46 @@ function buildHangout(cfg){
     registerCutaway(cutBuilding,canopyPieces,{mode:"roof"}); // lifts away inside, like the roof
     const trunkW=g.localToWorld(V3(TX,0,TZ));
     colliders.push({x:trunkW.x,z:trunkW.z,r:2.1});
-    /* second tree on the east side: lookout platform, rope bridge, swing */
-    const SX=HW+5.2,SZ=-1;
-    sidePieces.push(cyl(0.95,1.35,15,0x6b4a35,SX,7.5,SZ,g,12));
+    /* second tree on the east side, farther away now: a LONG rope
+       bridge to a BIG lookout platform she can walk all around, + swing */
+    const SX=HW+11.5,SZ=-1;
+    sidePieces.push(cyl(1.15,1.6,16,0x6b4a35,SX,8,SZ,g,12));
     for(let i=0;i<5;i++){
       const a=i/5*Math.PI*2;
       const root=cyl(0.16,0.32,2.6,0x6b4a35,SX+Math.cos(a)*1.3,0.4,SZ+Math.sin(a)*1.3,g,8);
       root.rotation.z=Math.cos(a)*1.15;root.rotation.x=-Math.sin(a)*1.15;
       sidePieces.push(root);
     }
-    [[SX,14.6,SZ,3.1],[SX-2.2,13.7,SZ+1.4,2.3],[SX+2,13.9,SZ-1.2,2.4]].forEach((c,i)=>{
+    [[SX,15.2,SZ,4.2],[SX-3,14.2,SZ+1.8,3.0],[SX+2.8,14.4,SZ-1.6,3.1],[SX+0.5,16.4,SZ+2.6,2.7]].forEach((c,i)=>{
       const blob=ball(c[3],greens[(i+1)%4],c[0],c[1],c[2],1,0.75,1,g);
       blob.castShadow=true;sidePieces.push(blob);
     });
-    const plat=cyl(2.9,3.1,0.28,0xb98a5a,SX,4.55,SZ,g,20); // lookout platform
+    const plat=cyl(4.6,4.85,0.3,0xb98a5a,SX,4.55,SZ,g,26); // BIG lookout platform
     plat.castShadow=true;sidePieces.push(plat);
-    for(let i=0;i<9;i++){ // platform rope rail
-      const a=i/9*Math.PI*2;
-      if(Math.cos(a)<-0.75)continue; // gap where the bridge lands
-      sidePieces.push(cyl(0.07,0.09,1.0,0x8a5a3b,SX+Math.cos(a)*2.75,5.2,SZ+Math.sin(a)*2.75,g,7));
+    const platRing=new THREE.Mesh(new THREE.TorusGeometry(3.6,0.07,6,36),mat(0x8a5a3b));
+    platRing.rotation.x=Math.PI/2;platRing.position.set(SX,4.72,SZ);sidePieces.push(platRing); // plank ring
+    for(let i=0;i<6;i++){ // chunky support posts under the platform edge
+      const a=i/6*Math.PI*2+0.3;
+      sidePieces.push(cyl(0.17,0.23,4.4,0x6b4a35,SX+Math.cos(a)*3.9,2.2,SZ+Math.sin(a)*3.9,g,8));
+    }
+    for(let i=0;i<14;i++){ // platform rope rail
+      const a=i/14*Math.PI*2;
+      if(Math.cos(a)<-0.82)continue; // gap where the bridge lands
+      if(Math.sin(a)>0.86&&Math.cos(a)>-0.2)continue; // gap where the swing hangs
+      sidePieces.push(cyl(0.07,0.09,1.0,0x8a5a3b,SX+Math.cos(a)*4.4,5.2,SZ+Math.sin(a)*4.4,g,7));
+      sidePieces.push(ball(0.11,0xffd66e,SX+Math.cos(a)*4.4,5.74,SZ+Math.sin(a)*4.4,1,1,1,g));
     }
     /* 🛋️ the little treehouse lookout gets cozy: a squishy couch,
        cushions, a rug, and a snack table with bananas, mango
        and cupcakes — a proper hang-out spot by the swing */
-    const lookRug=cyl(1.55,1.55,0.07,0xffb7d5,SX+0.55,4.73,SZ-0.35,g,22);sidePieces.push(lookRug);
-    const lookCouch=new THREE.Group();lookCouch.position.set(SX+0.75,4.69,SZ-1.95);g.add(lookCouch);
+    const lookRug=cyl(2.35,2.35,0.07,0xffb7d5,SX+0.7,4.73,SZ-0.4,g,26);sidePieces.push(lookRug);
+    sidePieces.push(cyl(1.55,1.55,0.09,0xfff0f7,SX+0.7,4.74,SZ-0.4,g,24));
+    // floor cushions on the rug + a beanbag in the sunny corner
+    sidePieces.push(ball(0.52,0xffd66e,SX-0.5,4.95,SZ+0.9,1.15,0.5,1.15,g));
+    sidePieces.push(ball(0.48,0x7ed8c9,SX+1.9,4.93,SZ+0.7,1.15,0.5,1.15,g));
+    sidePieces.push(ball(0.85,0xc9aef2,SX+3.1,5.1,SZ-2.3,1,0.68,1,g));
+    sidePieces.push(ball(0.62,0xffffff,SX+3.1,5.42,SZ-2.5,1,0.5,0.85,g));
+    const lookCouch=new THREE.Group();lookCouch.position.set(SX+0.9,4.69,SZ-3.1);g.add(lookCouch);
     box(2.35,0.52,1.0,0x63cf9a,0,0.42,0,lookCouch);
     box(2.35,0.95,0.34,0x63cf9a,0,0.95,-0.42,lookCouch);
     [-1.08,1.08].forEach(off=>box(0.38,0.78,1.0,0x4cb97f,off,0.66,0,lookCouch));
@@ -3071,7 +3143,7 @@ function buildHangout(cfg){
     ball(0.27,0xffd66e,0,0.82,0.14,1,0.85,0.5,lookCouch);
     ball(0.2,0xff8fb8,-0.95,0.86,0.12,1,0.8,0.5,lookCouch);
     sidePieces.push(lookCouch);
-    const snack=new THREE.Group();snack.position.set(SX+1.85,4.69,SZ+0.75);g.add(snack);
+    const snack=new THREE.Group();snack.position.set(SX+2.9,4.69,SZ+0.9);g.add(snack);
     cyl(0.72,0.72,0.13,0xffffff,0,0.78,0,snack,18);          // snack table
     cyl(0.09,0.12,0.75,0x8a5a3b,0,0.38,0,snack,9);
     cyl(0.5,0.38,0.42,0xc99a68,-0.15,1.05,-0.1,snack,14);    // snack basket
@@ -3091,22 +3163,27 @@ function buildHangout(cfg){
     for(let i=0;i<6;i++){
       const ft=i/5;
       sidePieces.push(ball(0.17,[0xff8fb8,0xffd66e,0x7ed8c9,0xc9aef2][i%4],
-        SX+0.2+ft*1.7,7.15-Math.sin(ft*Math.PI)*0.45,SZ-1.7+ft*0.5,1,1.25,0.35,g));
+        SX-0.1+ft*2.3,7.3-Math.sin(ft*Math.PI)*0.45,SZ-2.9+ft*0.6,1,1.25,0.35,g));
     }
-    for(let i=0;i<6;i++){ // rope bridge planks from the house to the platform
-      const t=i/5,bx=lerp(HW+0.2,SX-2.6,t);
-      const plank=box(0.62,0.14,1.7,0xc99a68,bx,4.62-Math.sin(t*Math.PI)*0.35,SZ,g);
-      plank.rotation.z=Math.cos(t*Math.PI)*0.16;sidePieces.push(plank);
+    for(let i=0;i<13;i++){ // LONG rope bridge planks, house door to platform
+      const t=i/12,bx=lerp(HW+0.2,SX-4.3,t);
+      const plank=box(0.58,0.14,1.9,0xc99a68,bx,4.66-Math.sin(t*Math.PI)*0.5,SZ,g);
+      plank.rotation.z=Math.cos(t*Math.PI)*0.2;sidePieces.push(plank);
     }
-    [-0.8,0.8].forEach(off=>{ // bridge ropes
-      const rope=cyl(0.045,0.045,SX-HW-2.2,0xfff3d6,(HW+SX-2.4)/2,5.55,SZ+off,g,6);
-      rope.rotation.z=Math.PI/2;sidePieces.push(rope);
-      for(let i=0;i<5;i++)sidePieces.push(cyl(0.035,0.035,0.85,0xfff3d6,
-        lerp(HW+0.4,SX-2.8,i/4),5.12,SZ+off,g,5));
+    [-0.92,0.92].forEach(off=>{ // bridge ropes, sagging gently in the middle
+      for(let i=0;i<8;i++){
+        const t0=i/8,t1=(i+1)/8;
+        const x0=lerp(HW+0.1,SX-4.2,t0),x1=lerp(HW+0.1,SX-4.2,t1);
+        const y0=5.62-Math.sin(t0*Math.PI)*0.42,y1=5.62-Math.sin(t1*Math.PI)*0.42;
+        const seg=cyl(0.045,0.045,Math.hypot(x1-x0,y1-y0),0xfff3d6,(x0+x1)/2,(y0+y1)/2,SZ+off,g,6);
+        seg.rotation.z=Math.PI/2-Math.atan2(y1-y0,x1-x0);sidePieces.push(seg);
+      }
+      for(let i=0;i<9;i++){const t=i/8;sidePieces.push(cyl(0.035,0.035,0.9,0xfff3d6,
+        lerp(HW+0.3,SX-4.4,t),5.18-Math.sin(t*Math.PI)*0.48,SZ+off,g,5));}
     });
     // swing hanging from a branch by the platform
-    const swing=new THREE.Group();swing.position.set(SX+0.4,7.6,SZ+2.9);g.add(swing);
-    const swingBranch=cyl(0.2,0.32,4.6,0x6b4a35,SX-0.6,7.9,SZ+1.6,g,9);
+    const swing=new THREE.Group();swing.position.set(SX+0.6,7.6,SZ+4.9);g.add(swing);
+    const swingBranch=cyl(0.2,0.32,5.8,0x6b4a35,SX-0.5,7.9,SZ+2.8,g,9);
     swingBranch.rotation.x=1.05;sidePieces.push(swingBranch);
     [-0.55,0.55].forEach(off=>cyl(0.035,0.035,4.4,0xfff3d6,off,-2.2,0,swing,5));
     box(1.7,0.16,0.62,0xc99a68,0,-4.45,0,swing);
@@ -3114,7 +3191,7 @@ function buildHangout(cfg){
     sidePieces.push(swing);
     swayThings.push({obj:swing,phase:0.8,amt:0.09,base:0});
     treeSwing={group:swing,house:g,ry:cfg.ry,
-      standLocal:[SX-1.7,SZ+1.75]}; // hop off back onto the platform
+      standLocal:[SX-2.4,SZ+2.6]}; // hop off back onto the platform
     /* 🚪 the second-floor door itself: hinged, with a round window,
        a heart and a golden knob — tap the button by it to open
        and close it, then walk the bridge to the swing */
@@ -3137,7 +3214,7 @@ function buildHangout(cfg){
     const sideW=g.localToWorld(V3(SX,0,SZ));
     colliders.push({x:sideW.x,z:sideW.z,r:1.45});              // trunk at ground level
     colliders.push({x:sideW.x,z:sideW.z,r:0.95,floorY:4.3});  // slimmer up on the platform
-    [[SX+0.75,SZ-1.95,0.95],[SX+1.85,SZ+0.75,0.6]].forEach(cc=>{ // couch + snack table
+    [[SX+0.9,SZ-3.1,0.95],[SX+2.9,SZ+0.9,0.6],[SX+3.1,SZ-2.3,0.7]].forEach(cc=>{ // couch + snack table + beanbag
       const wpos=g.localToWorld(V3(cc[0],0,cc[1]));
       colliders.push({x:wpos.x,z:wpos.z,r:cc[2],floorY:4.3});
     });
@@ -3442,19 +3519,19 @@ function buildHangout(cfg){
       [HW,-2.1,HW,0.1,0,1],          // under the door: downstairs stays shut
       [HW,-2.1,HW,0.1,1,0,1],        // the door itself (loft only, opens!)
       [-HW,HD,-1.35,HD],[1.35,HD,HW,HD],
-      [HW,-1.95,HW+2.8,-1.95,1,0,0,1],[HW,-0.05,HW+2.8,-0.05,1,0,0,1]] // bridge side ropes
+      [HW,-2.05,HW+7.5,-2.05,1,0,0,1],[HW,0.05,HW+7.5,0.05,1,0,0,1]] // long bridge side ropes
     :[[-HW,-HD,HW,-HD],[-HW,-HD,-HW,HD],[HW,-HD,HW,HD],
       [-HW,HD,-1.35,HD],[1.35,HD,HW,HD]];
   if(cfg.style==="jungle"){
     // lookout platform rope rail as short chords, with gaps where
     // the bridge lands (west) and where the swing hangs (south)
-    const SX2=HW+5.2,SZ2=-1;
-    for(let i=0;i<10;i++){
-      const a1=i/10*Math.PI*2,a2=(i+1)/10*Math.PI*2,am=(a1+a2)/2;
-      if(Math.cos(am)<-0.72)continue;                    // bridge gap
-      if(Math.sin(am)>0.78&&Math.cos(am)>-0.2)continue;  // swing gap
-      segs.push([SX2+Math.cos(a1)*2.85,SZ2+Math.sin(a1)*2.85,
-                 SX2+Math.cos(a2)*2.85,SZ2+Math.sin(a2)*2.85,1,0,0,1]);
+    const SX2=HW+11.5,SZ2=-1;
+    for(let i=0;i<14;i++){
+      const a1=i/14*Math.PI*2,a2=(i+1)/14*Math.PI*2,am=(a1+a2)/2;
+      if(Math.cos(am)<-0.8)continue;                     // bridge gap
+      if(Math.sin(am)>0.82&&Math.cos(am)>-0.2)continue;  // swing gap
+      segs.push([SX2+Math.cos(a1)*4.5,SZ2+Math.sin(a1)*4.5,
+                 SX2+Math.cos(a2)*4.5,SZ2+Math.sin(a2)*4.5,1,0,0,1]);
     }
   }
   if(cfg.twoFloor){
@@ -3527,9 +3604,9 @@ function buildHangout(cfg){
     hspot(HW-0.6,-1,floorH,"🚪","Open the treehouse door","",null,0,()=>toggleTreehouseDoor(),3.6);
     houseSpots[houseSpots.length-1].treeDoorSpot=true;
     // 🛋️🍌 lookout couch + snacks, and the swing itself
-    hspot(HW+5.95,-2.6,floorH,"🛋️","Relax on the lookout couch","🛋️ Squishy couch in the little treehouse, leaves rustling overhead…");
-    hspot(HW+7.05,-0.25,floorH,"🍌","Eat treehouse snacks","🍌 Bananas, mango and cupcakes in the treehouse — yummy!","🧁",2);
-    hspot(HW+5.6,1.9,floorH,"🌿","Sit on the swing","",null,0,()=>sitOnTreeSwing(),3.4);
+    hspot(HW+12.4,-2.7,floorH,"🛋️","Relax on the lookout couch","🛋️ Squishy couch in the little treehouse, leaves rustling overhead…");
+    hspot(HW+14.4,-0.1,floorH,"🍌","Eat treehouse snacks","🍌 Bananas, mango and cupcakes in the treehouse — yummy!","🧁",2);
+    hspot(HW+12.1,2.4,floorH,"🌿","Sit on the swing","",null,0,()=>sitOnTreeSwing(),3.4);
   }
   if(cfg.style==="farm")hspot(-3.1,3.9,0,"🍎","Eat a farm apple","🍎 Crunch! A shiny farm apple.","🍎",1);
   if(cfg.style==="beach")hspot(0,-HD+1.6,floorH,"🌅","Look out at the sea","🌅 The ocean sparkles from up here.");
@@ -5400,8 +5477,8 @@ const DEFS=[
  /* 🤿 the coral reef: dive underwater to find these little friends */
  {id:"mandarina",name:"Mandarina",species:"Mandarinfish",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.92,cfg:{body:0x2a6ae8,fin:0xff8a3c,pattern:"mandarin"},swim:{x:-38,z:-52,rx:34,rz:20,y:-4.8},food:"✨",foodName:"sparkly plankton",pitch:1400,unlock:0,tag:"#ffab4a",under:true,swimSpeed:0.8},
  {id:"reina",name:"Reina",species:"Moorish Idol",emoji:"🐠",kind:"reeffish",loc:"beach",scale:0.98,cfg:{body:0xffffff,fin:0xffd66e,pattern:"idol"},swim:{x:34,z:-58,rx:36,rz:21,y:-4.6},food:"✨",foodName:"sparkly plankton",pitch:1340,unlock:0,tag:"#ffd66e",under:true,swimSpeed:0.85},
- {id:"caballito",name:"Caballito",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.95,cfg:{body:0xffd66e,ring:0xffab4a,fin:0xffb7d5},swim:{x:-58,z:-36,rx:24,rz:14,y:-6.1},food:"✨",foodName:"tiny sparkly shrimp",pitch:1440,unlock:0,tag:"#ffd66e",under:true,swimSpeed:0.42},
- {id:"sirena",name:"Sirena",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.88,cfg:{body:0xff9ec6,ring:0xc9aef2,fin:0x9ad8f2},swim:{x:58,z:-38,rx:24,rz:14,y:-6.15},food:"✨",foodName:"tiny sparkly shrimp",pitch:1500,unlock:0,tag:"#ff9ec6",under:true,swimSpeed:0.42},
+ {id:"caballito",name:"Caballito",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.55,cfg:{body:0xffd66e,ring:0xffab4a,fin:0xffb7d5},swim:{x:-58,z:-36,rx:24,rz:14,y:-6.1},food:"✨",foodName:"tiny sparkly shrimp",pitch:1440,unlock:0,tag:"#ffd66e",under:true,swimSpeed:0.42},
+ {id:"sirena",name:"Sirena",species:"Seahorse",emoji:"🪸",kind:"seahorse",loc:"beach",scale:0.5,cfg:{body:0xff9ec6,ring:0xc9aef2,fin:0x9ad8f2},swim:{x:58,z:-38,rx:24,rz:14,y:-6.15},food:"✨",foodName:"tiny sparkly shrimp",pitch:1500,unlock:0,tag:"#ff9ec6",under:true,swimSpeed:0.42},
  {id:"erizo",name:"Erizo",species:"Sea Urchin",emoji:"🦔",kind:"urchin",loc:"beach",scale:0.95,cfg:{body:0x6a4a9e,spine:0x4a3480},swim:{x:-24,z:-76,rx:34,rz:18,y:-7.55},food:"🥬",foodName:"a seaweed snack",pitch:1160,unlock:0,tag:"#c9aef2",under:true,swimSpeed:0.14},
  {id:"puas",name:"Púas",species:"Sea Urchin",emoji:"🦔",kind:"urchin",loc:"beach",scale:0.85,cfg:{body:0xe85a7a,spine:0xb83a5a},swim:{x:52,z:-80,rx:32,rz:18,y:-7.55},food:"🥬",foodName:"a seaweed snack",pitch:1220,unlock:0,tag:"#ff8fa8",under:true,swimSpeed:0.14},
  {id:"payaso",name:"Payaso",species:"Clownfish",emoji:"🐠",kind:"clownfish",loc:"beach",scale:0.92,cfg:{body:0xff8a3c},swim:{x:44,z:-34,rx:26,rz:15,y:-5.2},food:"✨",foodName:"sparkly fish flakes",pitch:1420,unlock:0,tag:"#ffab4a",under:true,swimSpeed:0.8},
@@ -5825,10 +5902,48 @@ function refreshIntroButtons(){
   $("playBtn").innerHTML=hasSave?"▶️ &nbsp;Continue!":"▶️ &nbsp;Play!";
   $("newGameBtn").style.display=hasSave?"inline-block":"none";
 }
-let toastTimer=null,bannerQueue=[],bannerBusy=false;
+let toastTimer=null,bannerQueue=[],bannerBusy=false,bannerTimer=null;
+/* 👉 swipe right on any little message pill (the hint, a toast, the
+   quest banner) and it slides away and disappears */
+function makeSwipeDismiss(el,baseTransform,onDismiss){
+  let startX=null,dx=0;
+  el.addEventListener("pointerdown",e=>{startX=e.clientX;dx=0;
+    try{el.setPointerCapture(e.pointerId);}catch(err){}});
+  el.addEventListener("pointermove",e=>{
+    if(startX===null)return;
+    dx=Math.max(0,e.clientX-startX);
+    el.style.transition="none";
+    el.style.transform=baseTransform+" translateX("+dx+"px)";
+    el.style.opacity=String(Math.max(0.15,1-dx/240));
+  });
+  function end(){
+    if(startX===null)return;
+    const was=dx;startX=null;dx=0;
+    el.style.transition="";
+    if(was>60){ // swiped right: slide it away for good
+      el.style.transition="transform .34s ease-in,opacity .34s ease-in";
+      el.style.transform=baseTransform+" translateX(112vw)";
+      el.style.opacity="0";
+      setTimeout(()=>{el.style.transition="";onDismiss();},350);
+    }else{el.style.transform="";el.style.opacity="";} // snap back
+  }
+  el.addEventListener("pointerup",end);
+  el.addEventListener("pointercancel",end);
+}
+let hintDismissedText="";
+makeSwipeDismiss($("hint"),"translateX(-50%)",()=>{
+  hintDismissedText=hintText;$("hint").classList.add("dismissed");});
+makeSwipeDismiss($("toast"),"translate(-50%,0)",()=>{
+  clearTimeout(toastTimer);const t=$("toast");
+  t.classList.remove("show");t.style.transform="";t.style.opacity="";});
+makeSwipeDismiss($("unlockBanner"),"translate(-50%,-50%) scale(1)",()=>{
+  clearTimeout(bannerTimer);const b=$("unlockBanner");
+  b.classList.remove("show");b.style.transform="";b.style.opacity="";
+  setTimeout(nextBanner,420);});
 const state={day:1,dayTarget:1,weather:"sunny",playing:false};
 function toast(msg,ms){
-  const t=$("toast");t.textContent=msg;t.classList.add("show");
+  const t=$("toast");t.style.transform="";t.style.opacity="";t.style.transition="";
+  t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>t.classList.remove("show"),ms||2600);
 }
@@ -5866,9 +5981,10 @@ function nextBanner(){
   bannerBusy=true;
   $("unlockTitle").textContent=b.title;
   $("unlockSub").textContent=b.sub;
-  $("unlockBanner").classList.add("show");
-  setTimeout(()=>{
-    $("unlockBanner").classList.remove("show");
+  const bn=$("unlockBanner");bn.style.transform="";bn.style.opacity="";bn.style.transition="";
+  bn.classList.add("show");
+  bannerTimer=setTimeout(()=>{
+    bn.classList.remove("show");
     setTimeout(nextBanner,420);
   },3400);
 }
@@ -6192,15 +6308,17 @@ function buildAlbum(){
     grid.appendChild(cell);
   });
 }
+let albumHadNew=false;
 function openAlbum(){initAudio();buildAlbum();const al=$("album");al.style.display="flex";
-  requestAnimationFrame(()=>requestAnimationFrame(()=>al.classList.remove("hidden")));}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>al.classList.remove("hidden")));
+  // the ! disappears as soon as she opens the book — her new
+  // friend stays highlighted at the top while she looks
+  if(unseenNew.size>0){
+    albumHadNew=true;unseenNew.clear();updateAlbumBadge();saveGame();
+  }}
 function closeAlbum(){const al=$("album");al.classList.add("hidden");
   setTimeout(()=>{al.style.display="none";},430);
-  // she's opened the book and seen her new friend(s) — the ! can go now
-  if(unseenNew.size>0){
-    unseenNew.clear();updateAlbumBadge();saveGame();
-    setTimeout(buildAlbum,460);
-  }}
+  if(albumHadNew){albumHadNew=false;setTimeout(buildAlbum,460);}}
 function askNewGame(){
   const ov=$("confirmOverlay");ov.style.display="flex";
   requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.remove("hidden")));
@@ -6658,7 +6776,7 @@ function updateUnderwater(dt,t){
     scene.background.lerp(tmpColor,uwBlend*0.97);
     scene.fog.color.copy(scene.background);
     scene.fog.near=lerp(scene.fog.near,9,uwBlend);
-    scene.fog.far=lerp(scene.fog.far,68,uwBlend);
+    scene.fog.far=lerp(scene.fog.far,86,uwBlend);
     hemi.intensity+=uwBlend*0.22;
     sun.intensity*=1-uwBlend*0.35;
   }
@@ -7491,7 +7609,7 @@ function updateAmbience(dt,t){
   });
   beachFoam.forEach(f=>{
     const s=f.base*(1+Math.sin(t*0.9+f.phase)*0.012);
-    f.mesh.scale.set(60*s,35*s,1);
+    f.mesh.scale.set(95*s,55*s,1);
   });
   farmSpinners.forEach(sp=>{sp.rotation.z+=dt*(w==="windy"?1.6:0.65);});
   barnDoors.forEach(d=>{ // barn doors stand open, swaying in the breeze
@@ -7941,7 +8059,7 @@ function updateNearestAndHint(){
       :h.emoji+" "+h.name+" — eat in the kitchen 🍽️, tap ⭐ Quests, stairs go up!";
   }
   else if(currentLoc==="jungle"&&player.floorY>2&&!isInsideHangout(player.pos))
-    hint="🌴 The little treehouse lookout! Couch, snacks and a swing — the 🚪 door leads back across the bridge";
+    hint="🌴 The big treehouse lookout! Walk all around — couch, snacks, cushions and a swing. The long bridge leads back to the 🚪 door";
   else if(hangouts.some(h=>h.loc===currentLoc&&Math.hypot(player.pos.x-h.cx,player.pos.z-h.cz)<26))
     hint=hangouts.find(h=>h.loc===currentLoc).emoji+" That's your "+
       hangouts.find(h=>h.loc===currentLoc).name+" — walk right in and hang out!";
@@ -7973,7 +8091,9 @@ function updateNearestAndHint(){
   else if(currentLoc==="forest"&&inPond(player.pos.x,player.pos.z,4.5))hint="💦 The pond! Diamante the Gin Rin koi ✨ sparkles here, with Mariposa the butterfly koi 🎏 — walk in and swim!";
   else if(currentLoc==="forest"&&Math.hypot(player.pos.x-HOUSE_POS.x,player.pos.z-HOUSE_POS.z)<19)hint="🏠 The cozy house — walk right in, your bedroom is inside!";
   else hint=locOf(currentLoc).emoji+" "+locOf(currentLoc).name+" — walk to an animal to say hello!";
-  if(hint!==hintText){hintText=hint;$("hint").textContent=hint;}
+  if(hint!==hintText){hintText=hint;const hEl=$("hint");hEl.textContent=hint;
+    if(hint!==hintDismissedText){hEl.classList.remove("dismissed");
+      hEl.style.transform="";hEl.style.opacity="";}}
   updateBedButton();
 }
 
