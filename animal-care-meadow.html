@@ -33,15 +33,19 @@
   #topBtns{display:flex;gap:8px}
   .roundBtn{width:54px;height:54px;border-radius:50%;font-size:25px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 6px 18px rgba(120,80,140,.25);transition:transform .15s}
   .roundBtn:active{transform:scale(.9)}
-  /* ---------- weather ---------- */
-  #weatherBar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;z-index:20;transition:opacity .3s}
-  #weatherBar button{border-radius:999px;padding:9px 15px;font-size:16px;font-weight:800;background:transparent;color:#8a6d92;transition:all .2s;min-height:44px}
-  #weatherBar button.on{background:linear-gradient(135deg,#ffd66e,#ffab7a);color:#fff;box-shadow:0 4px 12px rgba(255,170,90,.5)}
+  /* ---------- weather: one small cloud, choices pop up on tap ---------- */
+  #weatherBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;font-size:24px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 6px 18px rgba(120,80,140,.25);z-index:21;transition:transform .15s,opacity .3s}
+  #weatherBtn:active{transform:translateX(-50%) scale(.9)}
+  #weatherPop{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:none;gap:4px;padding:5px;z-index:21}
+  #weatherPop.open{display:flex;animation:weatherPopIn .25s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes weatherPopIn{from{opacity:0;transform:translate(-50%,-8px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  #weatherPop button{border-radius:999px;padding:9px 14px;font-size:15.5px;font-weight:800;background:transparent;color:#8a6d92;transition:all .2s;min-height:44px;white-space:nowrap}
+  #weatherPop button.on{background:linear-gradient(135deg,#ffd66e,#ffab7a);color:#fff;box-shadow:0 4px 12px rgba(255,170,90,.5)}
   /* ---------- hint / toast / banner ---------- */
   #hint{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:8px 18px;font-weight:900;font-size:15px;z-index:19;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
   #toast{position:fixed;top:calc(264px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-10px);padding:11px 22px;font-family:ui-rounded,"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:18px;z-index:30;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:normal;width:max-content;text-align:center;max-width:94vw}
   body.card-open #hint{opacity:0}
-  @media (max-height:520px){body.card-open #weatherBar{opacity:0;pointer-events:none}}
+  @media (max-height:520px){body.card-open #weatherBtn{opacity:0;pointer-events:none}}
   #toast.show{opacity:1;transform:translate(-50%,0)}
   #unlockBanner{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%) scale(.6);z-index:40;text-align:center;padding:26px 38px;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,238,248,.96));border:4px solid #ffd3e8;box-shadow:0 18px 50px rgba(200,100,170,.4);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.34,1.8,.64,1)}
   #unlockBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -75,10 +79,24 @@
   #joyBase{position:fixed;left:18px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.32);border:3px solid rgba(255,255,255,.75);z-index:22;touch-action:none;box-shadow:0 8px 24px rgba(90,70,130,.25)}
   #joyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffc7dd);border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 6px 16px rgba(180,90,140,.4);font-size:24px;display:flex;align-items:center;justify-content:center;pointer-events:none}
   #lookHint{position:fixed;right:16px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:9px 15px;font-size:13px;font-weight:900;color:#8a6d92;z-index:18;text-align:center;line-height:1.35}
-  #outfitBtn,#bedBtn{position:fixed;right:16px;z-index:23;padding:13px 20px;border-radius:999px;font-size:17px;font-weight:800;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.16),0 12px 26px rgba(140,80,150,.35);min-height:56px;transition:transform .12s}
+  #outfitBtn,#bedBtn,#actBtn,#questBtn,#jumpBtn,#speedBtn,#diveBtn{position:fixed;right:16px;z-index:23;padding:13px 20px;border-radius:999px;font-size:17px;font-weight:800;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.16),0 12px 26px rgba(140,80,150,.35);min-height:56px;transition:transform .12s}
   #outfitBtn{bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#c3a6f5,#9b7ed9)}
   #bedBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ff9ec6,#f75d97);display:none}
-  #outfitBtn:active,#bedBtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+  #actBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ffb86b,#ff8a5c);display:none}
+  #questBtn{bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#ffd66e,#ffab4a);display:none}
+  #jumpBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#7ed491,#3fae6a);display:none;font-size:19px;padding:15px 24px}
+  #speedBtn{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#6fd3f2,#4a90d9);display:none;font-size:19px;padding:15px 24px}
+  #diveBtn{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(160deg,#2ec4d8,#2a7fae);display:none;font-size:19px;padding:15px 24px}
+  #outfitBtn:active,#bedBtn:active,#actBtn:active,#questBtn:active,#jumpBtn:active,#speedBtn:active,#diveBtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+  /* ---------- side-quest screen ---------- */
+  #questOverlay{display:none;z-index:57}
+  .questRow{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #f6e3f2;border-radius:22px;padding:12px 16px;margin-top:10px;text-align:left}
+  .questRow.done{border-color:#a9e8bc;background:#f2fff6}
+  .questRow .qEmoji{font-size:34px;line-height:1}
+  .questRow .qMain{flex:1}
+  .questRow .qName{font-weight:800;font-size:17px;color:#6b4a75;line-height:1.2}
+  .questRow .qSub{font-weight:900;font-size:13px;color:#b08bb8;margin-top:2px}
+  .questRow .qProg{font-weight:900;font-size:15px;color:#e7548c;white-space:nowrap}
   /* ---------- wardrobe ---------- */
   #wardrobe{display:none;z-index:56;background:rgba(90,60,120,.14);justify-content:flex-end;align-items:center}
   #wardrobe .panel{max-width:356px;text-align:left;padding:20px 22px}
@@ -142,8 +160,9 @@
     #heartsBox{min-width:0;width:calc(100vw - 222px);padding:7px 10px 8px}
     #heartsBox .next{font-size:11px;line-height:1.25}
     #heartsBox .big{font-size:14px;white-space:nowrap}
-    #weatherBar{top:calc(96px + env(safe-area-inset-top,0px))}
-    #weatherBar button{padding:8px 9px;font-size:13.5px;white-space:nowrap}
+    #weatherBtn{top:calc(88px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:22px}
+    #weatherPop{top:calc(138px + env(safe-area-inset-top,0px));max-width:96vw;flex-wrap:wrap;justify-content:center;border-radius:28px}
+    #weatherPop button{padding:8px 10px;font-size:14px}
     #hint{top:calc(162px + env(safe-area-inset-top,0px));font-size:13px;white-space:normal;text-align:center;line-height:1.3}
     .roundBtn{width:45px;height:45px;font-size:21px}
     #animalCard{width:calc(100vw - 24px);min-width:0;top:calc(160px + env(safe-area-inset-top,0px))}
@@ -153,7 +172,8 @@
     #wardrobe .panel{max-width:100%;max-height:78dvh;padding:14px 16px 16px}
     #wardrobe h1{font-size:25px}
     #outfitBtn{padding:12px 17px;font-size:16px}
-    #bedBtn{padding:12px 17px;font-size:16px}
+    #bedBtn,#actBtn,#questBtn{padding:12px 17px;font-size:16px}
+    #jumpBtn,#speedBtn,#diveBtn{padding:14px 21px;font-size:18px}
     #joyBase{width:112px;height:112px}
     .panel{padding:16px 18px 18px;border-radius:28px}
     .panel p{font-size:14.5px;margin:8px 0;line-height:1.38}
@@ -196,7 +216,8 @@
   </div>
 </div>
 
-<div id="weatherBar" class="pill">
+<button id="weatherBtn" title="Weather" aria-label="Weather">☁️</button>
+<div id="weatherPop" class="pill">
   <button data-w="sunny" class="on">☀️ Sunny</button>
   <button data-w="rainy">🌧️ Rainy</button>
   <button data-w="windy">🍃 Windy</button>
@@ -221,6 +242,11 @@
 
 <div id="joyBase"><div id="joyKnob">🐾</div></div>
 <button id="bedBtn">🛏️ Sit on my bed</button>
+<button id="actBtn">🍽️ Eat</button>
+<button id="questBtn">⭐ Quests</button>
+<button id="jumpBtn">⬆️ Jump!</button>
+<button id="speedBtn">💨 Trot</button>
+<button id="diveBtn">🤿 Dive!</button>
 <button id="outfitBtn">👕 Outfit</button>
 <div id="lookHint" class="pill">👀 Drag to look around<br>⌨️ WASD / arrows to walk</div>
 
@@ -264,14 +290,14 @@
     <div class="introFaces" style="font-size:52px;line-height:1.15">🐰🐹🐮🦉</div>
     <h1>Animal Care<br><span class="g">Meadow</span> <span class="b">🌈</span></h1>
     <p>Pet and feed your friends, tuck them in, and splash with the baby koi. <b>Tap yourself</b> to change clothes — sweater, hoodie, shirt, shorts, jeans, pants — and put a <b>bow in your hair</b>, on or off! 🎀</p>
-    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 Jungle</b> (pink river dolphin!), <b>❄️ Arctic</b> (narwhal!), <b>🏖️ Beach</b> (sea otters &amp; jellyfish!), and the brand-new <b>🚜 Farm</b> — chickens, cows, cute chicks (<b>pollitos</b> 🐣) and <b>horses you can ride</b>! 🐴 Every place has a <b>house to hang out in</b> and its own music 🎵</p>
+    <p>Tap the <b>🗺️ map</b> to travel: <b>🌴 Jungle</b>, <b>❄️ Arctic</b>, <b>🏖️ Beach</b> and the <b>🚜 Farm</b> — ride horses in the <b>arena</b> 🏇, barn doors stay open 🌾, and every place has a <b>two-floor house</b> with a kitchen and a <b>⭐ quest screen</b>!</p>
     <p>Care earns <b style="color:#e7548c">Care Hearts 💗</b> to unlock new friends… maybe even <b>Clover, the legendary pink cow</b>! ✨</p>
     <div class="chips">
       <span class="chip">🕹️ Joystick / WASD — walk &amp; swim</span>
       <span class="chip">👆 Tap yourself — dress up 🎀</span>
       <span class="chip">🗺️ Map — travel the world</span>
-      <span class="chip">🏠 A house in every place</span>
-      <span class="chip">🐴 Ride the farm horses!</span>
+      <span class="chip">🏠 Two-floor houses + ⭐ side quests</span>
+      <span class="chip">🐴 Ride, jump &amp; gallop in the arena!</span>
       <span class="chip">🐣 Pollitos on the farm</span>
       <span class="chip">🛏️ Sit &amp; lay on your bed</span>
     </div>
@@ -325,6 +351,16 @@
       </button>
     </div>
     <button class="closeBtn" id="mapClose">Stay here 🌿</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="questOverlay">
+  <div class="panel">
+    <div style="font-size:44px;line-height:1.15">⭐</div>
+    <h1 id="questTitle" style="font-size:32px">Side Quests</h1>
+    <p id="questSub">Finish a quest to earn Care Hearts 💗 and unlock new animal friends!</p>
+    <div id="questList"></div>
+    <button class="closeBtn" id="questClose">Back to exploring 🌿</button>
   </div>
 </div>
 
@@ -410,10 +446,10 @@ const LOCATIONS={
     arrive:"❄️ Welcome to the Arctic! Nora the narwhal swims in the ice hole, Nieve the arctic wolf and Copito the reindeer are here — and a cozy cabin to warm up in!",
     skyDay:0xcfe6f2,skyRain:0x8aa8bc,skyWind:0xaac8dc,skySnow:0xdcecf4,skyNight:0x1c2a4a,fogNear:48,fogFar:132},
   beach:{id:"beach",name:"The Beach",emoji:"🏖️",origin:[0,420],spawn:[0,439],camYaw:0,
-    arrive:"🏖️ Welcome to the Beach! Sea otters, jellyfish, sea stars and stingrays are here — plus ten sea turtles! 🐢 And check out your two-floor bungalow!",
+    arrive:"🏖️ Welcome to the Beach! Sea otters, jellyfish and ten sea turtles! 🐢 Collect shells 🐚, dive 🤿, and check the ⭐ quests in your bungalow!",
     skyDay:0x8fd8f2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x1e2c52,fogNear:58,fogFar:165},
   farm:{id:"farm",name:"The Farm",emoji:"🚜",origin:[0,-420],spawn:[0,-394],camYaw:0.35,
-    arrive:"🚜 Welcome to the Farm! Chickens, cows and cute little pollitos live here — and you can RIDE the horses! 🐴 Walk up to a horse and tap Ride!",
+    arrive:"🚜 Welcome to the Farm! Ride the horses in the arena 🏇 (⬆️ Jump, 💨 Speed!), the barn doors stand open 🌾, and there are pollitos 🐣!",
     skyDay:0xa8ddf2,skyRain:0x6a94ac,skyWind:0x84c4de,skySnow:0xc4e2ee,skyNight:0x232348,fogNear:56,fogFar:150}
 };
 let currentLoc="forest";
@@ -440,6 +476,12 @@ function animalInWater(a){return !!(a.swimArea&&inLocWater(a.def.loc,a.pos.x,a.p
 function shoreSandY(a){return 0.24*(a.def.scale||1);} // shell rests on the sand, not in it
 const colliders=[]; // {x,z,r}
 const hangouts=[]; // enterable hang-out houses in jungle / arctic / beach
+let barnRef=null;              // the farm barn (doors open, animals wander in & out)
+const barnDoors=[];            // hinged barn doors, swaying gently
+const arenaJumps=[];           // farm riding-arena jumps {x,z,name,id}
+const houseSpots=[];           // cozy things to do in houses (eat, relax, read…)
+const questScreens=[];         // the little ⭐ quest screen in every house
+const pickables=[];            // quest tulips & shells to collect
 /* ---- dollhouse cutaway ----
    No milky transparent walls: while she's inside a building, only the
    walls standing between the camera and her fade fully away (with their
@@ -822,12 +864,17 @@ const runner=houseRug(0,4.7,1.5,0xa8ddf7);runner.scale.set(1,1.7,1);
 // outer walls (front has a real door gap x in [-1.35,1.35])
 // each wall is a cutaway piece: it vanishes only while it stands
 // between the camera and her, so she is never behind a see-through wall
-registerCutaway(forestBuilding,hbox(18,4.6,0.4,wallMat,0,2.6,-6.5),{planes:[["z",-6.5]]});               // back
-registerCutaway(forestBuilding,hbox(0.4,4.6,13,wallMat,-9,2.6,0),{planes:[["x",-9]]});                 // left
-registerCutaway(forestBuilding,hbox(0.4,4.6,13,wallMat,9,2.6,0),{planes:[["x",9]]});                   // right
-registerCutaway(forestBuilding,hbox(7.65,4.6,0.4,wallMat,-5.175,2.6,6.5),{planes:[["z",6.5]]});         // front left
-registerCutaway(forestBuilding,hbox(7.65,4.6,0.4,wallMat,5.175,2.6,6.5),{planes:[["z",6.5]]});          // front right
-registerCutaway(forestBuilding,hbox(2.7,1.2,0.4,wallMat,0,4.3,6.5),{planes:[["z",6.5]]});               // lintel over door
+registerCutaway(forestBuilding,hbox(18,8.8,0.4,wallMat,0,4.7,-6.5),{planes:[["z",-6.5]]});               // back
+registerCutaway(forestBuilding,hbox(0.4,8.8,13,wallMat,-9,4.7,0),{planes:[["x",-9]]});                 // left
+registerCutaway(forestBuilding,hbox(0.4,8.8,13,wallMat,9,4.7,0),{planes:[["x",9]]});                   // right
+registerCutaway(forestBuilding,hbox(7.65,8.8,0.4,wallMat,-5.175,4.7,6.5),{planes:[["z",6.5]]});         // front left
+registerCutaway(forestBuilding,hbox(7.65,8.8,0.4,wallMat,5.175,4.7,6.5),{planes:[["z",6.5]]});          // front right
+registerCutaway(forestBuilding,hbox(2.7,5.4,0.4,wallMat,0,6.4,6.5),{planes:[["z",6.5]]});               // wall above the door
+// band between the two floors, all the way round
+registerCutaway(forestBuilding,hbox(18.5,0.42,0.55,trimMat,0,4.95,6.5),{planes:[["z",6.5]]});
+registerCutaway(forestBuilding,hbox(18.5,0.42,0.55,trimMat,0,4.95,-6.5),{planes:[["z",-6.5]]});
+registerCutaway(forestBuilding,hbox(0.55,0.42,13.5,trimMat,-9,4.95,0),{planes:[["x",-9]]});
+registerCutaway(forestBuilding,hbox(0.55,0.42,13.5,trimMat,9,4.95,0),{planes:[["x",9]]});
 // partition walls making her separate bedroom (doorway x in [-5.7,-3.7] at z=1)
 registerCutaway(forestBuilding,hbox(0.35,4.6,7.5,partitionMat,-3.2,2.6,-2.75),{planes:[["x",-3.2]]});    // bedroom east wall, z -6.5..1
 registerCutaway(forestBuilding,hbox(3.3,4.6,0.35,partitionMat,-7.35,2.6,1),{planes:[["z",1]]});       // bedroom south wall, x -9..-5.7
@@ -835,7 +882,7 @@ registerCutaway(forestBuilding,hbox(0.5,4.6,0.35,partitionMat,-3.45,2.6,1),{plan
 registerCutaway(forestBuilding,hbox(2.0,1.15,0.35,partitionMat,-4.7,4.32,1),{planes:[["z",1]]});      // lintel over bedroom door
 // corner trims + door frames (go with whichever of their walls goes)
 [[-9,-6.5],[9,-6.5],[-9,6.5],[9,6.5]].forEach(p=>
-  registerCutaway(forestBuilding,hbox(0.55,4.8,0.55,trimMat,p[0],2.6,p[1]),{planes:[["x",p[0]],["z",p[1]]]}));
+  registerCutaway(forestBuilding,hbox(0.55,9.0,0.55,trimMat,p[0],4.7,p[1]),{planes:[["x",p[0]],["z",p[1]]]}));
 registerCutaway(forestBuilding,[
   hbox(0.34,3.6,0.55,trimMat,-1.5,2.1,6.5),hbox(0.34,3.6,0.55,trimMat,1.5,2.1,6.5),
   hbox(3.4,0.4,0.55,trimMat,0,3.85,6.5)],{planes:[["z",6.5]]});
@@ -860,15 +907,15 @@ registerCutaway(forestBuilding,[
 hbox(3.2,0.1,1.7,mat(0xffb7d5),0,0.36,7.6);
 // roof (pyramid) + chimney + weather vane heart
 const roof=new THREE.Mesh(new THREE.ConeGeometry(13.6,5.2,4),roofMat);
-roof.position.y=7.5;roof.rotation.y=Math.PI/4;roof.scale.set(1,1,0.75);
+roof.position.y=11.7;roof.rotation.y=Math.PI/4;roof.scale.set(1,1,0.75);
 roof.castShadow=true;house.add(roof);
 // the whole roof lifts off while she's inside — no see-through ceiling
 registerCutaway(forestBuilding,[roof,
-  hbox(19.2,0.42,14.2,trimMat,0,4.95,0),
-  hbox(1.1,3.0,1.1,mat(0xe8a0a0),7.4,8.0,4.4), // chimney
-  hbox(1.4,0.35,1.4,trimMat,7.4,9.6,4.4),
-  ball(0.42,0xff6b9d,0,10.75,0,1,1,0.55,house),
-  cyl(0.06,0.06,0.9,0xffffff,0,10.2,0,house,8)],{mode:"roof"});
+  hbox(19.2,0.42,14.2,trimMat,0,9.15,0),
+  hbox(1.1,3.0,1.1,mat(0xe8a0a0),7.4,12.2,4.4), // chimney
+  hbox(1.4,0.35,1.4,trimMat,7.4,13.8,4.4),
+  ball(0.42,0xff6b9d,0,14.95,0,1,1,0.55,house),
+  cyl(0.06,0.06,0.9,0xffffff,0,14.4,0,house,8)],{mode:"roof"});
 // windows (glow at night)
 const windowMat=mat(0xbfeaff,{emissive:0xffd98a,emissiveIntensity:0.12});
 windowMat.userData.cutWindow=true;
@@ -887,6 +934,10 @@ registerCutaway(forestBuilding,[makeWindow(-5.8,2.9,6.55,0),makeWindow(5.8,2.9,6
 registerCutaway(forestBuilding,[makeWindow(-9.05,2.9,-3.8,-Math.PI/2),makeWindow(-9.05,2.9,3.8,-Math.PI/2)],{planes:[["x",-9]]});
 registerCutaway(forestBuilding,[makeWindow(9.05,2.9,-3.8,Math.PI/2),makeWindow(9.05,2.9,1.2,Math.PI/2)],{planes:[["x",9]]});
 registerCutaway(forestBuilding,[makeWindow(-6.2,2.9,-6.55,Math.PI),makeWindow(2.8,2.9,-6.55,Math.PI),makeWindow(7,2.9,-6.55,Math.PI)],{planes:[["z",-6.5]]});
+registerCutaway(forestBuilding,[makeWindow(-5.8,7.1,6.55,0),makeWindow(0,7.2,6.55,0),makeWindow(5.8,7.1,6.55,0)],{planes:[["z",6.5]]});
+registerCutaway(forestBuilding,[makeWindow(-9.05,7.1,-3.8,-Math.PI/2),makeWindow(-9.05,7.1,3.8,-Math.PI/2)],{planes:[["x",-9]]});
+registerCutaway(forestBuilding,[makeWindow(9.05,7.1,-3.8,Math.PI/2),makeWindow(9.05,7.1,1.2,Math.PI/2)],{planes:[["x",9]]});
+registerCutaway(forestBuilding,[makeWindow(-6.2,7.1,-6.55,Math.PI),makeWindow(2.8,7.1,-6.55,Math.PI)],{planes:[["z",-6.5]]});
 // bushes by the door and walls
 makeBushLocal(-4.8,7.7,1.0);makeBushLocal(4.8,7.7,1.0);
 makeBushLocal(-9.9,3,0.9);makeBushLocal(9.9,3,0.9);makeBushLocal(-9.9,-4,0.9);makeBushLocal(9.9,-4,0.9);
@@ -909,7 +960,7 @@ function makeBed(x,z,ry,i){
   beds.push({local:V3(x,0.95,z),ry:ry,takenBy:null});
 }
 makeBed(-1.3,-5.0,0,0);makeBed(1.5,-5.0,0,1);makeBed(4.3,-5.0,0,2);makeBed(7.1,-5.0,0,3);
-makeBed(7.55,-0.6,-Math.PI/2,4);makeBed(7.55,2.3,-Math.PI/2,5);
+makeBed(-2.3,0.6,-Math.PI/2,4);makeBed(-2.3,3.4,-Math.PI/2,5);
 /* ---- HER bedroom: big bed to sit & lay on, dresser, vanity, books ---- */
 const herBed={local:V3(-7.35,1.09,-4.55)}; // mattress top
 let bedBlanket=null,dresserGroup=null,herBedGroup=null;
@@ -1059,6 +1110,111 @@ cyl(0.11,0.11,0.9,0x8a5a3b,0,0.42,0.42,fireGroup,8).rotation.z=Math.PI/2;
     registerCutaway(forestBuilding,g,{planes:[p[5]]});
   });
 })();
+/* ---- upstairs lounge + stairs + kitchen + quest screen (two floors!) ---- */
+(function forestUpstairs(){
+  const FH=4.3; // loft floor height
+  // loft slab over the back half (bedroom + animal beds underneath).
+  // Downstairs with the camera up high it lifts away so she is never
+  // hidden under it; upstairs it stays under her feet.
+  const loftOverhead=b=>player.floorY<FH-0.5&&camera.position.y>FH+0.3&&b.playerLocal.z<-1;
+  const slab=hbox(16,0.3,5.5,mat(0xd9a86c),-1,FH+0.15,-3.75); // x -9..7, z -6.5..-1
+  const lounge=new THREE.Group();house.add(lounge);
+  function lrug(x,z,r,col,y){
+    const m=new THREE.Mesh(new THREE.CircleGeometry(r,26),mat(col));
+    m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;lounge.add(m);return m;
+  }
+  lrug(-1,-3.8,3.1,0xc9b8f7,FH+0.32);lrug(-1,-3.8,2.1,0xfff0f7,FH+0.34);
+  // beanbags + a little reading table + books
+  [[-4.6,-3.4,0xffb7d5],[-2.2,-4.9,0xa8ddf7],[1.8,-3.2,0xa9e8bc]].forEach(b=>{
+    ball(1.05,b[2],b[0],FH+0.62,b[1],1,0.62,1,lounge);
+    ball(0.8,0xffffff,b[0],FH+0.92,b[1]-0.25,1,0.5,0.85,lounge);
+  });
+  cyl(0.85,0.85,0.13,0xffffff,-3.4,FH+0.95,-4.2,lounge,18);
+  cyl(0.1,0.13,0.9,0xc99a68,-3.4,FH+0.5,-4.2,lounge,9);
+  box(0.62,0.14,0.46,0xff8fa8,-3.55,FH+1.08,-4.2,lounge,0.4); // an open book, nearly
+  box(0.56,0.12,0.42,0x7ec8f7,-3.2,FH+1.1,-4.05,lounge,-0.3);
+  ball(0.22,0xffd66e,-3.4,FH+1.24,-4.35,1,0.8,1,lounge);      // warm cocoa
+  // bookshelf + plant + telescope by the back windows
+  const shelf=new THREE.Group();shelf.position.set(4.6,FH+0.3,-6.0);lounge.add(shelf);
+  box(2.6,2.9,0.42,0xc99a68,0,1.45,-0.1,shelf);
+  const cols=[0xff8fa8,0x7ec8f7,0xffd66e,0x8fe3a0,0xc3a6f5,0xffb86b];
+  for(let r=0;r<3;r++)for(let i=0;i<7;i++)
+    box(0.25,0.64,0.3,cols[(r*7+i)%6],-0.95+i*0.32,0.62+r*0.88,0.08,shelf);
+  const plant=new THREE.Group();plant.position.set(-8.1,FH+0.3,-5.7);lounge.add(plant);
+  cyl(0.46,0.34,0.7,0xe88a6a,0,0.36,0,plant,12);
+  for(let k=0;k<5;k++){const a=k/5*Math.PI*2;
+    const leaf=ball(0.58,0x35b06a,Math.cos(a)*0.42,1.15,Math.sin(a)*0.42,1.3,0.35,0.6,plant);
+    leaf.rotation.y=-a;leaf.rotation.z=Math.cos(a)*0.45;}
+  const scope=new THREE.Group();scope.position.set(6.1,FH+0.3,-5.3);scope.rotation.y=0.5;lounge.add(scope);
+  const tube=cyl(0.17,0.23,1.7,0xc3a6f5,0,1.55,0,scope,12);tube.rotation.x=-0.7;
+  [[-0.4,0.3],[0.4,0.3],[0,-0.45]].forEach(p=>{
+    const leg=cyl(0.05,0.05,1.35,0x8a6d92,p[0]*0.6,0.62,p[1]*0.6,scope,7);
+    leg.rotation.z=p[0]*0.5;leg.rotation.x=-p[1]*0.5;});
+  ball(0.2,0xffe27a,0,2.25,-0.62,1,1,1,scope); // star it is looking at
+  // string lights across the lounge
+  const lights=[];
+  for(let i=0;i<=14;i++){const t=i/14;
+    const bulb=ball(0.13,cols[i%6],lerp(-8.2,6.2,t),8.35-Math.sin(t*Math.PI)*0.55,-6.15,1,1,1,lounge);
+    bulb.material=mat(cols[i%6],{emissive:cols[i%6],emissiveIntensity:0.55});lights.push(bulb);}
+  registerCutaway(forestBuilding,lights,{planes:[["z",-6.5]]});
+  registerCutaway(forestBuilding,[slab,lounge],{condition:loftOverhead});
+  // stairs up the east wall, front to back + handrail + loft railing
+  const stairs=[];
+  for(let i=0;i<10;i++){const t=i/9;
+    stairs.push(hbox(1.9,0.24,0.78,mat(i%2?0xd9a86c:0xc99a68),8,0.55+t*(FH-0.4),4.6-t*5.2));}
+  const rail=cyl(0.07,0.07,6.4,0xffffff,6.95,2.9,1.9,house,8);rail.rotation.x=0.72;stairs.push(rail);
+  registerCutaway(forestBuilding,stairs,{condition:b=>
+    player.floorY<0.5&&b.camLocal.x>7&&b.playerLocal.x<7});
+  const railing=[];
+  for(let i=0;i<17;i++)
+    railing.push(cyl(0.05,0.05,0.95,0xffffff,-8.5+i*0.94,FH+0.78,-1,house,6));
+  railing.push(hbox(15.6,0.13,0.13,mat(0xffffff),-1,FH+1.28,-1));
+  registerCutaway(forestBuilding,railing,{planes:[["z",-1]]});
+  /* ---- kitchen along the west wall (eat here!) ---- */
+  const kit=new THREE.Group();kit.position.set(-8.15,0.3,4.4);house.add(kit);
+  box(1.25,1.35,4.4,0xffffff,0,0.68,0,kit);
+  box(1.4,0.14,4.55,0xffb7d5,0,1.42,0,kit);
+  box(0.95,0.1,1.1,0x5b4360,0,1.52,-1.2,kit);                 // stove top
+  [[-0.22,-1.45],[0.22,-1.45],[-0.22,-0.95],[0.22,-0.95]].forEach(p=>
+    cyl(0.17,0.17,0.05,0x3a2a3f,p[0],1.58,p[1],kit,12));
+  cyl(0.34,0.38,0.42,0x7ec8f7,0,1.78,-1.2,kit,14);            // pot of soup
+  ball(0.3,0xffd66e,0,2.02,-1.2,1,0.45,1,kit);
+  box(0.85,0.14,1.0,0xbfeaff,0,1.5,0.55,kit);                 // sink
+  const tap=cyl(0.05,0.05,0.62,0xa8bccf,-0.38,1.85,0.55,kit,8);
+  ball(0.36,0xff8fa8,0,1.68,1.65,1,0.8,1,kit);                // fruit bowl
+  ball(0.18,0xffab4a,-0.14,1.92,1.55,1,1,1,kit);
+  ball(0.18,0xe83a4a,0.16,1.92,1.78,1,1,1,kit);
+  ball(0.17,0xffd66e,0,2.02,1.65,1,1,1,kit);
+  const fridge=new THREE.Group();fridge.position.set(-8.25,0.3,1.55);house.add(fridge);
+  box(1.25,3.1,1.25,0xd9ecff,0,1.55,0,fridge);
+  box(1.3,0.12,1.3,0xffffff,0,2.25,0,fridge);
+  ball(0.09,0xff6b9d,0.66,1.9,0.3,0.55,1,1,fridge);           // heart magnet
+  ball(0.16,0xffd66e,0.66,2.65,-0.25,0.5,1,1,fridge);
+  /* ---- the little ⭐ quest screen by the front wall ---- */
+  const screen=new THREE.Group();screen.position.set(3.7,2.95,6.22);screen.rotation.y=Math.PI;house.add(screen);
+  box(2.3,1.65,0.16,0x5b4360,0,0,0,screen);
+  const glow=new THREE.Mesh(new THREE.BoxGeometry(2.02,1.38,0.1),
+    mat(0x2a4a6b,{emissive:0x3a7ab8,emissiveIntensity:0.75}));
+  glow.position.z=0.06;screen.add(glow);
+  ball(0.3,0xffd66e,0,0.18,0.16,1,1,0.4,screen);              // big star
+  ball(0.16,0xffe27a,-0.62,-0.32,0.16,1,1,0.4,screen);
+  ball(0.16,0xffe27a,0.62,-0.32,0.16,1,1,0.4,screen);
+  box(1.3,0.16,0.08,0xffffff,0,-0.52,0.14,screen);
+  registerCutaway(forestBuilding,screen,{planes:[["z",6.5]]});
+  questScreens.push({group:screen,loc:"forest"});
+  /* ---- cozy things to do here ---- */
+  house.updateMatrixWorld(true);
+  function spot(lx,lz,floorY,emoji,label,msg,food,hearts){
+    const w=house.localToWorld(V3(lx,0,lz));
+    houseSpots.push({loc:"forest",x:w.x,z:w.z,r:3.1,floorY:floorY||0,emoji:emoji,
+      label:label,msg:msg,food:food||null,hearts:hearts||1,last:0});
+  }
+  spot(-6.9,4.4,0,"🍽️","Eat in the kitchen","🥞 Warm pancakes with berries — so yummy!", "🥞",2);
+  spot(5.0,5.15,0,"🛋️","Relax on the couch","🛋️ Comfy couch, crackly fire… pure cozy.");
+  spot(7.2,5.15,0,"🔥","Warm up by the fire","🔥 Toasty warm by the fireplace.");
+  spot(-3.4,-4.2,FH,"📖","Read upstairs","📖 A quiet story in the upstairs lounge…");
+  spot(6.1,-5.0,FH,"🔭","Look through the telescope","🔭 You can see a sparkly star!");
+})();
 /* ---- wisteria: hanging purple clusters on trees, forest edge & house ---- */
 (function houseWisteria(){
   house.updateMatrixWorld(true);
@@ -1095,13 +1251,15 @@ function houseLocalToWorld(x,y,z){return house.localToWorld(V3(x,y,z));}
 function worldToHouseLocal(p){return house.worldToLocal(p.clone());}
 const wallSegs=[[-9,-6.5,9,-6.5],[-9,-6.5,-9,6.5],[9,-6.5,9,6.5],
   [-9,6.5,-1.35,6.5],[1.35,6.5,9,6.5],
-  [-3.2,-6.5,-3.2,1],[-9,1,-5.7,1],[-3.7,1,-3.2,1]].map(s=>{
+  [-3.2,-6.5,-3.2,1],[-9,1,-5.7,1],[-3.7,1,-3.2,1],
+  [-9,-1,7,-1,1],[7,-1,7,4.2,1]].map(s=>{ // last two: loft railing + stair side (upstairs only)
   const a=houseLocalToWorld(s[0],0,s[1]),b=houseLocalToWorld(s[2],0,s[3]);
-  return {ax:a.x,az:a.z,bx:b.x,bz:b.z};
+  return {ax:a.x,az:a.z,bx:b.x,bz:b.z,loftOnly:!!s[4]};
 });
-[[-1.3,-5,1.05],[1.5,-5,1.05],[4.3,-5,1.05],[7.1,-5,1.05],[7.55,-0.6,1.05],[7.55,2.3,1.05],
+[[-1.3,-5,1.05],[1.5,-5,1.05],[4.3,-5,1.05],[7.1,-5,1.05],
  [-7.35,-4.55,1.3],[-3.85,-5.25,0.95],[-7.7,0.32,0.8],[-8.55,-0.9,0.75],[-5.72,-5.95,0.4],
- [-6.1,4.35,1.1],[-7.25,1.5,0.95],[5.75,5.15,1.35],[8.55,5.15,1.1],[4.15,3.35,0.4]
+ [-6.1,4.35,1.1],[-7.25,1.5,0.95],[5.75,5.15,1.35],[8.55,5.15,1.1],[4.15,3.35,0.4],
+ [-2.3,0.6,1.05],[-2.3,3.4,1.05],[-8.15,4.4,1.25],[-8.25,1.55,0.85]
 ].forEach(c=>{
   const w=houseLocalToWorld(c[0],0,c[1]);
   colliders.push({x:w.x,z:w.z,r:c[2]});
@@ -1136,13 +1294,16 @@ function collideWorld(pos,r,isPlayer,locId){
     const dx=pos.x-c.x,dz=pos.z-c.z,d=Math.hypot(dx,dz),min=c.r+r;
     if(d<min&&d>0.001){pos.x=c.x+dx/d*min;pos.z=c.z+dz/d*min;}
   }
+  const upstairs=isPlayer&&player.floorY>2; // loft railings only guard the top floor
   if(loc==="forest"&&Math.hypot(pos.x-HOUSE_POS.x,pos.z-HOUSE_POS.z)<16)
-    for(const s of wallSegs)pushOutOfSegment(pos,s,r+0.22);
+    for(const s of wallSegs){if(s.loftOnly&&!upstairs)continue;pushOutOfSegment(pos,s,r+0.22);}
   for(const h of hangouts){ // hang-out house walls (jungle hut / arctic cabin / beach bungalow / farmhouse)
     if(h.loc!==loc)continue;
     if(Math.hypot(pos.x-h.cx,pos.z-h.cz)<24)
-      for(const s of h.wallSegs)pushOutOfSegment(pos,s,r+0.22);
+      for(const s of h.wallSegs){if(s.loftOnly&&!upstairs)continue;pushOutOfSegment(pos,s,r+0.22);}
   }
+  if(loc==="farm"&&barnRef&&Math.hypot(pos.x-barnRef.cx,pos.z-barnRef.cz)<20)
+    for(const s of barnRef.wallSegs)pushOutOfSegment(pos,s,r+0.22); // barn walls; the doorway stays open
   if(isPlayer&&riding){ // horses stay outside — no riding through the front door!
     const houses=hangouts.filter(h=>h.loc===loc)
       .map(h=>({x:h.cx,z:h.cz,r:Math.max(h.w,h.d)*0.8}));
@@ -1181,22 +1342,31 @@ function isInsideHangout(pos){
   return null;
 }
 function insideAnyHouse(pos){return isInsideHouse(pos)||!!isInsideHangout(pos);}
-/* The beach bungalow is two floors: stairs up the east wall to a loft.
-   Floor height is a pure function of where she stands in the bungalow —
-   the partition + stair-side wall mean the loft can only be reached
-   by climbing the stairs, and the same wall segments guard both floors. */
 function floorHeightAt(pos){
+  if(currentLoc==="forest"){ // the cozy house loft, over the bedroom & animal beds
+    if(Math.hypot(pos.x-HOUSE_POS.x,pos.z-HOUSE_POS.z)>15)return 0;
+    const l=worldToHouseLocal(pos);
+    if(Math.abs(l.x)>9.2||l.z<-6.7||l.z>6.7)return 0;
+    if(l.x>=7)return clamp((4.6-l.z)/5.2,0,1)*4.3; // stairs up the east wall
+    if(player.onLoft&&l.z<-1)return 4.3;            // upstairs lounge
+    return 0;
+  }
   for(const h of hangouts){
     if(h.loc!==currentLoc||!h.twoFloor)continue;
     const l=hangoutLocal(h,pos);
     if(Math.abs(l.x)>h.w/2+0.2||l.z<-h.d/2-0.2||l.z>h.d/2+0.2)continue;
     if(l.x>=h.w/2-2){ // stair strip: ramp from the front up to the loft
-      return clamp((5-l.z)/6,0,1)*h.floorH;
+      return clamp((h.stairBotZ-l.z)/(h.stairBotZ-h.stairTopZ),0,1)*h.floorH;
     }
-    if(l.z<-1)return h.floorH; // the loft (bed up here!)
+    if(player.onLoft&&l.z<-1)return h.floorH; // the loft (bed up here!)
     return 0;
   }
   return 0;
+}
+function insideBarn(pos){
+  if(!barnRef||currentLoc!=="farm")return false;
+  const l=barnRef.group.worldToLocal(pos.clone());
+  return Math.abs(l.x)<6.7&&Math.abs(l.z)<4.7;
 }
 
 /* ================= travel locations: jungle, arctic, beach ================= */
@@ -1808,25 +1978,85 @@ function makePalm(g,x,z,s,lean,frondCol){
   // chicken run around the coop
   fenceRun(-42,6,-14,6);fenceRun(-42,6,-42,30);fenceRun(-14,6,-14,30);
   fenceRun(-42,30,-32,30);fenceRun(-22,30,-14,30);
-  // red barn with white X doors + silo
+  // red barn — the big doors stand OPEN so animals can walk in and out
+  // freely (not the farmhouse — the barn!). Hollow inside: hay floor,
+  // cozy stalls, hay bales and a trough. Dollhouse cutaway inside.
   const barn=new THREE.Group();barn.position.set(30,0,-29);barn.rotation.y=-0.45;g.add(barn);
-  box(14,7,10,0xc94f4f,0,3.5,0,barn);
+  const barnBuilding={group:barn,isActive:()=>insideBarn(player.pos)};
+  const barnRed=mat(0xc94f4f),barnTrim=mat(0xffffff);
+  function bb(w,h,d,m,x,y,z){
+    const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+    b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;barn.add(b);return b;
+  }
+  bb(14.4,0.3,10.4,mat(0xe8d3a8),0,0.15,0); // straw floor
+  registerCutaway(barnBuilding,bb(14,7,0.4,barnRed,0,3.5,-5),{planes:[["z",-5]]});        // back
+  registerCutaway(barnBuilding,bb(0.4,7,10,barnRed,-7,3.5,0),{planes:[["x",-7]]});         // left
+  registerCutaway(barnBuilding,bb(0.4,7,10,barnRed,7,3.5,0),{planes:[["x",7]]});           // right
+  registerCutaway(barnBuilding,[
+    bb(4.2,7,0.4,barnRed,-4.9,3.5,5),bb(4.2,7,0.4,barnRed,4.9,3.5,5),
+    bb(5.6,1.8,0.4,barnRed,0,6.1,5)],{planes:[["z",5]]});  // front with a wide open doorway
+  [[-7,-5],[7,-5],[-7,5],[7,5]].forEach(pp=>
+    registerCutaway(barnBuilding,bb(0.55,7.2,0.55,barnTrim,pp[0],3.6,pp[1]),
+      {planes:[["x",pp[0]],["z",pp[1]]]}));
+  registerCutaway(barnBuilding,[
+    bb(0.4,5.4,0.6,barnTrim,-2.95,2.7,5),bb(0.4,5.4,0.6,barnTrim,2.95,2.7,5),
+    bb(6.3,0.45,0.6,barnTrim,0,5.35,5)],{planes:[["z",5]]}); // doorway frame
+  // the two big doors, swung wide open on their hinges, swaying gently
+  [-1,1].forEach(side=>{
+    const hinge=new THREE.Group();hinge.position.set(2.8*side,0,5.1);barn.add(hinge);
+    const panel=new THREE.Group();panel.position.x=-1.4*side;hinge.add(panel);
+    box(2.8,5.2,0.18,0xb8433f,0,2.6,0,panel);
+    box(2.8,0.34,0.24,0xffffff,0,5.0,0.05,panel);
+    box(2.8,0.34,0.24,0xffffff,0,0.35,0.05,panel);
+    [0.82,-0.82].forEach(rz=>{
+      const cross=box(0.36,5.6,0.2,0xffffff,0,2.6,0.08,panel);cross.rotation.z=rz;
+    });
+    ball(0.14,0xffd66e,-1.15*side,2.6,0.22,1,1,1,panel); // handle
+    hinge.rotation.y=side*2.05; // wide open, flat against the front wall
+    barnDoors.push({hinge:hinge,base:side*2.05,phase:side*1.7});
+    registerCutaway(barnBuilding,hinge,{planes:[["z",5]]});
+  });
   const barnRoof=new THREE.Mesh(new THREE.ConeGeometry(10.4,4.6,4),mat(0x8a5a44));
   barnRoof.position.y=9.3;barnRoof.rotation.y=Math.PI/4;barnRoof.scale.set(1,1,0.74);
   barnRoof.castShadow=true;barn.add(barnRoof);
-  box(14.6,0.5,10.6,0xffffff,0,7.05,0,barn);
-  box(5.6,5.8,0.3,0xffffff,0,2.9,5.05,barn);
-  box(4.9,5.1,0.34,0xb8433f,0,2.75,5.08,barn);
-  [0.82,-0.82].forEach(rz=>{
-    const cross=box(0.42,6.2,0.2,0xffffff,0,2.75,5.3,barn);cross.rotation.z=rz;
+  registerCutaway(barnBuilding,[barnRoof,bb(14.6,0.5,10.6,barnTrim,0,7.05,0),
+    ball(0.55,0xffd66e,0,12.1,0,1,0.8,1,barn)],{mode:"roof"}); // sunny ball on top
+  registerCutaway(barnBuilding,[
+    bb(2.2,2.2,0.3,barnTrim,0,6.1,5.05),bb(1.7,1.7,0.34,mat(0xffe9a8),0,6.1,5.08),
+    bb(1.8,1.8,0.26,barnTrim,-4.9,4.4,5.05),bb(1.35,1.35,0.3,mat(0xbfeaff),-4.9,4.4,5.08),
+    bb(1.8,1.8,0.26,barnTrim,4.9,4.4,5.05),bb(1.35,1.35,0.3,mat(0xbfeaff),4.9,4.4,5.08)],
+    {planes:[["z",5]]}); // hay-loft window + side windows
+  // cozy stalls along the back wall, hay piles, bales, trough, lantern
+  [-4.6,0,4.6].forEach(x=>{
+    bb(0.22,1.7,3.4,mat(0xc99a68),x-2.1,0.85,-3.1);
+    ball(1.15,0xf2d492,x,0.32,-3.4,1.25,0.42,1.1,barn); // soft hay bed
+    ball(0.8,0xe8c878,x+0.5,0.3,-2.4,1.1,0.4,0.9,barn);
   });
-  box(2.2,2.2,0.3,0xffffff,0,6.1,5.05,barn); // hay-loft window
-  box(1.7,1.7,0.34,0xffe9a8,0,6.1,5.08,barn);
-  [-4.6,4.6].forEach(x=>{
-    box(1.8,1.8,0.26,0xffffff,x,4.4,5.05,barn);
-    box(1.35,1.35,0.3,0xbfeaff,x,4.4,5.08,barn);
+  bb(0.22,1.7,3.4,mat(0xc99a68),6.7,0.85,-3.1);
+  [[-5.6,2.8],[5.8,3.0]].forEach(hb3=>{
+    const bale=cyl(1.05,1.05,1.6,0xf2d492,hb3[0],1.05,hb3[1],barn,16);
+    bale.rotation.z=Math.PI/2;
+    [-0.45,0.45].forEach(off=>{
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(1.06,0.06,6,22),mat(0xd9b45e));
+      ring.position.set(hb3[0]+off,1.05,hb3[1]);ring.rotation.y=Math.PI/2;barn.add(ring);
+    });
   });
-  ball(0.55,0xffd66e,0,12.1,0,1,0.8,1,barn); // sunny ball on top
+  bb(3.2,0.8,1.4,mat(0x8a5a3b),-5.4,0.4,-0.6);           // water trough
+  bb(2.9,0.18,1.1,mat(0x6fd3f2),-5.4,0.82,-0.6);
+  cyl(0.05,0.05,1.6,0x8a6d92,0,6.2,0,barn,7);            // hanging lantern
+  const lantern=ball(0.42,0xffe9a8,0,5.2,0,1,1.1,1,barn);
+  lantern.material=mat(0xffe9a8,{emissive:0xffc96b,emissiveIntensity:0.9});
+  ball(0.3,0xff6b9d,0,5.75,0,1,0.7,1,barn);
+  // wall collision (doorway gap x -2.8..2.8 stays open for everyone)
+  barn.updateMatrixWorld(true);
+  const barnSegs=[[-7,-5,7,-5],[-7,-5,-7,5],[7,-5,7,5],[-7,5,-2.8,5],[2.8,5,7,5]]
+    .map(sg=>{
+      const a=barn.localToWorld(V3(sg[0],0,sg[1])),b=barn.localToWorld(V3(sg[2],0,sg[3]));
+      return {ax:a.x,az:a.z,bx:b.x,bz:b.z};
+    });
+  barnRef={group:barn,cx:30,cz:-420-29,wallSegs:barnSegs,
+    doorWorld:(()=>{const v=barn.localToWorld(V3(0,0,9));return {x:v.x,z:v.z};})(),
+    insideWorld:(()=>{const v=barn.localToWorld(V3(0,0,-1));return {x:v.x,z:v.z};})()};
   const silo=new THREE.Group();silo.position.set(10.2,0,-1.5);barn.add(silo);
   cyl(2.2,2.3,11,0xc9d6e4,0,5.5,0,silo,18);
   ball(2.25,0xe88a6a,0,11.1,0,1,0.62,1,silo);
@@ -1835,7 +2065,85 @@ function makePalm(g,x,z,s,lean,frondCol){
     ring.position.y=y;ring.rotation.x=Math.PI/2;silo.add(ring);
   });
   barn.traverse(o=>{if(o.isMesh)o.castShadow=true;});
-  locCollider("farm",30,-29,8.6);locCollider("farm",40.5,-31,2.8);
+  locCollider("farm",40.5,-31,2.8); // silo only — the barn itself is walk-in now
+  [[-5.6,2.8],[5.8,3.0],[-5.4,-0.6]].forEach(cc=>{ // bales + trough inside
+    const w=barn.localToWorld(V3(cc[0],0,cc[1]));
+    colliders.push({x:w.x,z:w.z,r:1.25});
+  });
+  /* ---- 🏇 the riding arena: jumps & obstacles to train and practice ---- */
+  (function buildArena(){
+    const AX=0,AZ=-14; // arena centre (farm local)
+    ellipseDisc(g,AX,AZ,17.5,11,0xe8d3a8,0.045);            // sandy ring
+    ellipseDisc(g,AX,AZ,15.8,9.4,0xf2e3c2,0.055);
+    // white fence all round, with wide gates east, west and south
+    fenceRun(AX-16,AZ-9.5,AX+16,AZ-9.5);
+    fenceRun(AX-16,AZ+9.5,AX-3.2,AZ+9.5);fenceRun(AX+3.2,AZ+9.5,AX+16,AZ+9.5);
+    fenceRun(AX-16,AZ-9.5,AX-16,AZ-3.2);fenceRun(AX-16,AZ+3.2,AX-16,AZ+9.5);
+    fenceRun(AX+16,AZ-9.5,AX+16,AZ-3.2);fenceRun(AX+16,AZ+3.2,AX+16,AZ+9.5);
+    function jump(x,z,ry,name,c1,c2,kind){
+      const j=new THREE.Group();j.position.set(x,0,z);j.rotation.y=ry;g.add(j);
+      if(kind==="hay"){ // hay-bale jump
+        [-1.35,0,1.35].forEach(off=>{
+          const bale=cyl(0.72,0.72,1.25,0xf2d492,off,0.72,0,j,14);
+          bale.rotation.z=Math.PI/2;bale.castShadow=true;
+        });
+        ball(0.3,0xff8fb8,-1.35,1.55,0,1,0.8,1,j);
+        ball(0.3,0xffd66e,1.35,1.55,0,1,0.8,1,j);
+      }else if(kind==="log"){ // friendly log jump with flowers
+        const log=cyl(0.5,0.55,4.4,0x8a5a3b,0,0.72,0,j,12);
+        log.rotation.z=Math.PI/2;log.castShadow=true;
+        [-1.9,1.9].forEach(off=>box(0.5,0.75,0.9,0x6b4a35,off,0.37,0,j));
+        for(let i=0;i<5;i++)ball(0.19,[0xff8fb8,0xffffff,0xffd66e,0xc9aef2,0xffab7a][i],
+          -1.7+i*0.85,1.28,0.15,1,0.8,1,j);
+      }else{ // striped poles on standards
+        [-2.15,2.15].forEach(off=>{
+          cyl(0.11,0.13,1.75,0xffffff,off,0.87,0,j,9);
+          ball(0.2,c1,off,1.85,0,1,1,1,j);
+          box(0.85,0.16,0.85,0xffffff,off,0.08,0,j);
+        });
+        [1.22,0.72].forEach((y,row)=>{
+          for(let i=0;i<6;i++){
+            const seg=cyl(0.13,0.13,0.74,(i+row)%2?c1:c2,-1.85+i*0.74,y,0,j,10);
+            seg.rotation.z=Math.PI/2;seg.castShadow=true;
+          }
+        });
+        if(kind==="flowers"){ // flower boxes under the poles
+          box(3.6,0.42,0.6,0xc99a68,0,0.21,0,j);
+          for(let i=0;i<7;i++)ball(0.21,[0xff6b9d,0xffab4a,0xffd66e,0xc9aef2][i%4],
+            -1.55+i*0.52,0.55,0,1,0.8,1,j);
+        }
+      }
+      const o=locOf("farm").origin;
+      arenaJumps.push({x:o[0]+x,z:o[1]+z,name:name,id:"jump"+arenaJumps.length,last:0});
+    }
+    jump(AX-11,AZ-3.2,0.4,"the flower jump",0xff8fb8,0xffffff,"flowers");
+    jump(AX-4,AZ+4.6,-0.3,"the pink jump",0xff6b9d,0xffffff,"poles");
+    jump(AX+4.5,AZ-4.6,0.2,"the hay-bale jump",0,0,"hay");
+    jump(AX+11.5,AZ+3,-0.5,"the log jump",0,0,"log");
+    jump(AX+0.5,AZ-0.2,1.15,"the rainbow jump",0x7ec8f7,0xffd66e,"poles");
+    // barrels + cones to weave around
+    [[AX-7.5,AZ+0.5],[AX+7.5,AZ-1],[AX-1,AZ+7.6]].forEach(bp=>{
+      cyl(0.72,0.78,1.35,0xc96a5a,bp[0],0.67,bp[1],g,14);
+      cyl(0.74,0.74,0.16,0xffffff,bp[0],1.05,bp[1],g,14);
+      ball(0.34,0xff9ec6,bp[0],1.55,bp[1],1,0.75,1,g);
+      ball(0.22,0x63b06a,bp[0]+0.3,1.42,bp[1]+0.15,1.2,0.6,0.8,g);
+      locCollider("farm",bp[0],bp[1],0.95);
+    });
+    [[AX-13,AZ+6],[AX+13,AZ-6.5],[AX+9,AZ+7],[AX-9,AZ-7]].forEach(cp=>{
+      const cone=new THREE.Mesh(new THREE.ConeGeometry(0.5,1.05,12),mat(0xff9a3c));
+      cone.position.set(cp[0],0.52,cp[1]);cone.castShadow=true;g.add(cone);
+      cyl(0.34,0.42,0.22,0xffffff,cp[0],0.55,cp[1],g,12);
+    });
+    // arena sign by the east gate
+    const sign=new THREE.Group();sign.position.set(AX+17.6,0,AZ+3.6);sign.rotation.y=-0.9;g.add(sign);
+    cyl(0.11,0.13,2.4,0x8a5a3b,0,1.2,0,sign,8);
+    box(3.0,1.35,0.16,0xffffff,0,2.5,0,sign);
+    ball(0.42,0xffd66e,-0.85,2.62,0.14,1,1,0.45,sign); // star
+    ball(0.3,0xb98a5a,0.55,2.45,0.14,1.35,0.85,0.45,sign); // horse-ish
+    ball(0.22,0xb98a5a,1.05,2.78,0.14,0.8,1.1,0.45,sign);
+    box(1.7,0.18,0.08,0xff8fb8,0.1,1.98,0.14,sign);
+    locCollider("farm",AX+17.6,AZ+3.6,0.6);
+  })();
   // chicken coop on stilts with a ramp
   const coop=new THREE.Group();coop.position.set(-33,0,18);coop.rotation.y=0.5;g.add(coop);
   [[-2.2,-1.7],[2.2,-1.7],[-2.2,1.7],[2.2,1.7]].forEach(pp=>
@@ -1983,11 +2291,11 @@ function makePalm(g,x,z,s,lean,frondCol){
 })();
 
 /* ================= hang-out houses: a house in every location =================
-   Jungle treehouse hut, arctic cozy cabin, the beach's two-floor
-   bungalow (stairs up to a loft bed) and the farmhouse. Walk in, hang
-   out, sit or lay on the bed — same as her forest bedroom. Dollhouse
-   cutaway inside: the wall between camera and her vanishes, the rest
-   stay solid. */
+   Jungle treehouse hut, arctic cozy cabin, beach bungalow and the
+   farmhouse — every one two floors now: kitchen + couch downstairs,
+   bed + reading nook upstairs, a ⭐ quest screen in each. Walk in,
+   hang out, sit or lay on the bed. Dollhouse cutaway inside: the wall
+   between camera and her vanishes, the rest stay solid. */
 function buildHangout(cfg){
   const o=locOf(cfg.loc).origin;
   const g=new THREE.Group();
@@ -2153,11 +2461,12 @@ function buildHangout(cfg){
       rug(-2.5,-3.6,2.2,0xa8ddf7,floorH+0.32),rug(-2.5,-3.6,1.45,0xfff0f7,floorH+0.34)
     ],{condition:loftOverhead});
     const stairs=[];
+    const stairBotZ=HD-1.4,stairTopZ=stairBotZ-5.2;
     for(let i=0;i<10;i++){ // stairs up the east wall, front to back
       const t=i/9;
-      stairs.push(hb(1.9,0.24,0.78,mat(i%2?0xd9a86c:0xc99a68),HW-1,0.55+t*(floorH-0.4),4.6-t*5.2));
+      stairs.push(hb(1.9,0.24,0.78,mat(i%2?0xd9a86c:0xc99a68),HW-1,0.55+t*(floorH-0.4),stairBotZ-t*5.2));
     }
-    const handrail=cyl(0.07,0.07,6.4,0xffffff,HW-2.05,2.9,1.9,g,8);handrail.rotation.x=0.72; // stair handrail
+    const handrail=cyl(0.07,0.07,6.4,0xffffff,HW-2.05,2.9,(stairBotZ+stairTopZ)/2,g,8);handrail.rotation.x=0.72; // stair handrail
     stairs.push(handrail);
     // stairs step aside only when they'd block a downstairs view from
     // the east — never from under her feet while she's climbing
@@ -2265,16 +2574,64 @@ function buildHangout(cfg){
       ball(0.13,0x63b06a,ap[0]+0.1,1.08,ap[1],1.3,0.4,0.7,basket);
     });
   }
-  if(cfg.style==="beach"){ // kitchenette under the loft edge
-    const kit=new THREE.Group();kit.position.set(2.9,0.35,-0.35);g.add(kit);
-    box(3.4,1.35,0.95,0xffffff,0,0.68,0,kit);
-    box(3.55,0.14,1.05,0x2ec4b6,0,1.42,0,kit);
-    ball(0.34,0xff8fa8,-0.9,1.75,0,1,0.85,1,kit); // fruit bowl
-    ball(0.17,0xffab4a,-1.05,1.98,0.1,1,1,1,kit);
-    ball(0.17,0xffd66e,-0.72,1.98,-0.08,1,1,1,kit);
-    ball(0.16,0xff6b7a,-0.9,2.08,0.16,1,1,1,kit);
-    cyl(0.3,0.34,0.62,0xa8ddf7,0.85,1.8,0,kit,12); // jug of lemonade
-    ball(0.14,0xffd66e,0.85,2.16,0,1,0.7,1,kit);
+  { // a cozy kitchen in every house — eat here!
+    const kitX=HW-5.1;
+    const kit=new THREE.Group();kit.position.set(kitX,0.35,-0.35);g.add(kit);
+    box(3.2,1.35,0.95,0xffffff,0,0.68,0,kit);
+    box(3.35,0.14,1.05,cfg.accent,0,1.42,0,kit);
+    box(0.95,0.1,0.8,0x5b4360,-0.95,1.52,0,kit);               // stove top
+    [[-1.17,-0.18],[-0.73,-0.18],[-1.17,0.18],[-0.73,0.18]].forEach(pp=>
+      cyl(0.15,0.15,0.05,0x3a2a3f,pp[0],1.58,pp[1],kit,12));
+    cyl(0.32,0.36,0.4,0xffb86b,-0.95,1.78,0,kit,14);           // pot on the stove
+    ball(0.28,0xffe3c2,-0.95,2.0,0,1,0.45,1,kit);
+    ball(0.34,0xff8fa8,0.45,1.72,0,1,0.8,1,kit);               // fruit bowl
+    ball(0.17,0xffab4a,0.3,1.94,0.1,1,1,1,kit);
+    ball(0.17,0xffd66e,0.62,1.94,-0.08,1,1,1,kit);
+    ball(0.16,0xff6b7a,0.45,2.04,0.14,1,1,1,kit);
+    cyl(0.28,0.32,0.58,0xa8ddf7,1.25,1.78,0,kit,12);           // jug
+    ball(0.14,0xffd66e,1.25,2.12,0,1,0.7,1,kit);
+    const fridge=new THREE.Group();fridge.position.set(kitX+2.25,0.35,-0.35);g.add(fridge);
+    box(1.1,2.9,1.05,0xd9ecff,0,1.45,0,fridge);
+    box(1.14,0.12,1.1,0xffffff,0,2.1,0,fridge);
+    ball(0.09,0xff6b9d,-0.2,1.75,0.56,1,1,0.55,fridge);        // heart magnet
+    ball(0.15,0xffd66e,0.24,2.5,0.56,1,1,0.5,fridge);
+    // the little ⭐ quest screen above the kitchen
+    const screen=new THREE.Group();screen.position.set(kitX+0.4,2.95,-0.8);g.add(screen);
+    box(2.3,1.65,0.16,0x5b4360,0,0,0,screen);
+    const glow=new THREE.Mesh(new THREE.BoxGeometry(2.02,1.38,0.1),
+      mat(0x2a4a6b,{emissive:0x3a7ab8,emissiveIntensity:0.75}));
+    glow.position.z=0.06;screen.add(glow);
+    ball(0.3,0xffd66e,0,0.18,0.16,1,1,0.4,screen);
+    ball(0.16,0xffe27a,-0.62,-0.32,0.16,1,1,0.4,screen);
+    ball(0.16,0xffe27a,0.62,-0.32,0.16,1,1,0.4,screen);
+    box(1.3,0.16,0.08,0xffffff,0,-0.52,0.14,screen);
+    registerCutaway(cutBuilding,screen,{planes:[["z",-1]]});
+    questScreens.push({group:screen,loc:cfg.loc});
+  }
+  { // upstairs reading nook: beanbag, books, plant (relaxed vibe)
+    const nook=new THREE.Group();g.add(nook);
+    const nx=HW-3.6;
+    ball(1.05,cfg.blanket,nx,floorH+0.62,-3.4,1,0.62,1,nook);
+    ball(0.8,0xffffff,nx,floorH+0.92,-3.65,1,0.5,0.85,nook);
+    cyl(0.8,0.8,0.13,0xffffff,nx-1.5,floorH+0.95,-4.1,nook,18);
+    cyl(0.1,0.13,0.9,0xc99a68,nx-1.5,floorH+0.5,-4.1,nook,9);
+    box(0.6,0.14,0.45,0xff8fa8,nx-1.6,floorH+1.08,-4.1,nook,0.4);
+    ball(0.2,0xffd66e,nx-1.35,floorH+1.18,-4.3,1,0.8,1,nook);
+    const shelf2=new THREE.Group();shelf2.position.set(0.6,floorH+0.3,-HD+0.55);nook.add(shelf2);
+    box(2.4,2.7,0.42,0xc99a68,0,1.35,-0.1,shelf2);
+    for(let r=0;r<3;r++)for(let i=0;i<6;i++)
+      box(0.25,0.6,0.3,bookCols[(r*6+i)%6],-0.8+i*0.33,0.58+r*0.82,0.08,shelf2);
+    const plant2=new THREE.Group();plant2.position.set(-HW+1.0,floorH+0.3,-HD+1.0);nook.add(plant2);
+    cyl(0.44,0.33,0.68,0xe88a6a,0,0.35,0,plant2,12);
+    for(let k=0;k<5;k++){const a=k/5*Math.PI*2;
+      const leaf=ball(0.55,0x35b06a,Math.cos(a)*0.4,1.1,Math.sin(a)*0.4,1.3,0.35,0.6,plant2);
+      leaf.rotation.y=-a;leaf.rotation.z=Math.cos(a)*0.45;}
+    // string lights upstairs
+    for(let i=0;i<=10;i++){const t=i/10;
+      const bulb=ball(0.12,bookCols[i%6],lerp(-HW+1,HW-3,t),floorH+3.9-Math.sin(t*Math.PI)*0.5,-HD+0.5,1,1,1,nook);
+      bulb.material=mat(bookCols[i%6],{emissive:bookCols[i%6],emissiveIntensity:0.55});}
+    registerCutaway(cutBuilding,nook,{condition:b=>
+      player.floorY<floorH-0.5&&camera.position.y>floorH+0.3&&b.playerLocal.z<-1});
   }
   /* ---- her bed here (upstairs in the bungalow loft) ---- */
   const bedFloorY=cfg.twoFloor?floorH+0.3:0.35;
@@ -2309,12 +2666,12 @@ function buildHangout(cfg){
   const segs=[[-HW,-HD,HW,-HD],[-HW,-HD,-HW,HD],[HW,-HD,HW,HD],
     [-HW,HD,-1.35,HD],[1.35,HD,HW,HD]];
   if(cfg.twoFloor){
-    segs.push([-HW,-1,HW-2,-1]);      // loft edge / partition (guards both floors)
-    segs.push([HW-2,-1,HW-2,4.2]);   // stair side wall (enter stairs from the front)
+    segs.push([-HW,-1,HW-2,-1,1]);        // loft railing (upstairs only)
+    segs.push([HW-2,-1,HW-2,HD-1.8,1]);   // stair side (upstairs only)
   }
   const wallSegsH=segs.map(sg=>{
     const a=g.localToWorld(V3(sg[0],0,sg[1])),b=g.localToWorld(V3(sg[2],0,sg[3]));
-    return {ax:a.x,az:a.z,bx:b.x,bz:b.z};
+    return {ax:a.x,az:a.z,bx:b.x,bz:b.z,loftOnly:!!sg[4]};
   });
   [[bx,bz,1.25],[couchPos[0],couchPos[1],1.3],[0.2,2.5,1.05],[-HW+0.55,1.6,0.85],
    [-HW+1.1,HD-1.1,0.45],[plantPos[0],plantPos[1],0.5]].forEach(c=>{
@@ -2325,20 +2682,23 @@ function buildHangout(cfg){
     const wpos=g.localToWorld(V3(HW-0.75,0,-2.6));
     colliders.push({x:wpos.x,z:wpos.z,r:1.15});
   }
-  if(cfg.style==="beach"){
-    const wpos=g.localToWorld(V3(2.9,0,-0.35));
-    colliders.push({x:wpos.x,z:wpos.z,r:1.5});
+  { // kitchen counter + fridge
+    const wpos=g.localToWorld(V3(HW-5.1,0,-0.35));
+    colliders.push({x:wpos.x,z:wpos.z,r:1.45});
+    const fpos=g.localToWorld(V3(HW-2.85,0,-0.35));
+    colliders.push({x:fpos.x,z:fpos.z,r:0.8});
   }
   const mattressTop=bedFloorY+0.79;
   function localWorld(lx,lz){const v=g.localToWorld(V3(lx,0,lz));return {x:v.x,z:v.z};}
   const h={
     loc:cfg.loc,group:g,w:W,d:D,name:cfg.name,emoji:cfg.emoji,
     cx:o[0]+cfg.x,cz:o[1]+cfg.z,ry:cfg.ry,twoFloor:!!cfg.twoFloor,floorH:floorH,
+    stairBotZ:HD-1.4,stairTopZ:HD-6.6,
     wallSegs:wallSegsH,cutBuilding:cutBuilding,
     doorWorld:localWorld(0,HD+3.4),
     bed:{
       group:bedG,blanket:tuckBlanket,hangout:null,
-      center:localWorld(bx,bz),mattressTop:mattressTop,
+      center:localWorld(bx,bz),mattressTop:mattressTop,floorY:floorH,
       sit:Object.assign(localWorld(bx+1.3,bz),{y:mattressTop-0.98,yaw:cfg.ry+Math.PI/2}),
       lay:Object.assign(localWorld(bx,bz+1.5),{y:bedFloorY+1.04,yaw:cfg.ry}),
       layCenter:localWorld(bx,bz+0.15),
@@ -2349,18 +2709,36 @@ function buildHangout(cfg){
   };
   h.bed.hangout=h;
   hangouts.push(h);
+  /* cozy things to do in this house */
+  const foods={jungle:["🥭","Eat in the kitchen","🥭 A sweet mango smoothie — tropical and yummy!"],
+    arctic:["☕","Eat in the kitchen","☕ Hot cocoa with marshmallows — so warm!"],
+    beach:["🍋","Eat in the kitchen","🍋 Lemonade and fresh fruit by the sea!"],
+    farm:["🥧","Eat in the kitchen","🥧 Warm apple pie from the farm apples!"]};
+  const fd=foods[cfg.style]||foods.beach;
+  function hspot(lx,lz,floorY,emoji,label,msg,food,hearts){
+    const w=g.localToWorld(V3(lx,0,lz));
+    houseSpots.push({loc:cfg.loc,x:w.x,z:w.z,r:3.1,floorY:floorY||0,emoji:emoji,
+      label:label,msg:msg,food:food||null,hearts:hearts||1,last:0});
+  }
+  hspot(HW-5.1,1.0,0,"🍽️",fd[1],fd[2],fd[0],2);
+  hspot(couchPos[0],couchPos[1]+1.7,0,"🛋️","Relax on the couch","🛋️ Squishy couch, soft light… pure cozy.");
+  hspot(HW-3.6,-2.9,floorH,"📖","Read upstairs","📖 A quiet story in the upstairs nook…");
+  if(cfg.style==="arctic")hspot(HW-2.1,-2.6,0,"🔥","Warm up by the fire","🔥 Toasty warm by the cabin fireplace.");
+  if(cfg.style==="jungle")hspot(-3.4,HD-1.6,0,"🌴","Swing in the hammock","🌴 Swaying gently in the hammock…");
+  if(cfg.style==="farm")hspot(-3.1,3.9,0,"🍎","Eat a farm apple","🍎 Crunch! A shiny farm apple.","🍎",1);
+  if(cfg.style==="beach")hspot(0,-HD+1.6,floorH,"🌅","Look out at the sea","🌅 The ocean sparkles from up here.");
   return h;
 }
-buildHangout({loc:"jungle",x:19,z:39,ry:Math.atan2(-19,-39),w:13,d:10,style:"jungle",
+buildHangout({loc:"jungle",x:19,z:39,ry:Math.atan2(-19,-39),w:13,d:10,twoFloor:true,style:"jungle",
   name:"Treehouse Hut",emoji:"🌴",wall:0xe8c98a,trim:0xffffff,roof:0x9a7a44,floor:0xc99a68,
   accent:0xff6b9d,blanket:0x63cf9a,rug:0xa9e8bc,bed:[-4.1,-2.9]});
-buildHangout({loc:"arctic",x:-30,z:-30,ry:Math.atan2(30,30),w:13,d:10,style:"arctic",
+buildHangout({loc:"arctic",x:-30,z:-30,ry:Math.atan2(30,30),w:13,d:10,twoFloor:true,style:"arctic",
   name:"Cozy Cabin",emoji:"❄️",wall:0xf2e3d0,trim:0xffffff,roof:0xb85c6e,floor:0xd9a86c,
   accent:0x7ec8f7,blanket:0xa8ddf7,rug:0xcfe6f2,bed:[-4.1,-2.9]});
 buildHangout({loc:"beach",x:28,z:44,ry:Math.atan2(-28,-44),w:16,d:12,twoFloor:true,style:"beach",
   name:"Beach Bungalow",emoji:"🏖️",wall:0xfff6e8,trim:0xffffff,roof:0xe88a6a,floor:0xe8c98a,
   accent:0x2ec4b6,blanket:0xffb7d5,rug:0xa8ddf7,bed:[-5.4,-3.9]});
-buildHangout({loc:"farm",x:-26,z:-24,ry:Math.atan2(26,24),w:14,d:11,style:"farm",
+buildHangout({loc:"farm",x:-26,z:-24,ry:Math.atan2(26,24),w:14,d:11,twoFloor:true,style:"farm",
   name:"Farmhouse",emoji:"🚜",wall:0xfff6e8,trim:0xffffff,roof:0xc94f4f,floor:0xd9a86c,
   accent:0x63b06a,blanket:0xffb7d5,rug:0xf2d492,bed:[-4.6,-3.2]});
 
@@ -2369,7 +2747,7 @@ buildHangout({loc:"farm",x:-26,z:-24,ry:Math.atan2(26,24),w:14,d:11,style:"farm"
    Default look: blue T-shirt, grey sweatpants, long black hair.
    She can change top (T-shirt / sweater / hoodie), bottoms
    (jeans / sweatpants / shorts / skirt) and colours — saved. */
-const player={pos:V3(0,0,16),yaw:Math.PI,speed:7.2,walkPhase:0,moving:false,pose:"stand",floorY:0};
+const player={pos:V3(0,0,16),yaw:Math.PI,speed:7.2,walkPhase:0,moving:false,pose:"stand",floorY:0,onLoft:false,diveT:0};
 const outfit={top:"tee",topColor:0x4a90d9,bottom:"sweats",bottomColor:0x9aa3ad,hair:0x111114,shoes:0xff8fb8,bow:true,bowColor:0xff6b9d};
 const playerG=new THREE.Group();scene.add(playerG);
 let armL,armR,legL,legR,playerBody;
@@ -3876,25 +4254,53 @@ function updateParticles(dt){
 
 /* ================= gentle audio ================= */
 let audioCtx=null,masterGain=null,musicOn=true,musicTimer=0,noteIdx=0,ambientTimer=5;
-/* 🎵 every place has its own gentle music to match its vibe */
+/* 🎵 every place has its OWN tune — catchy like a little platformer
+   theme, but soft and calm. Different melody, tempo, instrument and
+   rhythm in each location, so she can hear where she is:
+   forest = music-box waltz · jungle = marimba bounce ·
+   arctic = sparkly bells · beach = ukulele strums ·
+   farm = banjo trot with clip-clop beats.
+   Melodies are semitone steps from the track root (null = rest). */
 const MUSIC={
-  // 🌲 forest: soft music-box lullaby
-  forest:{tempo:0.46,type:"sine",vol:0.055,bassEvery:8,
-    notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33,523.25]},
-  // 🌴 jungle: warm marimba bounce, sunny pentatonic
-  jungle:{tempo:0.34,type:"triangle",vol:0.07,bassEvery:4,
-    notes:[392,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,880,783.99,659.25,587.33,523.25,392,440,523.25,587.33]},
-  // ❄️ arctic: slow, sparkly wind-chime notes with lots of space
-  arctic:{tempo:0.85,type:"sine",vol:0.045,bassEvery:0,
-    notes:[1046.5,0,1318.5,0,987.77,0,1174.66,0,880,0,1046.5,0,783.99,0,659.25,0]},
-  // 🏖️ beach: breezy ukulele-style plucks in a sunny major key
-  beach:{tempo:0.38,type:"triangle",vol:0.06,bassEvery:6,
-    notes:[659.25,783.99,1046.5,783.99,880,783.99,659.25,587.33,523.25,659.25,783.99,659.25,587.33,659.25,523.25,0]},
-  // 🚜 farm: gentle banjo-style country bounce, sunny and slow
-  farm:{tempo:0.42,type:"triangle",vol:0.062,bassEvery:4,
-    notes:[392,523.25,659.25,523.25,587.33,659.25,783.99,659.25,523.25,440,392,440,523.25,587.33,523.25,0,
-           392,523.25,659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,523.25,440,392,0,0]}
+  forest:{step:0.30,type:"sine",vol:0.062,noteDur:0.85,shine:0.4,root:523.25, // C5 music box, gentle 3/4 sway
+    notes:[0,null,4,7,4,null, 2,null,4,0,null,null,
+           0,null,4,7,9,7, 4,2,0,null,null,null,
+           5,null,9,7,4,null, 2,null,4,2,null,null,
+           0,null,4,2,0,null, -5,null,0,null,null,null],
+    bassAt:{0:-24,12:-19,24:-17,36:-24},perc:"k.....k.....k.....k.....k.....k.....k.....k....."},
+  jungle:{step:0.235,type:"triangle",vol:0.075,noteDur:0.42,shine:0.12,root:293.66, // D4 marimba, syncopated bounce
+    notes:[0,null,7,null,9,null,7,4, 2,null,4,null,7,null,null,null,
+           0,null,7,null,12,null,9,7, 4,null,2,null,0,null,null,null,
+           5,null,9,null,12,null,9,5, 7,null,9,null,7,4,2,null,
+           0,null,7,null,9,7,4,2, 0,null,null,null,7,null,9,null],
+    bassAt:{0:-12,8:-5,16:-12,24:-7,32:-10,40:-5,48:-12,56:-7},
+    perc:"k..s..k.s..s..k.k..s..k.s..s..k.k..s..k.s..s..k.k..s..k.s..s..k."},
+  arctic:{step:0.37,type:"sine",vol:0.055,noteDur:1.25,shine:0.5,root:440, // A4 bells over a soft pad, still sparkly-calm
+    notes:[12,null,null,7,null,9,null,null, 12,null,16,null,14,null,null,null,
+           9,null,null,7,null,4,null,null, 7,null,null,null,0,null,null,null,
+           12,null,null,16,null,14,12,null, 9,null,7,null,9,null,null,null,
+           7,null,null,4,null,2,null,null, 0,null,null,null,null,null,null,null],
+    bassAt:{0:-24,16:-17,32:-20,48:-24},
+    padAt:{0:[0,7,12],16:[-4,3,7],32:[-2,5,9],48:[0,7,12]},
+    perc:"................h...............h...............h..............."},
+  beach:{step:0.26,type:"triangle",vol:0.068,noteDur:0.5,shine:0.18,root:392, // G4 ukulele: strummed chords + sunny tune
+    notes:[7,null,12,null,14,12,7,null, 9,null,12,null,7,null,null,null,
+           5,null,9,null,12,9,5,null, 7,null,9,null,12,null,null,null,
+           7,null,12,null,16,14,12,null, 14,null,12,9,7,null,null,null,
+           9,null,7,null,5,7,9,null, 7,null,null,null,null,null,null,null],
+    bassAt:{0:-12,8:-7,16:-10,24:-5,32:-12,40:-7,48:-10,56:-12},
+    strumAt:{0:[0,4,7],8:[5,9,12],16:[-2,2,5],24:[0,4,7],32:[0,4,7],40:[5,9,12],48:[-2,2,5],56:[0,4,7]},
+    perc:"..s...s...s...s...s...s...s...s...s...s...s...s...s...s...s...s."},
+  farm:{step:0.24,type:"triangle",vol:0.072,noteDur:0.36,shine:0.3,root:392, // G4 banjo trot, clip-clop underneath
+    notes:[0,4,7,4, 9,7,4,2, 0,4,7,9, 7,4,2,null,
+           0,4,7,4, 12,9,7,4, 5,7,9,7, 4,2,0,null,
+           0,4,7,12, 9,7,4,7, 5,4,2,4, 0,null,2,null,
+           0,4,7,4, 9,7,4,2, 0,2,4,2, 0,null,null,null],
+    bassAt:{0:-24,4:-17,8:-24,12:-17,16:-24,20:-17,24:-19,28:-17,
+            32:-24,36:-17,40:-22,44:-17,48:-24,52:-17,56:-24,60:-17},
+    perc:"k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k.k."}
 };
+function trackFreq(track,semi){return track.root*Math.pow(2,semi/12);}
 function initAudio(){
   if(audioCtx)return;
   try{
@@ -3954,18 +4360,43 @@ function sfxWave(){ // a slow, quiet wash of ocean
   const g=audioCtx.createGain();g.gain.value=0.055;
   src.connect(f);f.connect(g);g.connect(masterGain);src.start();
 }
+function softTick(vol,when,filterFreq){ // a tiny shaker / ice sparkle, never harsh
+  if(!audioCtx||!musicOn)return;
+  const len=audioCtx.sampleRate*0.07,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=audioCtx.createBufferSource();src.buffer=buf;
+  const f=audioCtx.createBiquadFilter();f.type="highpass";f.frequency.value=filterFreq||5200;
+  const g=audioCtx.createGain();g.gain.value=vol;
+  src.connect(f);f.connect(g);g.connect(masterGain);
+  src.start(audioCtx.currentTime+(when||0));
+}
 function updateMusic(dt){
   if(!audioCtx||!musicOn)return;
   const track=MUSIC[currentLoc]||MUSIC.forest;
   musicTimer-=dt;
   if(musicTimer<=0){
-    musicTimer=track.tempo;
-    const f=track.notes[noteIdx%track.notes.length];noteIdx++;
-    if(f>0){
-      tone(f,0.95,track.type,track.vol);
-      tone(f*2,0.7,"sine",track.vol*0.32);
-      if(track.bassEvery&&noteIdx%track.bassEvery===0)tone(f/2,1.8,"sine",0.038);
+    musicTimer=track.step;
+    const step=noteIdx%track.notes.length;noteIdx++;
+    const volScale=0.68+0.32*state.day; // a little softer at night
+    const semi=track.notes[step];
+    if(semi!==null&&semi!==undefined){
+      const f=trackFreq(track,semi);
+      tone(f,track.noteDur,track.type,track.vol*volScale);
+      if(track.shine)tone(f*2,track.noteDur*0.8,"sine",track.vol*track.shine*volScale);
     }
+    if(track.bassAt&&track.bassAt[step]!==undefined)
+      tone(trackFreq(track,track.bassAt[step]),1.5,"sine",0.042*volScale);
+    if(track.strumAt&&track.strumAt[step]) // ukulele strum: three strings, slightly apart
+      track.strumAt[step].forEach((cs,i)=>
+        tone(trackFreq(track,cs),0.55,"triangle",0.032*volScale,i*0.035));
+    if(track.padAt&&track.padAt[step]) // arctic pad: slow, warm, underneath everything
+      track.padAt[step].forEach(cs=>
+        tone(trackFreq(track,cs-12),3.4,"sine",0.02*volScale));
+    const perc=track.perc?track.perc[step%track.perc.length]:".";
+    if(perc==="k")tone(150,0.16,"sine",0.05*volScale,0,82);       // soft low pop / clip-clop
+    else if(perc==="s")softTick(0.016*volScale);                    // shaker
+    else if(perc==="h")softTick(0.01*volScale,0,7600);              // ice sparkle
   }
   // gentle place sounds woven into the music
   ambientTimer-=dt;
@@ -3992,7 +4423,8 @@ function saveGame(){
     localStorage.setItem(SAVE_KEY,JSON.stringify({
       hearts:careHearts,
       unlocked:animals.filter(a=>a.unlocked).map(a=>a.def.id),
-      weather:state.weather,dayTarget:state.dayTarget,location:currentLoc,outfit:outfit
+      weather:state.weather,dayTarget:state.dayTarget,location:currentLoc,outfit:outfit,
+      quests:questState
     }));
     hasSave=true;
     const note=$("saveNote");if(note)note.textContent="💾 Progress saved";
@@ -4012,7 +4444,7 @@ function loadGame(){
   });
   if(data.weather&&["sunny","rainy","windy","snowy"].indexOf(data.weather)>=0){
     state.weather=data.weather;
-    document.querySelectorAll("#weatherBar button").forEach(b=>
+    document.querySelectorAll("#weatherPop button").forEach(b=>
       b.classList.toggle("on",b.dataset.w===state.weather));
   }
   if(data.dayTarget===0||data.dayTarget===1){
@@ -4020,6 +4452,14 @@ function loadGame(){
     $("btnDayNight").textContent=data.dayTarget>0.5?"🌙":"☀️";
   }
   if(data.location&&LOCATIONS[data.location])pendingLoc=data.location;
+  if(data.quests&&typeof data.quests==="object"){
+    questState={};
+    for(const id in data.quests){
+      const q=data.quests[id];
+      if(questDef(id)&&q&&typeof q.n==="number")
+        questState[id]={n:q.n,done:!!q.done,seen:Array.isArray(q.seen)?q.seen:[]};
+    }
+  }
   if(data.outfit&&typeof data.outfit==="object"){
     const o=data.outfit;
     if(["tee","sweater","hoodie"].indexOf(o.top)>=0)outfit.top=o.top;
@@ -4037,7 +4477,8 @@ function loadGame(){
 function resetGame(){
   if(riding)dismountHorse(true);
   try{localStorage.removeItem(SAVE_KEY);}catch(e){}
-  careHearts=0;hasSave=false;
+  careHearts=0;hasSave=false;questState={};
+  pickables.forEach(pk=>{pk.picked=false;pk.group.visible=true;});
   beds.forEach(b=>b.takenBy=null);
   animals.forEach(a=>{
     a.unlocked=a.def.unlock===0;
@@ -4164,8 +4605,37 @@ function doPet(a){
   else sfxPop(a.def.pitch);
   if(careCooldown(a,"pet",4)){addCare(1);toast("💗 "+a.def.name+" loves pets! +1");}
   else toast("💗 "+a.def.name+" is so happy!");
+  if(a.def.loc==="arctic")questProgress("arcticPet",1,a.def.id);
 }
-/* ---- 🐴 riding the farm horses ---- */
+/* ---- 🐴 riding the farm horses: jump + speed buttons ---- */
+const RIDE_SPEEDS=[{v:6.5,label:"🐢 Walk"},{v:11.5,label:"💨 Trot"},{v:16.5,label:"🚀 Gallop!"}];
+let rideSpeedIdx=1;
+let horseJumpY=0,horseJumpVy=0,jumpCounted=new Set();
+function updateRideButtons(){
+  const show=!!riding&&state.playing;
+  $("jumpBtn").style.display=show?"block":"none";
+  $("speedBtn").style.display=show?"block":"none";
+  if(show)$("speedBtn").textContent=RIDE_SPEEDS[rideSpeedIdx].label;
+}
+function horseJump(){
+  if(!riding||horseJumpY>0.02)return;
+  initAudio();
+  horseJumpVy=8.6;horseJumpY=0.02;jumpCounted=new Set();
+  sfxPop(520);
+  burstSparkles(V3(riding.pos.x,0.4,riding.pos.z),6,1.1);
+}
+$("jumpBtn").addEventListener("click",horseJump);
+$("speedBtn").addEventListener("click",()=>{
+  if(!riding)return;
+  initAudio();
+  rideSpeedIdx=(rideSpeedIdx+1)%RIDE_SPEEDS.length;
+  updateRideButtons();sfxPop(700+rideSpeedIdx*160);
+  toast(rideSpeedIdx===2?"🚀 Gallop! Hold on tight, "+riding.def.name+"!"
+    :(rideSpeedIdx===1?"💨 Trotting along…":"🐢 Nice and slow — a gentle walk."));
+});
+addEventListener("keydown",e=>{
+  if(e.key===" "&&riding){e.preventDefault();horseJump();}
+});
 function mountHorse(a){
   if(!a||riding===a)return;
   initAudio();
@@ -4174,16 +4644,17 @@ function mountHorse(a){
   riding=a;
   a.mode="ridden";a.wait=0;a.faceTimer=0;a.happy=3;a.hopBoost=0.7;
   player.pos.set(a.pos.x,0,a.pos.z);
-  player.yaw=a.yaw;player.floorY=0;
+  player.yaw=a.yaw;player.floorY=0;player.onLoft=false;
+  horseJumpY=0;horseJumpVy=0;updateRideButtons();
   burstHearts(a.pos,12);burstSparkles(a.pos,10,1.3);
   sfxNeigh();
-  if(careCooldown(a,"ride",30)){addCare(2);toast("🐴 You're riding "+a.def.name+"! Use the joystick to gallop! +2",4200);}
-  else toast("🐴 Giddy-up, "+a.def.name+"! Tap ⬇️ Get off when you're done.",3800);
+  if(careCooldown(a,"ride",30)){addCare(2);toast("🐴 You're riding "+a.def.name+"! Joystick to steer, ⬆️ Jump and 💨 Speed to play! +2",4600);}
+  else toast("🐴 Giddy-up, "+a.def.name+"! Try the arena jumps — ⬆️ Jump! Tap ⬇️ Get off when you're done.",4200);
   refreshCard(true);
 }
 function dismountHorse(quiet){
   if(!riding)return;
-  const a=riding;riding=null;
+  const a=riding;riding=null;horseJumpY=0;horseJumpVy=0;updateRideButtons();
   // hop down beside her, never inside a fence post or wall
   const side=a.yaw+Math.PI/2;
   player.pos.set(a.pos.x+Math.sin(side)*2.1,0,a.pos.z+Math.cos(side)*2.1);
@@ -4465,7 +4936,8 @@ function bedHere(){ // the bed she can reach in this location, if she's close
   const bed=currentLoc==="forest"?forestBed
     :(hangouts.find(h=>h.loc===currentLoc)||{}).bed;
   if(!bed)return null;
-  if(player.floorY<(bed.minFloorY||0))return null; // bungalow bed is upstairs!
+  if(player.floorY<(bed.minFloorY||0))return null; // upstairs beds need the stairs!
+  if(Math.abs(player.floorY-(bed.floorY||0))>2)return null; // not through the ceiling
   const d=Math.hypot(player.pos.x-bed.center.x,player.pos.z-bed.center.z);
   return d<3.9?bed:null;
 }
@@ -4515,6 +4987,184 @@ $("bedBtn").addEventListener("click",()=>{
   else setPose("stand");
 });
 
+/* ================= ⭐ side quests (the little screen in every house) =================
+   Two quests per place. Finishing one earns +6 Care Hearts 💗, which
+   unlocks new animal friends. Progress is saved. */
+const QUESTS={
+  forest:[
+    {id:"forestTulips",emoji:"🌷",name:"Pick 5 tulips",sub:"Glowing tulips grow by the pond and in the meadow",goal:5},
+    {id:"forestPond",emoji:"💧",name:"Find the pond",sub:"Baby koi and sea turtles splash there",goal:1}],
+  jungle:[
+    {id:"jungleWaterfall",emoji:"🌊",name:"Find the hidden waterfall",sub:"Follow the crocodile pool to the far cliff…",goal:1},
+    {id:"jungleSwamp",emoji:"🐸",name:"Wade in the swamp",sub:"Squelch through the long grass and lily pads",goal:1}],
+  arctic:[
+    {id:"arcticPet",emoji:"💗",name:"Pet 3 arctic animals",sub:"Three different snowy friends",goal:3,distinct:true},
+    {id:"arcticIce",emoji:"🐬",name:"Find the ice hole",sub:"Nora the narwhal swims there",goal:1}],
+  beach:[
+    {id:"beachShells",emoji:"🐚",name:"Collect 5 shells",sub:"Pretty shells are scattered on the sand",goal:5},
+    {id:"beachDive",emoji:"🤿",name:"Dive underwater 3 times",sub:"Swim in the ocean and tap 🤿 Dive!",goal:3}],
+  farm:[
+    {id:"farmJumps",emoji:"🏇",name:"Jump 3 arena jumps",sub:"Ride a horse and tap ⬆️ Jump over the jumps",goal:3},
+    {id:"farmCourse",emoji:"🏆",name:"Finish the arena course",sub:"Clear 4 different jumps in the riding arena",goal:4,distinct:true}]
+};
+let questState={}; // id -> {n, done, seen:[]}
+function questDef(id){
+  for(const loc in QUESTS){const q=QUESTS[loc].find(q=>q.id===id);if(q)return q;}
+  return null;
+}
+function questProgress(id,amt,distinctKey){
+  const def=questDef(id);if(!def)return null;
+  let st=questState[id];
+  if(!st)st=questState[id]={n:0,done:false,seen:[]};
+  if(st.done)return st;
+  if(def.distinct){
+    if(distinctKey&&st.seen.indexOf(distinctKey)>=0)return st;
+    if(distinctKey)st.seen.push(distinctKey);
+    st.n=st.seen.length;
+  }else st.n=Math.min(def.goal,st.n+(amt||1));
+  if(st.n>=def.goal){
+    st.done=true;
+    burstSparkles(player.pos,30,1.9);burstHearts(player.pos,14);
+    sfxFanfare();
+    showBanner("⭐ Quest complete!",def.emoji+" "+def.name+" · +6 Care Hearts 💗");
+    toast("⭐ Quest complete: "+def.name+"! +6 💗 — hearts unlock new friends!",4600);
+    addCare(6);
+  }else{
+    toast(def.emoji+" Quest: "+def.name+" ("+st.n+"/"+def.goal+")",3000);
+    saveGame();
+  }
+  return st;
+}
+function openQuestOverlay(){
+  initAudio();
+  const loc=locOf(currentLoc);
+  $("questTitle").textContent="⭐ "+loc.name+" Quests";
+  const list=$("questList");list.innerHTML="";
+  (QUESTS[currentLoc]||[]).forEach(q=>{
+    const st=questState[q.id]||{n:0,done:false};
+    const row=document.createElement("div");
+    row.className="questRow"+(st.done?" done":"");
+    row.innerHTML='<div class="qEmoji">'+q.emoji+'</div>'+
+      '<div class="qMain"><div class="qName">'+q.name+'</div>'+
+      '<div class="qSub">'+q.sub+' · reward +6 💗</div></div>'+
+      '<div class="qProg">'+(st.done?"✅ Done!":st.n+" / "+q.goal)+'</div>';
+    list.appendChild(row);
+  });
+  const ov=$("questOverlay");ov.style.display="flex";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.remove("hidden")));
+  sfxPop(980);
+}
+function closeQuestOverlay(){
+  const ov=$("questOverlay");ov.classList.add("hidden");
+  setTimeout(()=>{ov.style.display="none";},430);
+}
+$("questBtn").addEventListener("click",openQuestOverlay);
+$("questClose").addEventListener("click",closeQuestOverlay);
+$("questOverlay").addEventListener("click",e=>{if(e.target===$("questOverlay"))closeQuestOverlay();});
+/* quest collectibles: glowing tulips (forest) & shells (beach) */
+(function buildPickables(){
+  const tulipSpots=[[15,9],[20,27],[37,7],[41,21],[23,4],[-6,26],[10,-16],[-20,14]];
+  tulipSpots.forEach((pt,i)=>{
+    const g=new THREE.Group();g.position.set(pt[0],0,pt[1]);scene.add(g);
+    cyl(0.045,0.06,0.95,0x2e7a52,0,0.47,0,g,6);
+    const head=ball(0.3,[0xe88bb0,0xc9a0e8,0xf2c94c,0xe86a7a][i%4],0,1.12,0,1,1.35,1,g);
+    head.material=mat([0xe88bb0,0xc9a0e8,0xf2c94c,0xe86a7a][i%4],
+      {emissive:[0xe88bb0,0xc9a0e8,0xf2c94c,0xe86a7a][i%4],emissiveIntensity:0.35});
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(0.62,0.05,6,24),
+      mat(0xffd66e,{emissive:0xffc93c,emissiveIntensity:0.7,transparent:true,opacity:0.85}));
+    ring.rotation.x=Math.PI/2;ring.position.y=0.09;g.add(ring);
+    pickables.push({group:g,x:pt[0],z:pt[1],loc:"forest",kind:"tulip",picked:false,respawnT:0,phase:i*1.3});
+  });
+  const shellSpots=[[-30,15],[-18,20],[-5,16],[7,21],[19,15],[31,20],[-39,10],[39,11]];
+  shellSpots.forEach((pt,i)=>{
+    const g=new THREE.Group();g.position.set(pt[0],0,420+pt[1]);scene.add(g);
+    const col=[0xffc7dd,0xffe3c2,0xc9b8f7,0xa8ddf7][i%4];
+    const shell=ball(0.52,col,0,0.3,0,1.15,0.55,0.95,g);
+    shell.material=mat(col,{emissive:col,emissiveIntensity:0.3});
+    ball(0.3,0xffffff,0.18,0.48,0.1,1,0.6,0.9,g);
+    ball(0.17,col,0.34,0.6,0.14,1,0.7,0.9,g);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(0.78,0.05,6,24),
+      mat(0xffd66e,{emissive:0xffc93c,emissiveIntensity:0.7,transparent:true,opacity:0.85}));
+    ring.rotation.x=Math.PI/2;ring.position.y=0.09;g.add(ring);
+    pickables.push({group:g,x:pt[0],z:420+pt[1],loc:"beach",kind:"shell",picked:false,respawnT:0,phase:i*1.7});
+  });
+})();
+/* cozy house activities + quest/dive buttons, refreshed each frame */
+let currentSpot=null;
+function updateHouseButtons(){
+  const inside=insideAnyHouse(player.pos);
+  $("questBtn").style.display=(state.playing&&inside&&!riding)?"block":"none";
+  $("diveBtn").style.display=(state.playing&&playerSwimming()&&!riding)?"block":"none";
+  currentSpot=null;
+  if(state.playing&&!riding&&player.pose==="stand"){
+    let bd=1e9;
+    for(const sp of houseSpots){
+      if(sp.loc!==currentLoc)continue;
+      if(Math.abs(player.floorY-sp.floorY)>2)continue;
+      const d=Math.hypot(player.pos.x-sp.x,player.pos.z-sp.z);
+      if(d<sp.r&&d<bd){bd=d;currentSpot=sp;}
+    }
+  }
+  const btn=$("actBtn");
+  btn.style.display=currentSpot?"block":"none";
+  if(currentSpot)btn.textContent=currentSpot.emoji+" "+currentSpot.label;
+}
+$("actBtn").addEventListener("click",()=>{
+  const sp=currentSpot;if(!sp)return;
+  initAudio();
+  burstHearts(V3(player.pos.x,1.6+player.floorY,player.pos.z),8);
+  if(sp.food){
+    if(foodSprite)scene.remove(foodSprite);
+    foodSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTexture(sp.food),transparent:true,depthWrite:false}));
+    foodSprite.position.set(player.pos.x+Math.sin(player.yaw)*1.1,1.7+player.floorY,player.pos.z+Math.cos(player.yaw)*1.1);
+    foodSprite.scale.set(1.05,1.05,1);foodSprite.renderOrder=8;
+    scene.add(foodSprite);foodTimer=1.6;foodAnimal=null;
+    sfxMunch();
+  }else sfxChime();
+  const now=performance.now()/1000;
+  if(now-sp.last>20){sp.last=now;addCare(sp.hearts);
+    toast(sp.msg+" +"+sp.hearts+" 💗",3800);}
+  else toast(sp.msg,3200);
+});
+$("diveBtn").addEventListener("click",()=>{
+  if(!playerSwimming()||player.diveT>0)return;
+  initAudio();
+  player.diveT=1.6;
+  sfxSplash();
+  for(let i=0;i<8;i++)spawnParticle(TEX.drop,
+    V3(player.pos.x+rand(-0.7,0.7),0.5,player.pos.z+rand(-0.7,0.7)),
+    V3(rand(-0.8,0.8),rand(1.4,2.4),rand(-0.8,0.8)),0.7,0.45,-3.2);
+  questProgress("beachDive",1);
+});
+/* quest tracking that happens just by exploring */
+function updateQuests(dt,t){
+  pickables.forEach(pk=>{
+    if(pk.picked){
+      pk.respawnT-=dt;
+      if(pk.respawnT<=0){pk.picked=false;pk.group.visible=true;}
+      return;
+    }
+    if(pk.loc!==currentLoc||!state.playing)return;
+    const pulse=1+Math.sin(t*2.6+pk.phase)*0.09;
+    pk.group.scale.set(pulse,pulse,pulse);
+    if(Math.hypot(player.pos.x-pk.x,player.pos.z-pk.z)<1.8&&player.pose==="stand"&&!riding){
+      pk.picked=true;pk.respawnT=30;pk.group.visible=false;
+      burstSparkles(V3(pk.x,1,pk.z),12,1.2);
+      sfxPop(pk.kind==="tulip"?1180:1320);
+      questProgress(pk.kind==="tulip"?"forestTulips":"beachShells",1);
+    }
+  });
+  if(!state.playing||riding)return;
+  if(currentLoc==="forest"&&inPond(player.pos.x,player.pos.z,5))
+    questProgress("forestPond",1);
+  else if(currentLoc==="jungle"&&player.pos.x>420+33&&Math.abs(player.pos.z-12)<11)
+    questProgress("jungleWaterfall",1);
+  else if(currentLoc==="jungle"&&playerWading())
+    questProgress("jungleSwamp",1);
+  else if(currentLoc==="arctic"&&inLocWater("arctic",player.pos.x,player.pos.z,4.5))
+    questProgress("arcticIce",1);
+}
+
 /* ================= travel map ================= */
 function refreshMapButtons(){
   document.querySelectorAll(".locBtn").forEach(b=>
@@ -4556,7 +5206,8 @@ function travelTo(id,quiet){
   animals.forEach(a=>{if(a.mode==="follow"){a.mode="wander";a.wait=1;pickWanderTarget(a);}});
   currentAnimal=null;selectedAnimal=null;cardDismissedFor=null;
   noteIdx=0;musicTimer=0.25;ambientTimer=3.5; // the new place's music starts fresh
-  player.floorY=0;activeBed=null;
+  player.floorY=0;player.onLoft=false;player.diveT=0;activeBed=null;
+  updateRideButtons();
   refreshCard(true);refreshMapButtons();closeMap();
   hintText="";
   if(!quiet){
@@ -4581,13 +5232,22 @@ $("btnDayNight").addEventListener("click",()=>{
   toast(toNight?"🌙 Night time — look for fireflies!":"☀️ Good morning, meadow!");
   sfxChime();saveGame();
 });
-document.querySelectorAll("#weatherBar button").forEach(b=>{
+$("weatherBtn").addEventListener("click",e=>{
+  initAudio();e.stopPropagation();
+  $("weatherPop").classList.toggle("open");
+  sfxPop(880);
+});
+document.addEventListener("click",e=>{
+  if(!$("weatherPop").contains(e.target))$("weatherPop").classList.remove("open");
+});
+document.querySelectorAll("#weatherPop button").forEach(b=>{
   b.addEventListener("click",()=>{
     initAudio();
-    document.querySelectorAll("#weatherBar button").forEach(o=>o.classList.remove("on"));
+    document.querySelectorAll("#weatherPop button").forEach(o=>o.classList.remove("on"));
     b.classList.add("on");
     state.weather=b.dataset.w;
-    const msgs={sunny:"☀️ Soft forest sunshine!",rainy:"🌧️ Pitter-pat rain under the dark trees…",windy:"🍃 The wind is moving through the wisteria!",snowy:"❄️ Snowy and sparkly!"};
+    $("weatherPop").classList.remove("open"); // tuck the choices away again
+    const msgs={sunny:"☀️ Soft sunshine!",rainy:"🌧️ Pitter-pat rain…",windy:"🍃 The wind is moving through the trees!",snowy:"❄️ Snowy and sparkly!"};
     toast(msgs[state.weather]);
     sfxPop(760);saveGame();
   });
@@ -4689,6 +5349,14 @@ function tapAnimal(cx,cy){
   }
   // 👆 tapping herself opens the wardrobe — change clothes & bow!
   if(raycaster.intersectObject(playerG,true).length){openWardrobe();return;}
+  // tapping the little ⭐ quest screen in a house opens the side quests
+  if(insideAnyHouse(player.pos)){
+    for(const qs of questScreens){
+      if(qs.loc===currentLoc&&raycaster.intersectObject(qs.group,true).length){
+        openQuestOverlay();return;
+      }
+    }
+  }
   // tapping her dresser opens the wardrobe; tapping a bed sits/lays
   if(currentLoc==="forest"&&dresserGroup&&player.pos.distanceTo(herBedWorld())<9){
     if(raycaster.intersectObject(dresserGroup,true).length){openWardrobe();return;}
@@ -4721,6 +5389,12 @@ addEventListener("resize",()=>{
 /* ================= animal behaviour ================= */
 function pickWanderTarget(a){
   const o=locOf(a.def.loc).origin;
+  if(a.def.loc==="farm"&&barnRef&&Math.random()<0.2){
+    // stroll into the barn for hay, or back out into the sunshine
+    const dest=insideBarn(a.pos)?barnRef.doorWorld:barnRef.insideWorld;
+    a.target.set(dest.x+rand(-2.5,2.5),0,dest.z+rand(-1.5,1.5));
+    return;
+  }
   const homeR=a.def.rideable?15:((a.def.kind==="chick"||a.def.kind==="chicken")?14:0);
   for(let k=0;k<28;k++){
     const ang=rand(0,Math.PI*2),r=rand(4,52);
@@ -4789,6 +5463,7 @@ function updateAnimal(a,dt,t){
     const inHang=hangouts.find(h=>h.loc===a.def.loc&&
       Math.abs(hangoutLocal(h,a.pos).x)<h.w/2&&Math.abs(hangoutLocal(h,a.pos).z)<h.d/2);
     if(inHang){a.target.set(inHang.doorWorld.x,0,inHang.doorWorld.z);a.wait=0;}
+    // (the barn is different: animals may wander in and out freely!)
   }
   else if(a.mode==="follow"){
     a.followTimer+=dt;
@@ -4985,6 +5660,13 @@ function updateAnimal(a,dt,t){
       bobY+=Math.abs(Math.sin(t*11+a.phase))*0.42*a.hopBoost;
       squash=1+Math.sin(t*22+a.phase)*0.09*a.hopBoost;
     }
+    if(a.mode==="ridden"&&horseJumpY>0){ // sailing over the jump!
+      bobY+=horseJumpY;
+      a.body.rotation.x=clamp(-horseJumpVy*0.028,-0.24,0.2);
+      a.built.legs&&a.built.legs.forEach((leg,i)=>{
+        leg.rotation.x=(i<2?-0.85:0.75); // front tucked, back stretched
+      });
+    }
     a.body.position.y=0;
   }
   if(a.mode!=="sleep"&&a.mode!=="padSleep"&&a.mode!=="toBed")a.pos.y=bobY;
@@ -5000,7 +5682,7 @@ function updateAnimal(a,dt,t){
   if(a.built.flippers)a.built.flippers.forEach((f,i)=>{
     f.rotation.z=(f.userData.baseRotZ||0)+Math.sin(a.tailPhase+i*Math.PI)*0.17;
   });
-  if(a.built.legs)a.built.legs.forEach((leg,i)=>{ // galloping legs
+  if(a.built.legs&&!(a.mode==="ridden"&&horseJumpY>0))a.built.legs.forEach((leg,i)=>{ // galloping legs
     const off=(i===0||i===3)?0:Math.PI; // diagonal pairs
     const want=a.movingNow?Math.sin(a.phase+off)*0.6:0;
     leg.rotation.x+=(want-leg.rotation.x)*Math.min(1,dt*14);
@@ -5073,6 +5755,9 @@ function updateAmbience(dt,t){
     f.mesh.scale.set(60*s,35*s,1);
   });
   farmSpinners.forEach(sp=>{sp.rotation.z+=dt*(w==="windy"?1.6:0.65);});
+  barnDoors.forEach(d=>{ // barn doors stand open, swaying in the breeze
+    d.hinge.rotation.y=d.base+Math.sin(t*0.55+d.phase)*(w==="windy"?0.13:0.055);
+  });
   const cloudDim=w==="rainy"?0.38:(w==="windy"?0.62:(w==="snowy"?0.75:1));
   sun.intensity=(0.1+0.72*day)*cloudDim;
   sun.color.setHex(0xfff2cf).lerp(tmpColor2.setHex(0xffb37a),night*0.55);
@@ -5100,8 +5785,11 @@ function updateAmbience(dt,t){
   if(inHangout){
     houseLight.position.set(inHangout.cx,player.floorY+3.2,inHangout.cz);
     houseLight.intensity=1.2;
+  }else if(insideBarn(player.pos)){
+    houseLight.position.set(barnRef.cx,4.6,barnRef.cz);
+    houseLight.intensity=1.25;
   }else{
-    houseLight.position.copy(houseLocalToWorld(0,3.4,0));
+    houseLight.position.copy(houseLocalToWorld(0,player.floorY+3.4,0));
     houseLight.intensity=inside?1.15:(0.25+night*0.75);
   }
   // (walls/roofs: dollhouse cutaway runs in updateCutaways, after the camera moves)
@@ -5231,7 +5919,7 @@ function updatePlayer(dt,t){
     const rx=Math.cos(cam.yaw),rz=-Math.sin(cam.yaw);
     const mx=rx*ix+fx*(-iy),mz=rz*ix+fz*(-iy);
     const ml=Math.hypot(mx,mz)||1;
-    const sp=(riding?11.5:player.speed)*Math.min(1,mag)*(playerSwimming()?0.58:(playerWading()?0.55:1));
+    const sp=(riding?RIDE_SPEEDS[rideSpeedIdx].v:player.speed)*Math.min(1,mag)*(playerSwimming()?0.58:(playerWading()?0.55:1));
     player.pos.x+=mx/ml*sp*dt;
     player.pos.z+=mz/ml*sp*dt;
     const wantYaw=Math.atan2(mx,mz);
@@ -5239,16 +5927,43 @@ function updatePlayer(dt,t){
     while(dy>Math.PI)dy-=Math.PI*2;
     while(dy<-Math.PI)dy+=Math.PI*2;
     player.yaw+=clamp(dy,-11*dt,11*dt);
-    player.walkPhase+=dt*(riding?11:(playerSwimming()?7.5:(playerWading()?6.5:10.5)));
+    player.walkPhase+=dt*(riding?7+RIDE_SPEEDS[rideSpeedIdx].v*0.45:(playerSwimming()?7.5:(playerWading()?6.5:10.5)));
   }
   collideWorld(player.pos,riding?1.05:0.55,true);
-  // upstairs in the bungalow? (stairs ramp + loft floor)
-  player.floorY+=(floorHeightAt(player.pos)-player.floorY)*Math.min(1,dt*9);
+  // upstairs? (stairs ramp + loft floor, in every house)
+  const fh=floorHeightAt(player.pos);
+  if(fh>3.9)player.onLoft=true;else if(fh<0.4)player.onLoft=false;
+  player.floorY+=(fh-player.floorY)*Math.min(1,dt*9);
   if(Math.abs(player.floorY)<0.01)player.floorY=0;
+  // horse jump physics + clearing arena jumps
+  if(riding&&horseJumpY>0){
+    horseJumpVy-=22*dt;horseJumpY+=horseJumpVy*dt;
+    if(horseJumpY>0.72){ // high enough to clear a jump!
+      for(const j of arenaJumps){
+        if(jumpCounted.has(j.id))continue;
+        if(Math.hypot(player.pos.x-j.x,player.pos.z-j.z)<2.5){
+          jumpCounted.add(j.id);
+          burstSparkles(V3(j.x,1.8,j.z),16,1.5);burstHearts(V3(j.x,1.6,j.z),6);
+          sfxFanfare();
+          questProgress("farmJumps",1);
+          questProgress("farmCourse",1,j.id);
+          const now=performance.now()/1000;
+          if(now-j.last>25){j.last=now;addCare(1);
+            toast("🌟 Beautiful! You cleared "+j.name+"! +1 💗",3200);}
+          else toast("🌟 Cleared "+j.name+" again — lovely riding!",2600);
+        }
+      }
+    }
+    if(horseJumpY<=0){
+      horseJumpY=0;horseJumpVy=0;
+      burstSparkles(V3(player.pos.x,0.35,player.pos.z),5,1);
+      sfxPop(340);
+    }
+  }
   if(riding){ // sitting in the saddle, holding the reins, bouncing with the gallop
     riding.pos.x=player.pos.x;riding.pos.z=player.pos.z;
     const gallop=player.moving?Math.abs(Math.sin(player.walkPhase))*0.17:Math.sin(t*2)*0.03;
-    playerG.position.set(player.pos.x,1.34+gallop,player.pos.z);
+    playerG.position.set(player.pos.x,1.34+gallop+horseJumpY,player.pos.z);
     playerG.rotation.y=riding.yaw;
     playerBody.rotation.x=0.1+(player.moving?Math.sin(player.walkPhase*2)*0.05:0);
     playerBody.rotation.z=player.moving?Math.sin(player.walkPhase)*0.04:0;
@@ -5268,7 +5983,12 @@ function updatePlayer(dt,t){
       V3(rand(-0.6,0.6),rand(1.1,1.9),rand(-0.6,0.6)),0.65,0.45,-3.2);
   if(swimming){
     // floating in the ocean: sunk to her shoulders, gentle bob, swimming arms
-    const bob=-1.18+Math.sin(t*2.2)*0.09+(player.moving?Math.abs(Math.sin(player.walkPhase))*0.1:0);
+    if(player.diveT>0)player.diveT-=dt;
+    const diveDip=player.diveT>0?Math.sin((1-player.diveT/1.6)*Math.PI)*1.55:0;
+    if(player.diveT>0&&Math.random()<dt*10)
+      spawnParticle(TEX.drop,V3(player.pos.x+rand(-0.6,0.6),0.5,player.pos.z+rand(-0.6,0.6)),
+        V3(rand(-0.5,0.5),rand(1,1.8),rand(-0.5,0.5)),0.6,0.42,-3.2);
+    const bob=-1.18-diveDip+Math.sin(t*2.2)*0.09+(player.moving?Math.abs(Math.sin(player.walkPhase))*0.1:0);
     playerG.position.set(player.pos.x,bob,player.pos.z);
     playerG.rotation.y=player.yaw;
     const stroke=player.moving?Math.sin(player.walkPhase)*1.9:Math.sin(t*2.2)*0.35;
@@ -5298,7 +6018,7 @@ function updatePlayer(dt,t){
 function updateCamera(dt){
   cam.yaw+=(cam.targetYaw-cam.yaw)*Math.min(1,dt*7);
   cam.pitch+=(cam.targetPitch-cam.pitch)*Math.min(1,dt*7);
-  const inside=insideAnyHouse(player.pos);
+  const inside=insideAnyHouse(player.pos)||insideBarn(player.pos);
   const wantDist=inside?Math.min(cam.targetDist,11.5):cam.targetDist;
   cam.dist+=(wantDist-cam.dist)*Math.min(1,dt*4);
   const liftFactor=innerHeight<=520?0.30:(innerWidth<innerHeight?0.20:0.15);
@@ -5339,19 +6059,20 @@ function updateNearestAndHint(){
   else if(currentAnimal&&Math.random()<0.06)refreshCard();
   let hint;
   const follower=animals.find(a=>a.mode==="follow");
-  if(riding)hint="🐴 Riding "+riding.def.name+"! Joystick to gallop — tap ⬇️ Get off to hop down";
+  if(riding)hint="🐴 Riding "+riding.def.name+"! ⬆️ Jump · "+RIDE_SPEEDS[rideSpeedIdx].label+" · arena jumps are by the barn 🏇";
   else if(player.pose==="lay")hint="😴 Laying in your bed — tap ☀️ Get up when you're ready";
   else if(player.pose==="sit")hint="🛏️ Sitting on your bed — tap 😴 Lay down, or walk to get up";
   else if(follower&&currentLoc==="forest"&&!isInsideHouse(player.pos))hint="🏠 Walk into the cozy house with "+follower.def.name+"!";
   else if(nearHerBed())hint="🛏️ Your bed! Tap Sit, or tap the bed itself";
   else if(isInHerRoom(player.pos))hint="💗 Your very own bedroom! Tap yourself or the dresser to change outfit 👕🎀";
-  else if(isInsideHouse(player.pos))hint="🏠 Cozy house — your bedroom is through the pink door 💗";
+  else if(isInsideHouse(player.pos))hint=player.floorY>2
+    ?"📖 Upstairs lounge — beanbags, books and a telescope 🔭"
+    :"🏠 Cozy house — kitchen 🍽️, ⭐ quest screen, and stairs up to the lounge!";
   else if(isInsideHangout(player.pos)){
     const h=isInsideHangout(player.pos);
-    hint=h.twoFloor
-      ?(player.floorY>2?"🏖️ Upstairs in your bungalow loft — your bed is here! 🛏️"
-        :"🏖️ Your beach bungalow! Climb the stairs to your loft bed 🛏️")
-      :h.emoji+" "+h.name+" — hang out as long as you like! Your bed is here 🛏️";
+    hint=player.floorY>2
+      ?h.emoji+" Upstairs in your "+h.name+" — bed and reading nook up here 🛏️📖"
+      :h.emoji+" "+h.name+" — eat in the kitchen 🍽️, tap ⭐ Quests, stairs go up!";
   }
   else if(hangouts.some(h=>h.loc===currentLoc&&Math.hypot(player.pos.x-h.cx,player.pos.z-h.cz)<26))
     hint=hangouts.find(h=>h.loc===currentLoc).emoji+" That's your "+
@@ -5363,9 +6084,12 @@ function updateNearestAndHint(){
   else if(currentLoc==="jungle"&&Math.hypot((player.pos.x-444)/21,(player.pos.z-12)/16)<1)hint="🐬 Rosa the pink river dolphin & Snap the crocodile splash here — they'll swim over!";
   else if(currentLoc==="jungle"&&Math.hypot(player.pos.x-388,player.pos.z+26)<26)hint="🐸 The swamp! Verde the frog lives in the long grass and lily pads";
   else if(currentLoc==="arctic"&&inLocWater("arctic",player.pos.x,player.pos.z,5))hint="🐬 Nora the narwhal swims in the ice hole — and Misty the seal slides here!";
+  else if(insideBarn(player.pos))hint="🌾 Inside the barn — hay beds and stalls! The doors stay open for the animals";
+  else if(currentLoc==="farm"&&Math.hypot(player.pos.x-30,player.pos.z+449)<17)hint="🌾 The barn — doors wide open! Animals can walk in and out freely";
+  else if(currentLoc==="farm"&&Math.abs(player.pos.x)<19&&Math.abs(player.pos.z+434)<13)hint="🏇 The riding arena! Ride in and jump the jumps — ⭐ quests on the farmhouse screen";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x-23,player.pos.z+420-12)<24)hint="🐴 The horse paddock! Walk up to a horse and tap 🐴 Ride to gallop!";
   else if(currentLoc==="farm"&&Math.hypot(player.pos.x+27,player.pos.z+420-19)<22)hint="🐣 Chickens and cute little pollitos! Pet a chick, they're so soft";
-  else if(currentLoc==="farm")hint="🚜 The Farm — horses to ride, cows, chickens, pollitos, and your farmhouse!";
+  else if(currentLoc==="farm")hint="🚜 The Farm — riding arena 🏇, open barn 🌾, cows, chickens and pollitos!";
   else if(currentLoc==="forest"&&inPond(player.pos.x,player.pos.z,4.5))hint="💦 The pond! Baby koi & sea turtles live here";
   else if(currentLoc==="forest"&&Math.hypot(player.pos.x-HOUSE_POS.x,player.pos.z-HOUSE_POS.z)<19)hint="🏠 The cozy house — walk right in, your bedroom is inside!";
   else hint=locOf(currentLoc).emoji+" "+locOf(currentLoc).name+" — walk to an animal to say hello!";
@@ -5387,6 +6111,8 @@ function animate(){
   updateAmbience(dt,elapsed);
   updateCamera(dt);
   updateCutaways(dt); // hide only the walls between camera and her
+  updateQuests(dt,elapsed);
+  updateHouseButtons();
   updateNearestAndHint();
   updateMusic(dt);
   if(foodSprite){
