@@ -1181,6 +1181,11 @@ cyl(0.11,0.11,0.9,0x8a5a3b,0,0.42,0.42,fireGroup,8).rotation.z=Math.PI/2;
   // hidden under it; upstairs it stays under her feet.
   const loftOverhead=b=>player.floorY<FH-0.5&&camera.position.y>FH+0.3&&b.playerLocal.z<-1;
   const slab=hbox(16,0.3,5.5,mat(0xd9a86c),-1,FH+0.15,-3.75); // x -9..7, z -6.5..-1
+  // solid landing filling the strip between the slab's east edge and
+  // the east wall (x 7..8.8, z -6.5..-1), flush with the loft floor:
+  // the top step ends at z≈-1, so without this she stepped off the
+  // stairs over open air beside the bedroom floor
+  const landing=hbox(1.8,0.3,5.5,mat(0xd9a86c),7.9,FH+0.15,-3.75);
   const lounge=new THREE.Group();house.add(lounge);
   function lrug(x,z,r,col,y){
     const m=new THREE.Mesh(new THREE.CircleGeometry(r,26),mat(col));
@@ -1220,7 +1225,7 @@ cyl(0.11,0.11,0.9,0x8a5a3b,0,0.42,0.42,fireGroup,8).rotation.z=Math.PI/2;
     const bulb=ball(0.13,cols[i%6],lerp(-8.2,6.2,t),8.35-Math.sin(t*Math.PI)*0.55,-6.15,1,1,1,lounge);
     bulb.material=mat(cols[i%6],{emissive:cols[i%6],emissiveIntensity:0.55});lights.push(bulb);}
   registerCutaway(forestBuilding,lights,{planes:[["z",-6.5]]});
-  registerCutaway(forestBuilding,[slab,lounge],{condition:loftOverhead});
+  registerCutaway(forestBuilding,[slab,landing,lounge],{condition:loftOverhead});
   // stairs up the east wall, front to back + handrail + loft railing
   const stairs=[];
   for(let i=0;i<10;i++){const t=i/9;
@@ -3286,7 +3291,16 @@ function buildHangout(cfg){
     const loftOverhead=b=>player.floorY<floorH-0.5&&camera.position.y>floorH+0.3&&b.playerLocal.z<-1;
     registerCutaway(cutBuilding,[
       hb(W-2,0.3,HD-1,mat(cfg.floor),-1,floorH+0.15,-(HD+1)/2), // loft slab over the back half
-      // (slab spans x -8..6, z -6..-1 — the stair strip stays open)
+      // (slab spans x -HW..HW-2, z -HD..-1) plus a solid landing
+      // filling the strip between the slab and the east wall
+      // (x HW-2..HW-0.2, same z), flush with the loft floor, so the
+      // top of the stairs lands on real floor in every house — in
+      // the beach bungalow the top step ends right at the loft edge
+      // and she was standing over open air beside the bedroom floor.
+      // The stairwell itself (z>-1) stays open, and in the jungle
+      // the landing stops at the wall's inner face so the swinging
+      // treehouse door never clips it.
+      hb(1.8,0.3,HD-1,mat(cfg.floor),HW-1.1,floorH+0.15,-(HD+1)/2),
       rug(-2.5,-3.6,2.2,0xa8ddf7,floorH+0.32),rug(-2.5,-3.6,1.45,0xfff0f7,floorH+0.34)
     ],{condition:loftOverhead});
     const stairs=[];
